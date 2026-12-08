@@ -1084,7 +1084,16 @@ if(window.claude&&typeof claude.use==='function'){
   d.onState(({state})=>{recOn=state==='listening';const m=document.getElementById('mic');if(m)m.textContent=recOn?'■ Stop':'● Answer by voice'});
   oShow()}).catch(()=>{});
  claude.use('sample').then(s=>{if(!s)return;SAMPLE=s;oShow()}).catch(()=>{});
-}
+}else{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(SR){let rec=null;
+ const live=t=>{const l=document.getElementById('live');if(l)l.textContent=t};
+ const setOn=v=>{recOn=v;const m=document.getElementById('mic');if(m)m.textContent=v?'■ Stop':'● Answer by voice'};
+ DICT={start(){return new Promise((ok,no)=>{rec=new SR();rec.lang='ko-KR';rec.continuous=true;rec.interimResults=true;
+  rec.onstart=()=>{setOn(true);live('Listening… speak in Korean.');ok()};
+  rec.onresult=e=>{let part='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i],t=r[0].transcript;if(r.isFinal){const ta=document.getElementById('ans');if(ta&&t.trim()){ta.value=(ta.value?ta.value.trimEnd()+' ':'')+t.trim();S.set('oa_'+oCur,ta.value)}}else part+=t}live(part)};
+  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){live('The microphone is not allowed. You can still type.');no({code:'not_granted'})}else if(e.error!=='no-speech'&&e.error!=='aborted')live('Could not hear you. Please try again or type.')};
+  rec.onend=()=>{setOn(false);rec=null;const l=document.getElementById('live');if(l&&l.textContent.startsWith('Listening'))l.textContent=''};
+  try{rec.start()}catch(err){no(err)}})},
+  stop(){if(rec)rec.stop();return Promise.resolve()}}}}
 document.getElementById('book').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;cur=b.dataset.go.slice(2);S.set('unit',cur);drawList();showNote();panel.scrollIntoView({behavior:'smooth',block:'start'})});
 drawTopics();vShow();oList();oShow();
 drawPlan();drawList();showNote();
