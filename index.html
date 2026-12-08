@@ -29,6 +29,57 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<style>
+/* ===== Floating Korean culture in the side margins (wide screens only) ===== */
+.floaty{display:none;position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sheet{position:relative;z-index:1}
+@media(min-width:1640px){.floaty{display:block}}
+.fl{--s:min(var(--sz),calc((100vw - 1480px)/2*.5));position:absolute;bottom:-140px;left:calc(var(--x) - var(--s)/2);width:var(--s);color:rgb(255 255 255/.85);opacity:0;animation:flRise var(--d) linear var(--dl) infinite;will-change:transform,opacity}
+.fl>i{display:block;animation:flSway calc(var(--d)/4) ease-in-out var(--dl) infinite alternate;filter:drop-shadow(0 6px 14px rgb(20 18 50/.18))}
+.fl svg{display:block;width:100%;height:auto}
+.fl .gl{display:block;text-align:center;white-space:nowrap;font:700 var(--s)/1 "Gowun Batang","Noto Sans KR",serif;color:rgb(255 255 255/.6)}
+.fn{display:block;margin-top:8px;text-align:center;font:500 11px/1.3 "DM Sans","Noto Sans KR",sans-serif;letter-spacing:.03em;color:rgb(255 255 255/.85);width:max-content;max-width:calc((100vw - 1480px)/2*.5);text-shadow:0 1px 6px rgb(20 18 50/.35)}
+.fn em{display:block;margin-top:2px;font:italic 400 11px/1.3 "DM Sans","Noto Sans KR",sans-serif;letter-spacing:0;opacity:.85;text-wrap:balance}
+.fn b{display:block;font:600 13px/1.3 "Noto Sans KR",sans-serif;color:rgb(255 255 255/.95);letter-spacing:0}
+:root[data-theme=dark] .fn{color:rgb(255 255 255/.6)}:root[data-theme=dark] .fn b{color:rgb(255 255 255/.8)}
+.fl{display:flex;flex-direction:column;align-items:center}
+@keyframes flRise{0%{transform:translateY(0);opacity:0}12%{opacity:.75}85%{opacity:.75}100%{transform:translateY(calc(-100vh - 280px));opacity:0}}
+@keyframes flSway{from{transform:translateX(-16px) rotate(-10deg)}to{transform:translateX(16px) rotate(10deg)}}
+:root[data-theme=dark] .fl{color:rgb(255 255 255/.7)}:root[data-theme=dark] .fl .gl{color:rgb(255 255 255/.42)}
+@media(prefers-reduced-motion:reduce){.fl,.fl>i{animation:none}.fl{opacity:.55;bottom:auto;top:calc(var(--dl)*-1.7vh + 2vh)}}
+</style>
+<style>
+/* ===== Culture strip in the Vocabulary section (all screen sizes) ===== */
+.cstrip{position:relative;overflow:hidden;margin:4px 0 22px;padding:10px 0 4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);cursor:pointer;touch-action:pan-y}
+.cs-track{display:flex;gap:10px;width:max-content;animation:csMove 220s linear infinite}
+.cstrip:hover .cs-track,.cs-track.paused{animation-play-state:paused}
+.cs-i{flex:none;width:128px;margin:0;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink)}
+.cs-a{width:52px;height:52px;display:grid;place-items:center;animation:csBob 4.5s ease-in-out infinite alternate}
+.cs-i:nth-child(3n+1) .cs-a{animation-delay:-1.5s}.cs-i:nth-child(3n+2) .cs-a{animation-delay:-3s}
+.cs-a svg{width:100%;height:100%;color:color-mix(in srgb,var(--ink) 70%,transparent)}
+.cs-a .gl{font:700 40px/1 "Gowun Batang","Noto Sans KR",serif;color:var(--ink);white-space:nowrap}
+.cs-i figcaption{margin-top:6px;font-size:11.5px;line-height:1.3;color:var(--mut)}
+.cs-i figcaption b{display:block;font:600 14px/1.3 "Noto Sans KR",sans-serif;color:var(--ink)}
+.cs-i figcaption span{display:block;font-size:11.5px}
+.cs-i figcaption em{display:block;margin-top:2px;font-size:11px;opacity:.85;text-wrap:balance}
+@keyframes csMove{to{transform:translateX(-50%)}}
+@keyframes csBob{from{transform:translateY(-4px) rotate(-5deg)}to{transform:translateY(4px) rotate(5deg)}}
+@media(max-width:600px){.cs-i{width:112px}.cs-track{animation-duration:190s}}
+@media(prefers-reduced-motion:reduce){.cstrip{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.cs-track,.cs-a{animation:none}}
+</style>
+<style>
+/* ===== Flashcard picture in the empty space of the card ===== */
+.flash{position:relative;isolation:isolate;overflow:hidden}
+.fart{position:absolute;z-index:-1;right:clamp(8px,4%,48px);bottom:clamp(6px,5%,36px);width:clamp(96px,22%,190px);color:var(--ink);opacity:.17;transform:rotate(-8deg);animation:fartFloat 6s ease-in-out infinite alternate;pointer-events:none}
+.fart2{right:auto;bottom:auto;left:clamp(8px,4%,48px);top:clamp(8px,6%,40px);width:clamp(56px,11%,96px);opacity:.1;transform:rotate(10deg);animation-delay:-3s}
+.fart svg{display:block;width:100%;height:auto}
+@keyframes fartFloat{from{translate:0 -6px;rotate:-2deg}to{translate:0 6px;rotate:2deg}}
+@media(max-width:600px){.fart{width:84px;opacity:.15}.fart2{width:48px}}
+@media(prefers-reduced-motion:reduce){.fart{animation:none}}
+</style>
+<div class="floaty" aria-hidden="true"></div>
+<script src="data/culture.js"></script>
+<script src="data/wordart.js"></script>
 <div class="sheet">
 
 <style>
@@ -105,6 +156,7 @@ input[type=date]{font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;
 <section class="band" id="vocab" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap">
  <h2>Vocabulary: <span id="vcount">500</span> words for Levels 3–5</h2>
  <p class="mut" style="max-width:70ch">Pick a topic. Learn with flashcards, then check yourself with the quiz. Mark the words you know, and the flashcards will show the others first. These are common test topics. Your book's 소책자 is still your main word list.</p>
+ <div class="cstrip" id="cstrip" role="region" aria-label="Korean culture words. Tap to pause."></div>
  <div class="chips" id="vtopics"></div>
  <div class="tabs" id="vmodes"><button data-m="cards" class="on">Flashcards</button><button data-m="quiz">Quiz</button><button data-m="list">Word list</button><button data-m="write">Write it (English → 한글)</button><label class="mut" style="display:flex;align-items:center;gap:6px;font-size:14px;margin-inline-start:auto">Words per set <select id="vsize" style="font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)"><option value="15">15</option><option value="30">30</option><option value="50">50</option><option value="100">100</option><option value="0">All words</option></select></label></div>
  <div class="card" id="vpanel" aria-live="polite"></div>
@@ -1029,7 +1081,8 @@ document.getElementById('vmodes').onclick=e=>{const b=e.target.closest('button')
 function vShow(){if(vMode==='cards')cards();else if(vMode==='quiz')vquiz();else if(vMode==='write')vwrite();else vlist()}
 function cards(){deck=shuf(vWords());deck.sort((a,b)=>(known[a.k]?1:0)-(known[b.k]?1:0));di=0;card()}
 function card(){const w=deck[di%deck.length];
- vp.innerHTML=`<div class="flash"><div class="mut">${di%deck.length+1} / ${deck.length}${known[w.k]?' · you know this one':''}</div><div class="ko">${esc(w.k)}</div><div id="rev" style="display:none"><div class="en">${esc(w.e)}</div><div class="ex">${esc(w.x)}</div></div><div class="row" style="justify-content:center">${spk(w.k+'. '+w.x)}<button class="pri" id="showM">Show meaning</button></div><div class="row" id="judge" style="justify-content:center;display:none"><button id="still">Still learning</button><button class="pri" id="know">I know it</button></div></div>`;
+ const art=window.KIIP_WORDART?KIIP_WORDART(w.k):'';
+ vp.innerHTML=`<div class="flash">${art?`<div class="fart" aria-hidden="true">${art}</div><div class="fart fart2" aria-hidden="true">${art}</div>`:''}<div class="mut">${di%deck.length+1} / ${deck.length}${known[w.k]?' · you know this one':''}</div><div class="ko">${esc(w.k)}</div><div id="rev" style="display:none"><div class="en">${esc(w.e)}</div><div class="ex">${esc(w.x)}</div></div><div class="row" style="justify-content:center">${spk(w.k+'. '+w.x)}<button class="pri" id="showM">Show meaning</button></div><div class="row" id="judge" style="justify-content:center;display:none"><button id="still">Still learning</button><button class="pri" id="know">I know it</button></div></div>`;
  document.getElementById('showM').onclick=e=>{document.getElementById('rev').style.display='block';document.getElementById('judge').style.display='flex';e.target.style.display='none';document.getElementById('know').focus()};
  document.getElementById('know').onclick=()=>{known[w.k]=1;S.set('known',known);di++;drawTopics();card()};
  document.getElementById('still').onclick=()=>{delete known[w.k];S.set('known',known);di++;drawTopics();card()}}
