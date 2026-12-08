@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KIIP 사전평가 Study</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;500;600;700&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem('kiip-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js')</script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#11131b);--card:light-dark(#fff,#1a1d28);--ink:light-dark(#16213e,#e9ecf5);--mut:light-dark(#5b6378,#9aa2b8);--line:light-dark(#e3e0d8,#2c3142);--pk:light-dark(#d6006f,#ff4fa3);--pkbg:light-dark(#fde8f2,#3a1428);--ok:light-dark(#0b7a43,#4ad48a);--okbg:light-dark(#e3f6ec,#123222);--no:light-dark(#b3261e,#ff7b72);--nobg:light-dark(#fdecea,#3a1716)}
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#141413);--alt:light-dark(#efede6,#1d1d1b);--card:light-dark(#f4f2ec,#1f1f1d);--ink:light-dark(#141414,#f2f0ea);--mut:light-dark(#6e6c66,#9d9a92);--line:light-dark(#e4e1d9,#2e2d2a);--pk:light-dark(#141414,#f2f0ea);--pkbg:light-dark(#e9e7e0,#2a2927);--on:light-dark(#fbfaf6,#141413);--ok:light-dark(#3f6b45,#9cc9a0);--okbg:light-dark(#e4ede3,#1b2a1d);--no:light-dark(#9f3f2f,#ec9a88);--nobg:light-dark(#f5e3de,#35201b);--back:light-dark(linear-gradient(160deg,#5e5c8f 0%,#8f8db3 45%,#c9c7d6 100%),linear-gradient(160deg,#16152a 0%,#24233d 50%,#34334a 100%));--ease:cubic-bezier(.2,.7,.2,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
@@ -18,7 +20,7 @@ h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:19px}
 .mut{color:var(--mut)}a{color:var(--pk)}
 button{font:inherit;cursor:pointer;border-radius:10px;min-height:44px;padding:8px 16px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--pk);outline-offset:2px}
-.pri{background:var(--pk);border-color:var(--pk);color:#fff;font-weight:700}
+.pri{background:var(--pk);border-color:var(--pk);color:var(--on);font-weight:700}
 table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:start;vertical-align:top}th{font-weight:700;color:var(--mut);font-size:13px}
 .scroll{overflow-x:auto}html{scroll-padding-top:72px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -27,6 +29,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<div class="sheet">
 
 <style>
 .nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:6px max(5vw,16px);overflow-x:auto}
@@ -41,22 +44,20 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px
 input[type=date]{font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
 .dots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .dots span{aspect-ratio:1;border-radius:50%;border:2px solid var(--pk);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--pk)}
-.dots span.f{background:var(--pk);color:#fff}
+.dots span.f{background:var(--pk);color:var(--on)}
 @media(max-width:760px){.hero{grid-template-columns:1fr}}
 </style>
-<style>.credit{display:flex;justify-content:flex-end;align-items:center;gap:6px;padding:6px max(5vw,16px);font-size:13px;color:var(--mut);border-bottom:1px solid var(--line)}.credit a{display:inline-flex;align-items:center;gap:5px;font-weight:600;text-decoration:none}.credit svg{width:15px;height:15px;fill:currentColor}</style>
-<div class="credit">Made by: <a href="https://github.com/santoshdahit" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>santoshdahit</a></div>
-<nav class="nav" aria-label="Sections"><a href="#plan">7-week plan</a><a href="#lessons">Lessons &amp; quizzes</a><a href="#vocab">Vocabulary</a><a href="#oral">Speaking</a><a href="#book">Using your book</a><a href="#videos">Videos</a><a href="#test">About the test</a></nav>
-<header class="band"><div class="wrap hero">
+<nav class="nav" aria-label="Sections"><a class="brand" href="#top" aria-label="Top of page">KIIP<i>study</i></a><a href="#plan">Study plan</a><a href="#lessons">Lessons &amp; quizzes</a><a href="#vocab">Vocabulary</a><a href="#oral">Speaking</a><a href="#book">Using your book</a><a href="#videos">Videos</a><a href="#test">About the test</a><span class="nav-end"><a class="by" href="https://github.com/santoshdahit" target="_blank" rel="noopener" title="Made by santoshdahit on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>made by <b>santoshdahit</b></span></a><button type="button" id="menuBtn" class="menu" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg></button><button type="button" id="themeBtn" class="theme" aria-label="Switch light or dark theme"><span class="sun">☀︎</span><span class="moon">☾</span></button></span></nav>
+<header class="band" id="top"><div class="wrap hero">
  <div>
-  <p class="mut" style="margin:0 0 6px;font-weight:600">KIIP 사전평가 · CBT</p>
+  <p class="eyebrow">KIIP 사전평가 · CBT <span class="hand">오늘도 한 걸음씩 ✿</span></p>
   <h1>Your KIIP study desk</h1>
-  <p style="max-width:60ch">Start with grammar, from basic to advanced. Each lesson has a short note and a quiz. Follow the 7-week plan, use your 시대에듀 단기완성 book, and watch the free 임준 선생님 videos. Your progress is saved in this browser.</p>
+  <p style="max-width:60ch">Start with grammar, from basic to advanced. Each lesson has a short note and a quiz. Follow the study plan at your own pace, use your 시대에듀 단기완성 book, and watch the free 임준 선생님 videos. Your progress is saved in this browser.</p>
   <div class="row"><a class="pri" href="#lessons" style="text-decoration:none;padding:10px 18px;border-radius:10px">Start a lesson</a><button id="mockBtn">Take a 20-question mixed test</button></div>
  </div>
  <aside class="omr" aria-label="Progress">
-  <div class="row" style="justify-content:space-between"><div><div class="big" id="days">–</div><div class="mut">days until your test window (Jan 25–30)</div></div>
-  <label class="mut" style="font-size:14px">Test date (set when booked)<br><input type="date" id="examDate"></label></div>
+  <div class="row" style="justify-content:space-between"><div><div class="big" id="days">–</div><div class="mut" id="daysLbl">days until your test</div></div>
+  <div class="dates"><label class="mut" style="font-size:14px">Start date<br><input type="date" id="startDate"></label><label class="mut" style="font-size:14px">Test date (set when booked)<br><input type="date" id="examDate"></label></div></div>
   <div><div class="row" style="justify-content:space-between;font-size:14px"><span>Plan done</span><b id="planPct">0%</b></div><div class="bar"><i id="planBar" style="width:0"></i></div></div>
   <div><div class="mut" style="font-size:14px;margin-bottom:6px">Lessons with a best score of 80% or more</div><div class="dots" id="dots"></div></div>
   <div class="card" style="padding:12px 14px;background:var(--pkbg);border-color:transparent"><b>Next:</b> <span id="nextTask">–</span></div>
@@ -71,8 +72,8 @@ input[type=date]{font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;
 .steps .go{margin-top:6px}
 .pg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--mut);margin:2px 0 8px}.pg input{width:9em;font:inherit;font-size:16px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:40px}.wk .d{text-decoration:line-through;color:var(--mut)}</style>
 <section class="band" id="plan" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap">
- <h2>7-week plan: grammar first, then mock tests</h2>
- <p class="mut" style="max-width:70ch">Your test is planned for Jan 25–30, so you have about 7 weeks. About 1 hour a day. The last two weeks are for mock tests and review. Tick each task when you finish it. Book your test date early, because CBT places are first come, first served.</p>
+ <h2>Study plan: grammar first, then mock tests</h2>
+ <p class="mut" style="max-width:70ch"><span id="planIntro">The dates follow your start date.</span> They are only a guide, based on about 1 hour a day. If you have more time, move ahead. If you are busy, take longer. Just keep the order: grammar first, mock tests and review at the end. Tick each task when you finish it. Book your test date early, because CBT places are first come, first served.</p>
  <div class="weeks" id="weeks"></div>
 </div></section>
 
@@ -97,7 +98,7 @@ input[type=date]{font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;
 
 <style>
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}.chips button{flex:none;font-size:14px;min-height:40px;padding:6px 12px;border-radius:20px}.chips button.on{background:var(--pk);border-color:var(--pk);color:#fff}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}.chips button{flex:none;font-size:14px;min-height:40px;padding:6px 12px;border-radius:20px}.chips button.on{background:var(--pk);border-color:var(--pk);color:var(--on)}
 .flash{text-align:center;padding:24px 12px;display:grid;gap:12px;justify-items:center}.flash .ko{font-family:"Gothic A1";font-weight:800;font-size:clamp(34px,6vw,52px);line-height:1.1}.flash .en{font-size:20px;font-weight:600}.flash .ex{color:var(--mut)}
 .vtable td:first-child{font-weight:700;white-space:nowrap}.vtable input{width:20px;height:20px;accent-color:var(--pk)}
 </style>
@@ -125,17 +126,17 @@ textarea{width:100%;min-height:150px;font:inherit;font-size:17px;padding:12px;bo
 </div></section>
 
 <style>.steps{counter-reset:s;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.steps .card{position:relative;padding-top:44px}.steps .card::before{counter-increment:s;content:counter(s);position:absolute;top:14px;left:20px;width:24px;height:24px;border-radius:50%;background:var(--pk);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}</style>
+.steps .card{position:relative;padding-top:44px}.steps .card::before{counter-increment:s;content:counter(s);position:absolute;top:14px;left:20px;width:24px;height:24px;border-radius:50%;background:var(--pk);color:var(--on);font-weight:800;font-size:13px;display:grid;place-items:center}</style>
 <section class="band" id="book" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap">
  <h2>How to use your 단기완성 book</h2>
  <p class="mut" style="max-width:70ch">Your book has 3 parts and a pocket booklet: <b>제1편 핵심 이론</b> (제1장 한국어, 제2장 한국 문화·한국 사회 이해), <b>제2편 실전 모의고사</b> (1–3회), <b>제3편 정답 및 해설</b>, and the <b>소책자 쏙쏙 암기 노트</b>. Don't read it from page 1 to the end. Use each part for a different job.</p>
  <div class="steps">
-  <div class="card"><h3>제1편 제1장 한국어 + video</h3><p><b>When:</b> weeks 1–2 for the first half, weeks 3–4 for the second half. Read one section at a time while you watch the matching 임준 선생님 lecture. Stop the video and write down every grammar point you don't know.</p><div class="row"><a class="go" href="https://www.youtube.com/watch?v=5pNAkVdL9mI" target="_blank" rel="noopener">▶ Lecture 1 ↗</a><a class="go" href="https://www.youtube.com/playlist?list=PLHpdLbpODnYY9yoDMdn1bCMhNCK9kE2j_" target="_blank" rel="noopener">▶ Full playlist ↗</a></div><div class="row" style="gap:6px;margin-top:8px"><span class="mut" style="font-size:14px">Lessons:</span><button type="button" class="go" data-go="u:rules">Endings</button><button type="button" class="go" data-go="u:lv12">Level 1–2</button><button type="button" class="go" data-go="u:irr">Irregular</button><button type="button" class="go" data-go="u:lv3">Level 3</button><button type="button" class="go" data-go="u:speech">Reported speech</button><button type="button" class="go" data-go="u:lv45">Level 4–5</button></div></div>
-  <div class="card"><h3>제1편 제2장 한국 문화·한국 사회 이해</h3><p><b>When:</b> week 5. It covers Korean culture, history, law and society. Then take the "Korean society basics" lesson and the society and history word topics here.</p><button type="button" class="go" data-go="u:soc">Open lesson →</button></div>
-  <div class="card"><h3>Practice questions, then this page</h3><p><b>When:</b> weeks 1–5, right after each section you read. Do the practice questions in each chapter. For every grammar question you get wrong, open the matching lesson here and take its quiz.</p></div>
+  <div class="card"><h3>제1편 제1장 한국어 + video</h3><p><b>When:</b> step 1 for the first half, step 2 for the second half. Read one section at a time while you watch the matching 임준 선생님 lecture. Stop the video and write down every grammar point you don't know.</p><div class="row"><a class="go" href="https://www.youtube.com/watch?v=5pNAkVdL9mI" target="_blank" rel="noopener">▶ Lecture 1 ↗</a><a class="go" href="https://www.youtube.com/playlist?list=PLHpdLbpODnYY9yoDMdn1bCMhNCK9kE2j_" target="_blank" rel="noopener">▶ Full playlist ↗</a></div><div class="row" style="gap:6px;margin-top:8px"><span class="mut" style="font-size:14px">Lessons:</span><button type="button" class="go" data-go="u:rules">Endings</button><button type="button" class="go" data-go="u:g1">Level 1–2</button><button type="button" class="go" data-go="u:irr">Irregular</button><button type="button" class="go" data-go="u:g4">Level 3</button><button type="button" class="go" data-go="u:speech">Reported speech</button><button type="button" class="go" data-go="u:g6">Level 4–5</button></div></div>
+  <div class="card"><h3>제1편 제2장 한국 문화·한국 사회 이해</h3><p><b>When:</b> step 3. It covers Korean culture, history, law and society. Then take the "Korean society basics" lesson and the society and history word topics here.</p><button type="button" class="go" data-go="u:soc">Open lesson →</button></div>
+  <div class="card"><h3>Practice questions, then this page</h3><p><b>When:</b> steps 1–3, right after each section you read. Do the practice questions in each chapter. For every grammar question you get wrong, open the matching lesson here and take its quiz.</p></div>
   <div class="card"><h3>소책자 쏙쏙 암기 노트</h3><p><b>When:</b> every day, from today until the test. This is your vocabulary and memory notebook. Learn about 20 words a day, and read it again on the bus or at lunch. Keep going right up to the test day.</p></div>
-  <div class="card"><h3>제2편 실전 모의고사 1–3회 + 제3편 해설</h3><p><b>When:</b> 1회 in week 5, 2회 and 3회 in weeks 6–7. Do each one in 50 minutes, with no breaks. Use the book's mobile OMR auto-grading (scan the QR code in the book).</p><a class="go" href="https://www.youtube.com/watch?v=6s7kg5y2PoE" target="_blank" rel="noopener">▶ Mock test explanation ↗</a></div>
-  <div class="card"><h3>CBT online mock test</h3><p><b>When:</b> weeks 6–7, after 2회. The cover says the book comes with a CBT practice test online. Your real test is on a computer, so do at least one test on a screen. You'll find the access info inside the book.</p></div>
+  <div class="card"><h3>제2편 실전 모의고사 1–3회 + 제3편 해설</h3><p><b>When:</b> 1회 in step 3, 2회 and 3회 in step 4. Do each one in 50 minutes, with no breaks. Use the book's mobile OMR auto-grading (scan the QR code in the book).</p><a class="go" href="https://www.youtube.com/watch?v=6s7kg5y2PoE" target="_blank" rel="noopener">▶ Mock test explanation ↗</a></div>
+  <div class="card"><h3>CBT online mock test</h3><p><b>When:</b> step 4, after 2회. The cover says the book comes with a CBT practice test online. Your real test is on a computer, so do at least one test on a screen. You'll find the access info inside the book.</p></div>
  </div>
 </div></section>
 
@@ -161,7 +162,7 @@ textarea{width:100%;min-height:150px;font:inherit;font-size:17px;padding:12px;bo
  <tr><td>Watch out</td><td>If you take the CBT 사전평가 again, your <b>newest</b> score replaces the old one, even if it's lower.</td></tr>
  </tbody></table></div>
  <div><h2>Speaking (구술) practice</h2>
- <p>Practise these in the <a href="#oral">Speaking section</a>, from week 5. Answer in 3 or 4 sentences, using connectors you learned (-아서, -지만, -(으)ㄴ데).</p>
+ <p>Practise these in the <a href="#oral">Speaking section</a>, from step 3. Answer in 3 or 4 sentences, using connectors you learned (-아서, -지만, -(으)ㄴ데).</p>
  <ul style="padding-inline-start:20px">
  <li>자기소개를 해 보세요. (Introduce yourself.)</li>
  <li>한국에 언제, 왜 왔어요?</li>
@@ -370,41 +371,59 @@ const UNITS=[
 ['쓰레기를 버릴 때 사용하는 봉투는?',['종량제 봉투','장바구니','택배 상자','비닐 우산'],'Rubbish goes in 종량제 봉투 (pay-per-bag).']]}
 ];
 
+const GB=[{"id": "g1", "lv": "Level 1–2 · grammar", "t": "Sentence endings and tenses", "rows": [["-아/어요", "V/A: 가요 · 먹어요 · 해요 · N: 예요/이에요", "polite present (everyday speech)", "저는 회사에 다녀요.", "저는 매일 아침 커피를 ___. (마시다)", ["마셔요", "마시어서", "마실", "마시는"], "Polite present: 마시 + 어요 → 마셔요."], ["-(스)ㅂ니다", "V/A: 갑니다 · 먹습니다 · N: 입니다", "formal polite (news, speeches, interviews)", "회의는 3시에 시작합니다.", "안녕하십니까? 저는 회사원___.", ["입니다", "습니다", "합니까", "했습니다"], "Noun + 입니다. -습니다 goes on verb stems, not nouns."], ["-았/었-", "V/A: 갔어요 · 먹었어요 · 했어요 · N: 였어요/이었어요", "past tense", "어제 친구를 만났어요.", "어제 친구하고 영화를 ___.", ["봤어요", "볼 거예요", "보고 싶어요", "보세요"], "어제 (yesterday) → past: 보 + 았어요 → 봤어요."], ["-(으)ㄹ 거예요", "V/A: 갈 거예요 · 먹을 거예요", "will (plan); probably (guess)", "내일 부산에 갈 거예요.", "다음 주에 고향에 ___.", ["갈 거예요", "갔어요", "가고 있었어요", "가 봤어요"], "다음 주 (next week) → future -(으)ㄹ 거예요."], ["-고 있다", "V: 먹고 있다", "be ...-ing (action in progress)", "지금 밥을 먹고 있어요.", "쉿! 지금 아기가 방에서 ___.", ["자고 있어요", "잤어요", "잘 거예요", "자 봤어요"], "Happening right now → -고 있다."], ["-(으)세요", "V: 가세요 · 앉으세요", "please do (polite request); also honorific", "여기에 앉으세요.", "손님, 이쪽으로 ___.", ["오세요", "오지 마세요", "왔어요", "올게요"], "Polite request to a customer → -(으)세요."], ["-지 마세요", "V: 가지 마세요", "please don't", "여기에서 담배를 피우지 마세요.", "도서관이에요. 큰 소리로 ___.", ["이야기하지 마세요", "이야기하세요", "이야기할 거예요", "이야기했어요"], "A rule in the library → -지 마세요 (don't)."], ["-고 싶다", "V: 먹고 싶다 (other people: -고 싶어하다)", "want to", "한국 음식을 배우고 싶어요.", "저는 나중에 제주도에 꼭 ___.", ["가고 싶어요", "가고 있어요", "가지 마세요", "가 주세요"], "A wish → -고 싶다."], ["-(으)ㄹ 수 있다/없다", "V: 갈 수 있다 · 먹을 수 없다", "can / cannot", "저는 한국어 신문을 읽을 수 있어요.", "다리를 다쳐서 오늘은 ___.", ["걸을 수 없어요", "걸을 수 있어요", "걸어도 돼요", "걷고 싶어요"], "Hurt leg → cannot. 걷다 is ㄷ-irregular → 걸을."], ["-아/어야 하다/되다", "V/A: 가야 해요 · 먹어야 돼요", "must, have to", "내일까지 숙제를 내야 해요.", "내일 시험이 있어서 오늘 밤에 ___.", ["공부해야 해요", "공부하면 안 돼요", "공부하지 마세요", "공부할 수 없어요"], "Test tomorrow → have to study: -아/어야 하다."], ["-아/어도 되다", "V/A: 가도 돼요 · 먹어도 돼요", "may; it is OK to", "여기에 앉아도 돼요?", "좀 더워요. 창문을 ___?", ["열어도 돼요", "열면 안 돼요", "열지 마세요", "열어야 했어요"], "Asking permission → -아/어도 돼요?"], ["-(으)면 안 되다", "V: 가면 안 돼요 · 먹으면 안 돼요", "must not", "수업 시간에 전화하면 안 돼요.", "이 물은 마시는 물이 아니에요. 그러니까 ___.", ["마시면 안 돼요", "마셔도 돼요", "마시고 싶어요", "마셔 보세요"], "Not drinking water → must not: -(으)면 안 되다."], ["안 / 못 (-지 않다 / -지 못하다)", "안 가요 = 가지 않아요 · 못 가요 = 가지 못해요", "not (by choice) / can't (no ability or chance)", "감기에 걸려서 학교에 못 갔어요.", "어제 너무 바빠서 점심을 ___.", ["못 먹었어요", "안 먹을래요", "먹지 마세요", "먹을게요"], "Too busy → could not: 못."], ["-(으)ㄹ게요", "V: 할게요 · 먹을게요", "I will (promise or offer to the listener)", "제가 나중에 전화할게요.", "A: 누가 설거지를 할까요? B: 제가 ___.", ["할게요", "하세요", "해 주세요", "하지 마세요"], "Offering to do it yourself → -(으)ㄹ게요."], ["-(으)ㄹ까요?", "V: 갈까요? · 먹을까요?", "shall we? / shall I?", "같이 점심 먹을까요?", "날씨가 좋은데 같이 공원에 ___?", ["갈까요", "갈게요", "가지 마세요", "갔어요"], "A suggestion as a question → -(으)ㄹ까요?"], ["-(으)ㅂ시다", "V: 갑시다 · 먹읍시다", "let's (formal; not to older people)", "자, 이제 시작합시다.", "모두 모였어요. 이제 회의를 ___.", ["시작합시다", "시작했어요", "시작하지 마세요", "시작할 수 없어요"], "Everyone is here, let's begin → -(으)ㅂ시다."], ["-지요? (-죠?)", "V/A: 가지요? · 덥지요? · N: (이)지요?", "..., right? (checking something both people know)", "오늘 날씨가 정말 덥지요?", "A: 한국 음식이 정말 ___? B: 네, 아주 맛있어요.", ["맛있지요", "맛있을게요", "맛있읍시다", "맛있지 마세요"], "Checking agreement → -지요? Adjectives can't take -(으)ㄹ게요, -읍시다 or -지 마세요."], ["-네요", "V/A: 오네요 · 예쁘네요 · N: (이)네요", "oh, ...! (surprise at something you just noticed)", "와, 한국어를 정말 잘하시네요!", "(looking out the window) 와, 밖에 눈이 많이 ___!", ["오네요", "올게요", "옵시다", "올까요"], "Surprise at what you see now → -네요."], ["-아/어 주다", "V: 도와주다 · 가르쳐 주다 (-아/어 주세요 = please do it for me)", "do something for someone", "친구가 이사를 도와줬어요.", "죄송하지만 사진 좀 찍어 ___.", ["주세요", "있어요", "봤어요", "싶어요"], "Asking a favour → -아/어 주세요."], ["-아/어 보다", "V: 먹어 보다 · 가 보다", "try (doing); have the experience of", "이 옷을 한번 입어 보세요.", "이 김치 정말 맛있어요. 한번 먹어 ___.", ["보세요", "있으세요", "지세요", "놓으세요"], "한번 + -아/어 보세요 = give it a try."], ["-기로 하다", "V: 가기로 하다", "decide to; agree to", "주말에 친구와 등산하기로 했어요.", "우리는 다음 달에 결혼___.", ["하기로 했어요", "할까 봐요", "하는 척했어요", "할 뻔했어요"], "A decision about the future → -기로 하다."], ["-(으)러 가다/오다", "V: 먹으러 가다 · 놀러 오다", "go/come (in order) to", "점심을 먹으러 식당에 가요.", "책을 ___ 도서관에 가요.", ["빌리러", "빌리면", "빌리지만", "빌리고 싶지만"], "Going somewhere to do something → -(으)러 가다."], ["-(으)ㄹ래요", "V: 갈래요 · 먹을래요", "I want to / do you want to? (friendly)", "뭐 마실래요?", "A: 커피 ___? B: 아니요, 저는 주스 마실게요.", ["마실래요", "마시지 마세요", "마셔야 돼요", "마셨네요"], "Asking what someone wants → -(으)ㄹ래요?"], ["-겠-", "V/A: 하겠습니다 · 맛있겠다", "will (formal promise); must be (a guess from what you see)", "와, 이 케이크 정말 맛있겠어요.", "하루 종일 일해서 정말 ___. (피곤하다, a guess about the listener)", ["피곤하겠어요", "피곤할게요", "피곤합시다", "피곤하지 마세요"], "Guessing how someone feels → -겠어요."]]}, {"id": "g2", "lv": "Level 1–2 · grammar", "t": "Particles", "rows": [["이/가", "after a consonant: 이 · after a vowel: 가", "subject (who or what; new information)", "동생이 학교에 가요.", "교실에 학생___ 많아요.", ["이", "을", "에서", "으로"], "학생 is the subject of 많다 and ends in a consonant → 이."], ["은/는", "은 · 는", "topic; contrast", "저는 학생이에요. 커피는 좋아하지만 차는 안 좋아해요.", "저___ 네팔 사람이에요.", ["는", "를", "에", "의"], "Introducing yourself → topic 는."], ["을/를", "을 · 를", "object", "빵을 먹어요.", "저는 매일 아침 신문___ 읽어요.", ["을", "이", "에", "과"], "신문 is what you read → object 을."], ["에", "N + 에", "to (a place); at (a time); in/at (where something is)", "학교에 가요 · 3시에 만나요 · 집에 있어요", "내일 오후 2시___ 만나요.", ["에", "에서", "을", "이"], "A time → 에."], ["에서", "N + 에서", "at (where an action happens); from (a place)", "도서관에서 공부해요 · 네팔에서 왔어요", "저는 보통 집 근처 카페___ 공부해요.", ["에서", "에", "를", "이"], "Place where you do an action → 에서."], ["에게/한테 · 께", "에게 (written) · 한테 (spoken) · 께 (honorific)", "to (a person)", "친구에게 선물을 줬어요.", "어제 동생___ 전화했어요.", ["한테", "에서", "으로", "의"], "To a person → 한테/에게. 에서 is for places."], ["에게서/한테서", "에게서 · 한테서", "from (a person)", "친구한테서 편지를 받았어요.", "생일에 부모님___ 선물을 받았어요.", ["한테서", "처럼", "을", "마다"], "Receiving from a person → 한테서."], ["와/과 · 하고 · (이)랑", "과 after a consonant, 와 after a vowel; 하고 and (이)랑 in speech", "and; with", "빵과 우유를 샀어요 · 친구하고 영화를 봤어요", "주말에 언니___ 쇼핑했어요.", ["랑", "를", "에", "이"], "With someone → (이)랑/하고. 언니 ends in a vowel → 랑."], ["도", "N + 도", "also, too", "저도 학생이에요.", "제 친구는 한국어를 공부해요. 저___ 한국어를 공부해요.", ["도", "만", "의", "보다"], "Me too → 도."], ["만", "N + 만", "only", "물만 마셨어요.", "다른 건 안 먹고 과일___ 먹어요.", ["만", "도", "이", "에서"], "Nothing else, just fruit → 만."], ["밖에 + negative", "N + 밖에 + 없다/안/못", "only (always with a negative verb)", "천 원밖에 없어요.", "지갑에 돈이 만 원___ 없어요.", ["밖에", "만", "부터", "처럼"], "밖에 + 없어요 = only. 만 does not go with a negative like this."], ["의", "N + 의 (저의 → 제, 나의 → 내)", "'s (belongs to)", "친구의 가방", "이것은 선생님___ 책이에요.", ["의", "을", "에서", "으로"], "The teacher's book → 의."], ["(으)로", "으로 after a consonant (not ㄹ); 로 after a vowel or ㄹ", "by (means); toward; as", "지하철로 가요 · 오른쪽으로 가세요 · 연필로 쓰세요", "저는 매일 버스___ 회사에 가요.", ["로", "를", "의", "과"], "By bus → 로 (vowel ending)."], ["부터 ~까지 · 에서 ~까지", "time: 부터 ~까지 · place: 에서 ~까지", "from ... to/until", "9시부터 6시까지 일해요 · 서울에서 부산까지", "수업은 오전 9시___ 12시까지예요.", ["부터", "에게", "처럼", "만큼"], "A starting time → 부터."], ["보다", "N + 보다 (often + 더)", "than", "기차가 버스보다 빨라요.", "서울은 제 고향___ 훨씬 커요.", ["보다", "처럼", "만큼", "까지"], "Comparison with 훨씬 (much more) → 보다."], ["처럼 · 같이", "N + 처럼 / N + 같이", "like, as ... as", "가수처럼 노래를 잘해요.", "동생은 모델___ 키가 커요.", ["처럼", "에게", "부터", "으로"], "Like a model → 처럼."], ["마다", "N + 마다", "every, each", "날마다 운동해요 · 주말마다 등산해요", "저는 주말___ 등산을 가요.", ["마다", "밖에", "보다", "의"], "Every weekend → 마다."], ["(이)나", "이나 after a consonant, 나 after a vowel", "or; (with numbers) as many as", "커피나 차 · 세 시간이나 기다렸어요", "친구를 한 시간___ 기다렸어요. 너무 늦었어요.", ["이나", "밖에", "마다", "의"], "A surprisingly large amount → (이)나."], ["께서", "honorific subject (께서는 = honorific topic)", "subject (for people you respect)", "할머니께서 주무세요.", "사장님___ 지금 회의실에 계세요.", ["께서", "에게서", "을", "와"], "Respected person as subject + 계세요 → 께서."], ["쯤", "N + 쯤", "about, around", "3시쯤 만나요.", "회의는 한 시간___ 걸릴 거예요.", ["쯤", "마다", "의", "께서"], "Approximately → 쯤."]]}, {"id": "g3", "lv": "Level 1–2 · grammar", "t": "Joining sentences", "rows": [["-고", "V/A: -고 · N: (이)고", "and; and then", "밥을 먹고 커피를 마셨어요.", "아침에 샤워를 ___ 출근해요.", ["하고", "하지만", "하면", "하러"], "One action, then the next → -고."], ["-아/어서 (reason)", "V/A: 와서 · 먹어서 · N: (이)라서", "because, so (no command or 'let's' after it)", "비가 와서 집에 있었어요.", "감기에 ___ 학교에 못 갔어요.", ["걸려서", "걸리지만", "걸리러", "걸리고 싶어서"], "Reason → -아/어서."], ["-아/어서 (order)", "V: 가서 · 만나서", "and then (the second action uses the first: same place or thing)", "친구를 만나서 영화를 봤어요.", "시장에 ___ 과일을 샀어요.", ["가서", "가고", "가면서", "가지만"], "Go somewhere and do something there → -아서, not -고."], ["-(으)니까", "V/A: 가니까 · 먹으니까 · N: (이)니까", "because (OK before a command or suggestion)", "비가 오니까 우산을 가져가세요.", "길이 많이 ___ 지하철을 탑시다.", ["막히니까", "막혀서", "막히지만", "막히고"], "A reason before 'let's' (-ㅂ시다) → -(으)니까. -아서 can't be used here."], ["-지만", "V/A: -지만 · N: (이)지만", "but", "한국어는 어렵지만 재미있어요.", "이 식당은 좀 ___ 맛있어요.", ["비싸지만", "비싸서", "비싸니까", "비싸러"], "Contrast → -지만."], ["-(으)면", "V/A: 가면 · 먹으면 · N: (이)면", "if; when", "시간이 있으면 같이 가요.", "내일 날씨가 ___ 공원에 가요.", ["좋으면", "좋지만", "좋거나", "좋으러"], "Condition → -(으)면."], ["-(으)ㄴ/는데", "V: -는데 · A: -(으)ㄴ데 · N: 인데 · past: -았/었는데", "background (and so ...); or contrast (but)", "배가 고픈데 밥 먹으러 가요.", "지금 백화점에 ___ 같이 갈래요?", ["가는데", "가고", "가지만", "가거나"], "Giving background before a suggestion → -는데."], ["-기 전에", "V: -기 전에 · N: 전에", "before", "자기 전에 이를 닦아요.", "여행을 ___ 비행기 표를 사야 해요.", ["가기 전에", "간 후에", "가는 동안", "가면서"], "You buy the ticket first → -기 전에."], ["-(으)ㄴ 후에", "V: -(으)ㄴ 후에 / 다음에 · N: 후에", "after", "수업이 끝난 후에 만나요.", "먼저 손을 씻었어요. 손을 ___ 밥을 먹었어요.", ["씻은 후에", "씻기 전에", "씻으면서", "씻으러"], "First wash, then eat → -(으)ㄴ 후에."], ["-(으)면서", "V: 가면서 · 먹으면서", "while (same person, two things at once)", "음악을 들으면서 운동해요.", "운전을 ___ 전화하면 위험해요.", ["하면서", "하러", "하기로", "해야"], "Two things at the same time → -(으)면서."], ["-거나", "V/A: -거나 · N: (이)나", "or", "주말에는 쉬거나 친구를 만나요.", "저녁에는 보통 책을 ___ 영화를 봐요.", ["읽거나", "읽지만", "읽어서", "읽으러"], "One or the other → -거나."], ["-(으)려고", "V: 가려고 · 먹으려고", "in order to (intention)", "살을 빼려고 운동해요.", "한국 회사에 ___ 한국어를 공부해요.", ["취직하려고", "취직해서", "취직하지만", "취직한 후에"], "Purpose → -(으)려고."], ["-는 동안", "V: -는 동안 · N: 동안", "while, during", "방학 동안 여행했어요 · 아이가 자는 동안", "제가 요리하는 ___ 청소 좀 해 주세요.", ["동안", "전에", "후에", "때문에"], "During the time → -는 동안."], ["-기 때문에", "V/A: -기 때문에 · N: 때문에", "because (formal); because of", "시험이 있기 때문에 공부해야 해요 · 눈 때문에", "길이 미끄러운 것은 눈 ___이에요.", ["때문", "처럼", "동안", "마다"], "N + 때문이다 = it's because of N."], ["-(으)ㄹ 때", "V/A: -(으)ㄹ 때 · N: 때", "when", "어렸을 때 · 시간이 있을 때", "시간이 ___ 전화 주세요.", ["있을 때", "있기 전에", "있으러", "있지만"], "When you have time → -(으)ㄹ 때."], ["-다가", "V: -다가", "was doing ... and then (stopped or switched)", "공부하다가 잠이 들었어요.", "텔레비전을 ___ 잠이 들었어요.", ["보다가", "보러", "보려고", "보거나"], "Doing one thing, then something else happens → -다가."]]}, {"id": "g4", "lv": "Level 3 · grammar", "t": "Reasons, purpose, conditions", "rows": [["-느라고", "V: -느라고", "because (busy) doing ... (bad result; same person)", "숙제하느라고 못 잤어요.", "이사 준비를 ___ 정신이 없었어요.", ["하느라고", "하더라도", "할 테니까", "하도록"], "Busy with something, so a bad result → -느라고."], ["-는 바람에", "V: -는 바람에", "because (a sudden event; bad result)", "차가 고장 나는 바람에 늦었어요.", "휴대폰을 떨어뜨리는 ___ 화면이 깨졌어요.", ["바람에", "덕분에", "김에", "대신에"], "Sudden cause, bad result → -는 바람에."], ["-(으)ㄴ 덕분에", "V: -(으)ㄴ 덕분에 · N: 덕분에", "thanks to (good result)", "선생님 덕분에 합격했어요.", "친구가 도와준 ___ 일을 빨리 끝냈어요.", ["덕분에", "바람에", "탓에", "김에"], "Good result → 덕분에."], ["-기 위해(서)", "V: -기 위해서 · N: 을/를 위해서", "in order to; for", "건강을 위해서 운동해요.", "영주권을 ___ 위해서 시험을 준비하고 있어요.", ["받기", "받는", "받은", "받아"], "Verb + 기 위해서."], ["-도록", "V: -도록", "so that; until", "잊지 않도록 메모하세요 · 밤새도록 일했어요", "감기에 걸리지 ___ 옷을 따뜻하게 입으세요.", ["않도록", "않자마자", "않는 바람에", "않을수록"], "So that something happens/doesn't happen → -도록."], ["-(으)ㄹ수록", "V/A: -(으)ㄹ수록 (often -(으)면 -(으)ㄹ수록)", "the more ..., the more ...", "한국어는 배울수록 재미있어요.", "이 노래는 ___ 좋아요.", ["들으면 들을수록", "듣자마자", "듣느라고", "들을 테니까"], "The more you listen → -(으)면 -(으)ㄹ수록."], ["-자마자", "V: -자마자", "as soon as", "집에 오자마자 잤어요.", "수업이 ___ 집으로 달려갔어요.", ["끝나자마자", "끝날수록", "끝나도록", "끝나느라고"], "Immediately after → -자마자."], ["-는 대로", "V: -는 대로 · N: 대로", "as soon as; exactly as", "도착하는 대로 연락할게요 · 설명서대로 하세요", "회의가 ___ 바로 전화드릴게요.", ["끝나는 대로", "끝나는 바람에", "끝날수록", "끝나느라고"], "As soon as it ends (future) → -는 대로."], ["-(으)ㄹ 테니까", "V/A: -(으)ㄹ 테니까", "since I will / since it will (so you ...)", "제가 청소할 테니까 요리해 주세요.", "제가 표를 ___ 테니까 먼저 들어가세요.", ["살", "산", "사는", "사"], "Always -(으)ㄹ before 테니까."], ["-(으)ㄴ/는 데다가", "V: -는 데다가 · A: -(으)ㄴ 데다가 · N: 인 데다가", "on top of that; plus", "이 집은 넓은 데다가 싸요.", "오늘은 비가 ___ 바람도 많이 불어요.", ["오는 데다가", "오는 대신에", "오자마자", "오느라고"], "Adding one more thing (도) → -는 데다가."], ["-아/어도", "V/A: -아/어도 · N: (이)어도/여도", "even if; even though", "비가 와도 갈 거예요.", "아무리 ___ 살이 안 빠져요.", ["운동해도", "운동하면", "운동하니까", "운동하려고"], "아무리 + -아/어도 = no matter how much."], ["-더라도", "V/A: -더라도", "even if (stronger; for hard or unlikely cases)", "힘들더라도 포기하지 마세요.", "조금 ___ 끝까지 해 보세요.", ["어렵더라도", "어려워서", "어렵자마자", "어렵느라고"], "Even if it's hard → -더라도."], ["-(으)ㄴ/는 대신(에)", "V: -는 대신 · A: -(으)ㄴ 대신 · N: 대신", "instead of; in return for", "주말에 일하는 대신 월요일에 쉬어요.", "오늘 제가 밥을 ___ 대신에 내일은 당신이 사세요.", ["사는", "산다", "사고", "사서"], "Verb + 는 대신에."], ["-는 김에", "V: -는 김에 · -(으)ㄴ 김에", "while (I'm) at it", "시장에 가는 김에 우유도 사 올게요.", "은행에 ___ 김에 우체국에도 들렀어요.", ["간", "가고", "가서", "가면"], "Already went → -(으)ㄴ 김에."], ["-(으)ㄹ 겸", "V: -(으)ㄹ 겸 · N 겸 N", "also for (two purposes at once)", "운동도 할 겸 걸어서 가요.", "친구도 ___ 겸 구경도 할 겸 부산에 갔어요.", ["만날", "만난", "만나는", "만나"], "Always -(으)ㄹ before 겸."], ["-아/어야", "V/A: -아/어야", "only if; must ... (before) ...", "연습을 해야 잘할 수 있어요.", "표가 ___ 들어갈 수 있어요.", ["있어야", "있어도", "있는데", "있자마자"], "A necessary condition → -아/어야."], ["-고 나서", "V: -고 나서", "after (finishing)", "숙제를 하고 나서 놀아요.", "밥을 먹고 ___ 약을 드세요.", ["나서", "있어서", "싶어서", "보면서"], "After eating → -고 나서."], ["-(으)ㄴ 채(로)", "V: -(으)ㄴ 채로", "with ... still (left as it is)", "불을 켠 채로 잤어요.", "신발을 ___ 채로 방에 들어가면 안 돼요.", ["신은", "신는", "신을", "신고"], "A state left as it is → -(으)ㄴ 채로."], ["-(으)ㄹ까 봐(서)", "V/A: -(으)ㄹ까 봐", "(worried) that ... might, so ...", "늦을까 봐 택시를 탔어요.", "시험에 ___ 걱정이에요.", ["떨어질까 봐", "떨어지도록", "떨어진 덕분에", "떨어지는 대로"], "Worried something might happen → -(으)ㄹ까 봐."], ["-거든", "V/A: -거든", "if (followed by a command or suggestion)", "도착하거든 전화하세요.", "그 사람을 ___ 이 편지를 전해 주세요.", ["만나거든", "만나더라도", "만나느라고", "만날수록"], "If + request → -거든."], ["-아/어 가지고", "V/A: -아/어 가지고 (spoken)", "because; and then (casual speech)", "너무 피곤해 가지고 일찍 잤어요.", "돈을 ___ 집을 살 거예요.", ["모아 가지고", "모으는 바람에", "모으도록", "모을수록"], "Save money and then buy → -아/어 가지고."]]}, {"id": "g5", "lv": "Level 3 · grammar", "t": "Guessing, change and spoken endings", "rows": [["-(으)ㄴ/는 것 같다", "V: -는 것 같다 (now) / -(으)ㄴ 것 같다 (past) · A: -(으)ㄴ 것 같다 · N: 인 것 같다", "I think; it seems", "밖에 비가 오는 것 같아요.", "사람들이 우산을 쓰고 있어요. 비가 ___ 같아요.", ["오는 것", "올래", "오러", "오자마자"], "A guess about now → -는 것 같다."], ["-(으)ㄹ 것 같다", "V/A: -(으)ㄹ 것 같다", "I think it will; it looks like (future)", "내일은 추울 것 같아요.", "하늘이 흐려요. 곧 비가 ___ 것 같아요.", ["올", "와", "오고", "오러"], "A guess about the future → -(으)ㄹ 것 같다."], ["-아/어 보이다", "A: -아/어 보이다", "look (+ adjective)", "피곤해 보여요.", "오늘 기분이 ___ 보여요. 무슨 좋은 일 있어요?", ["좋아", "좋은", "좋고", "좋을"], "Adjective + 아/어 보이다."], ["-나 보다 / -(으)ㄴ가 보다", "V: -나 보다 · A: -(으)ㄴ가 보다 · N: 인가 보다", "I guess (from what I see)", "집에 아무도 없나 봐요.", "민수 씨가 계속 하품을 해요. 어제 잠을 못 ___ 봐요.", ["잤나", "자려고", "자도록", "자거든"], "A guess from what you see → -나 보다."], ["-(으)ㄹ지도 모르다", "V/A: -(으)ㄹ지도 모르다", "might", "늦을지도 몰라요.", "그 식당은 주말에 사람이 많아서 자리가 ___ 몰라요.", ["없을지도", "없어서", "없으면", "없거나"], "Might → -(으)ㄹ지도 모르다."], ["-(으)ㄹ 줄 알다/모르다", "V: -(으)ㄹ 줄 알다", "know / don't know how to", "운전할 줄 알아요?", "저는 수영을 ___ 몰라요.", ["할 줄", "할까", "하도록", "하러"], "Ability → -(으)ㄹ 줄 알다/모르다."], ["-(으)ㄴ 적이 있다/없다", "V: -(으)ㄴ 적이 있다 (often -아/어 본 적)", "have (ever) done / never done", "제주도에 가 본 적이 있어요.", "저는 한국 드라마를 한 번도 ___ 적이 없어요.", ["본", "보는", "볼", "보고"], "Experience → -(으)ㄴ 적이 있다."], ["-(으)려고 하다", "V: -(으)려고 하다", "plan to; be about to", "다음 달에 이사하려고 해요.", "내년에 대학원에 ___ 해요.", ["가려고", "가자마자", "가느라고", "가거든"], "A plan → -(으)려고 하다."], ["-(으)ㄹ까 하다", "V: -(으)ㄹ까 하다", "thinking of (doing); not decided yet", "주말에 영화나 볼까 해요.", "휴가 때 고향에 ___ 해요. 아직 정하지 않았어요.", ["갈까", "간", "가는", "가도"], "Not decided yet → -(으)ㄹ까 하다."], ["-게 되다", "V/A: -게 되다", "come to; end up (not your own choice)", "한국에서 일하게 됐어요.", "회사 일 때문에 서울로 이사___.", ["하게 됐어요", "할 줄 알아요", "해 보여요", "하나 봐요"], "It happened because of something else → -게 되다."], ["-아/어지다", "A: -아/어지다", "become, get (change)", "날씨가 따뜻해졌어요.", "봄이 되니까 날씨가 ___.", ["따뜻해졌어요", "따뜻할 줄 알아요", "따뜻하러 가요", "따뜻하지 마세요"], "A change → adjective + 아/어지다."], ["-게 하다", "V/A: -게 하다", "make / let someone do", "엄마가 동생에게 숙제를 하게 했어요.", "선생님은 학생들에게 매일 일기를 ___ 하세요.", ["쓰게", "써서", "쓰러", "쓰는데"], "Make someone do → -게 하다."], ["-아/어 있다", "V (no object): -아/어 있다", "be in a state (the result stays)", "문이 열려 있어요 · 의자에 앉아 있어요", "창문이 ___ 있어요. 좀 닫아 주세요.", ["열려", "열고", "열면", "열러"], "A state that continues → 열리다 + 어 있다 → 열려 있다."], ["-아/어 놓다/두다", "V: -아/어 놓다 · -아/어 두다", "do in advance (and keep it for later)", "손님이 오기 전에 음식을 만들어 놓았어요.", "여행 가기 전에 호텔을 미리 예약해 ___.", ["두세요", "보이세요", "지세요", "있으세요"], "Do it in advance → -아/어 두다/놓다."], ["-아/어 버리다", "V: -아/어 버리다", "do completely (often with regret or relief)", "케이크를 다 먹어 버렸어요.", "버스가 벌써 떠나 ___. 다음 버스를 기다려야 해요.", ["버렸어요", "두었어요", "보였어요", "주었어요"], "Already gone (regret) → -아/어 버리다."], ["-고 말다", "V: -고 말다", "end up (doing), in the end (despite trying)", "결국 울고 말았어요.", "조심했지만 결국 컵을 깨뜨리고 ___.", ["말았어요", "있었어요", "싶었어요", "나서요"], "결국 + -고 말다 = ended up."], ["-기는 하다", "V/A: -기는 하다", "it is true that ... (but)", "맛있기는 한데 너무 비싸요.", "그 영화가 재미있___ 한데 너무 길어요.", ["기는", "기로", "기 위해", "기 전에"], "Admitting a point, then 'but' → -기는 하다."], ["-잖아요", "V/A: -잖아요 · N: (이)잖아요", "you know ... (reminding of a known fact)", "내일 시험이잖아요.", "우산 가져가세요. 오늘 오후에 비가 온다고 ___.", ["했잖아요", "할게요", "합시다", "하세요"], "Reminding someone → -잖아요."], ["-거든요", "V/A: -거든요 · N: (이)거든요", "(because) you see, ... (giving your reason)", "오늘 못 가요. 약속이 있거든요.", "오늘은 일찍 가야 해요. 집에 손님이 ___.", ["오거든요", "올까요", "옵시다", "오세요"], "Explaining your reason → -거든요."], ["-더라고요", "V/A: -더라고요", "I saw/found that ... (telling your own experience)", "그 식당 음식이 정말 맛있더라고요.", "어제 제주도에 가 봤는데 경치가 정말 ___.", ["아름답더라고요", "아름다울게요", "아름답읍시다", "아름다우세요"], "Telling what you experienced → -더라고요."], ["-던데(요)", "V/A: -던데", "I noticed that ... (and so / but)", "그 영화 재미있던데요.", "어제 그 가게에 가 봤는데 사람이 정말 ___.", ["많던데요", "많을게요", "많읍시다", "많으세요"], "What you noticed before → -던데요."], ["-(으)ㄴ/는지 알다/모르다", "V: -는지 · A: -(으)ㄴ지 · N: 인지", "know / don't know (whether, where, what ...)", "그 사람이 어디에 사는지 몰라요.", "지하철역이 어디에 ___ 아세요?", ["있는지", "있어서", "있자마자", "있으러"], "Where it is → -는지 알다."], ["-기 쉽다/어렵다", "V: -기 쉽다 · -기 어렵다", "easy / hard to", "이 단어는 외우기 어려워요.", "비가 오면 길이 미끄러워서 넘어지___ 쉬워요.", ["기", "게", "고", "지"], "Easy to → -기 쉽다."], ["-는 편이다", "V: -는 편이다 · A: -(으)ㄴ 편이다", "tend to; rather, fairly", "저는 일찍 일어나는 편이에요.", "저는 매운 음식을 잘 ___ 편이에요.", ["먹는", "먹을", "먹어", "먹고"], "Verb + 는 편이다."], ["-(으)ㄹ 뻔하다", "V: -(으)ㄹ 뻔하다", "almost (did, but didn't)", "넘어질 뻔했어요.", "늦잠을 자서 비행기를 ___ 뻔했어요.", ["놓칠", "놓친", "놓치는", "놓쳐"], "Always -(으)ㄹ before 뻔하다."]]}, {"id": "g6", "lv": "Level 4 · grammar", "t": "Advanced connectors", "rows": [["-(으)ㄴ/는 반면(에)", "V: -는 반면 · A: -(으)ㄴ 반면 · N: 인 반면", "while, whereas (contrast)", "이 집은 넓은 반면에 교통이 불편해요.", "도시는 편리한 ___ 공기가 안 좋아요.", ["반면에", "덕분에", "김에", "대로"], "Good point vs bad point → 반면에."], ["-(으)ㄴ/는 데 비해(서)", "V: -는 데 비해 · A: -(으)ㄴ 데 비해", "compared with (the fact that)", "가격이 싼 데 비해 품질이 좋아요.", "열심히 공부한 ___ 점수가 낮게 나왔어요.", ["데 비해", "김에", "대로", "덕분에"], "The result is lower than expected → -(으)ㄴ 데 비해."], ["-(으)ㄴ/는 탓에 · N 탓", "V: -(으)ㄴ/는 탓에 · A: -(으)ㄴ 탓에 · N: 탓에", "because of (blame; bad result)", "날씨가 추운 탓에 감기에 걸렸어요.", "밤늦게 커피를 마신 ___ 잠을 못 잤어요.", ["탓에", "덕분에", "대로", "김에"], "Bad result, someone's fault → 탓에."], ["-(으)므로", "V/A: -(으)므로 · N: (이)므로", "because (formal, written)", "비가 많이 오므로 외출을 삼가시기 바랍니다.", "공사 중이___ 이 길로 다닐 수 없습니다.", ["므로", "지만", "거나", "거든"], "Formal reason → -(으)므로."], ["-(으)ㄴ/는 만큼", "V: -(으)ㄴ/는 만큼 · N: 만큼", "as much as; since", "노력한 만큼 결과가 나와요.", "열심히 ___ 만큼 좋은 결과가 있을 거예요.", ["준비한", "준비하려고", "준비하고", "준비해서"], "To the degree that → -(으)ㄴ 만큼."], ["-는 한", "V: -는 한", "as long as", "포기하지 않는 한 기회는 있어요.", "건강이 ___ 한 계속 일하고 싶어요.", ["허락하는", "허락해서", "허락하고", "허락하려고"], "As long as → -는 한."], ["-(으)ㄹ 뿐만 아니라", "V/A: -(으)ㄹ 뿐만 아니라 · N: 뿐만 아니라", "not only ... but also", "그 가게는 쌀 뿐만 아니라 친절해요.", "이 식당은 음식이 맛있을 ___ 값도 싸요.", ["뿐만 아니라", "반면에", "탓에", "대신에"], "Not only ... (also 도) → -(으)ㄹ 뿐만 아니라."], ["-기는커녕", "V/A: -기는커녕 · N: 은/는커녕", "far from ...; let alone", "돈을 모으기는커녕 빚만 늘었어요.", "주말에 쉬___ 오히려 더 바빴어요.", ["기는커녕", "기 위해", "기 전에", "기로"], "The opposite happened → -기는커녕."], ["-더니", "V/A: -더니 (about someone else)", "(I saw that) ... and then / but now", "아침에는 맑더니 오후에 비가 와요.", "동생이 매일 열심히 ___ 시험에 합격했어요.", ["공부하더니", "공부했더니", "공부하느라고", "공부하는 탓에"], "About another person → -더니. -았/었더니 is for 'I'."], ["-았/었더니", "V: -았/었더니 (about yourself)", "I did ... and (found / so)", "약을 먹었더니 좀 나았어요.", "아침에 일찍 ___ 길이 하나도 안 막혔어요.", ["출발했더니", "출발하더니", "출발하기는커녕", "출발할 뿐만 아니라"], "What I did and what I found → -았/었더니."], ["-다(가) 보면", "V: -다 보면", "if you keep (doing), (you will)", "매일 연습하다 보면 실력이 늘 거예요.", "한국에서 계속 ___ 보면 한국 문화에 익숙해질 거예요.", ["살다", "살았다", "살면", "살고"], "Keep doing → -다 보면."], ["-다 보니(까)", "V: -다 보니", "as I kept (doing), I found that", "매일 만나다 보니 친해졌어요.", "한국 드라마를 자주 ___ 보니까 듣기 실력이 늘었어요.", ["보다", "보고", "보면", "보러"], "Kept doing and a result came → -다 보니까."], ["-고서", "V: -고서", "after (and only then); (sometimes) despite", "약을 먹고서 잤어요.", "그 사람은 돈을 빌려 가___ 연락이 없어요.", ["고서", "느라고", "도록", "기로"], "After doing (and then nothing) → -고서."], ["-(ㄴ/는)다면", "V: -ㄴ/는다면 · A: -다면 · N: (이)라면", "if (supposing; less likely)", "복권에 당첨된다면 세계 여행을 하고 싶어요.", "다시 ___ 가수가 되고 싶어요.", ["태어난다면", "태어나도록", "태어나느라고", "태어나자마자"], "An imagined situation → -ㄴ/는다면."], ["-았/었더라면", "V/A: -았/었더라면", "if (only) ... had (regret about the past)", "조금만 일찍 왔더라면 만났을 텐데.", "그때 열심히 ___ 합격했을 거예요.", ["공부했더라면", "공부하더니", "공부하는 반면", "공부할 테니까"], "Past regret → -았/었더라면."], ["-(으)ㄹ 텐데", "V/A: -(으)ㄹ 텐데", "(I expect) ..., so / but", "길이 막힐 텐데 지하철을 타세요.", "지금 출발하면 ___ 텐데 좀 기다리세요.", ["늦을", "늦은", "늦는", "늦어"], "Always -(으)ㄹ before 텐데."], ["-(으)ㄴ/는 가운데", "V: -는 가운데 · A: -(으)ㄴ 가운데", "amid; while (news, formal)", "많은 사람이 모인 가운데 행사가 열렸습니다.", "비가 ___ 가운데 축구 경기가 계속되었습니다.", ["내리는", "내릴", "내려", "내리고"], "While it was raining → -는 가운데."], ["-에도 불구하고 / -는데도", "N: 에도 불구하고 · V: -는데도 · A: -(으)ㄴ데도", "despite; even though", "비에도 불구하고 · 약을 먹었는데도", "약을 ___ 감기가 낫지 않아요.", ["먹었는데도", "먹었더라면", "먹는 한", "먹을 텐데"], "Even though I took it → -았/었는데도."]]}, {"id": "g7", "lv": "Level 4 · grammar", "t": "Guessing, degree and judgement", "rows": [["-(으)ㄴ/는 모양이다", "V: -는 모양이다 · A: -(으)ㄴ 모양이다 · N: 인 모양이다", "it seems (judging from what I see)", "길이 젖은 걸 보니 비가 온 모양이에요.", "사람들이 줄을 서 있는 걸 보니 그 식당이 ___ 모양이에요.", ["맛있는", "맛있게", "맛있고", "맛있어"], "있다/없다 adjectives → -는 모양이다."], ["-(으)ㄴ/는 듯하다 · -는 듯이", "V: -는 듯하다 · A: -(으)ㄴ 듯하다", "seem; as if (written)", "그는 화가 난 듯했다.", "그 사람은 아무것도 모르는 ___ 대답했어요.", ["듯이", "탓에", "반면에", "한"], "As if → -는 듯이."], ["-(으)ㄹ 리가 없다", "V/A: -(으)ㄹ 리가 없다", "there's no way that", "그 사람이 거짓말을 했을 리가 없어요.", "민수 씨는 정직해요. 그런 말을 ___ 리가 없어요.", ["했을", "했던", "한다", "해서"], "Always -(으)ㄹ before 리가 없다."], ["-는 척하다", "V: -는 척하다 · A: -(으)ㄴ 척하다", "pretend to", "자는 척했어요 · 모르는 척하지 마세요", "엄마가 들어오자 동생은 ___ 척했어요.", ["공부하는", "공부하러", "공부하도록", "공부해서"], "Pretend → -는 척하다."], ["-(으)ㄴ/는 셈이다", "V: -는 셈이다 · -(으)ㄴ 셈이다", "it's practically; it amounts to", "일주일에 엿새 일하니까 거의 매일 일하는 셈이에요.", "일이 거의 다 끝났어요. 다 ___ 셈이에요.", ["끝난", "끝나러", "끝나도록", "끝나고"], "Practically finished → -(으)ㄴ 셈이다."], ["-기 마련이다", "V/A: -기 마련이다", "(naturally) bound to", "사람은 누구나 실수하기 마련이에요.", "처음에는 누구나 ___ 마련이에요. 걱정하지 마세요.", ["실수하기", "실수할", "실수하는", "실수해"], "Verb + 기 마련이다."], ["-(으)ㄹ 만하다", "V: -(으)ㄹ 만하다", "worth doing; good enough to", "그 영화는 볼 만해요.", "이 책은 한번 ___ 만해요.", ["읽을", "읽는", "읽은", "읽어"], "Always -(으)ㄹ before 만하다."], ["-기 십상이다", "V: -기 십상이다", "very likely to (something bad)", "서두르면 실수하기 십상이에요.", "준비 없이 시험을 보면 ___ 십상이에요.", ["떨어지기", "떨어질", "떨어진", "떨어져"], "Verb + 기 십상이다."], ["-(으)ㄹ 지경이다", "V/A: -(으)ㄹ 지경이다", "to the point of; almost", "배가 고파서 쓰러질 지경이에요.", "너무 바빠서 밥 먹을 시간도 없을 ___.", ["지경이에요", "척했어요", "만해요", "듯이요"], "So bad that ... → -(으)ㄹ 지경이다."], ["-(으)ㄹ 정도로", "V/A: -(으)ㄹ 정도로", "so ... that; to the extent that", "눈물이 날 정도로 웃었어요.", "발이 ___ 정도로 많이 걸었어요.", ["아플", "아픈", "아파", "아프고"], "Always -(으)ㄹ before 정도로."], ["-는 법이다", "V: -는 법이다 · A: -(으)ㄴ 법이다", "it is natural/always true that", "노력하면 성공하는 법이에요.", "좋은 약은 입에 ___ 법이에요.", ["쓴", "쓰는", "쓸", "써"], "쓰다 (bitter) is an adjective → -(으)ㄴ 법이다."], ["-(으)ㄹ 게 뻔하다", "V/A: -(으)ㄹ 게 뻔하다", "it's obvious that ... will", "지금 가면 늦을 게 뻔해요.", "저렇게 놀기만 하면 시험에 ___ 게 뻔해요.", ["떨어질", "떨어지러", "떨어지도록", "떨어지고"], "A sure guess about the future → -(으)ㄹ 게 뻔하다."], ["-던 / -았/었던", "V: -던 (used to; was doing) · -았/었던 (finished, in the past)", "(noun) that used to be / that was ...-ing", "제가 마시던 커피 · 어릴 때 살던 집", "이곳은 제가 어렸을 때 ___ 동네예요.", ["살던", "살", "살려고", "살아서"], "A past habit or state → -던."], ["N에 따라(서)", "N + 에 따라", "depending on; according to", "사람에 따라 생각이 달라요.", "날씨___ 기분이 달라져요.", ["에 따라", "에 비해", "에 의하면", "에도 불구하고"], "Changes depending on → 에 따라."], ["N에 비해(서)", "N + 에 비해", "compared with", "작년에 비해 물가가 많이 올랐어요.", "서울은 지방___ 집값이 비싸요.", ["에 비해", "에 따라", "에 의하면", "대로"], "Comparison → 에 비해."], ["N에 의하면 / N에 따르면", "N + 에 의하면", "according to (a source)", "일기 예보에 의하면 내일 비가 온대요.", "뉴스___ 내일 태풍이 온대요.", ["에 의하면", "에 비해", "마다", "처럼"], "Source of information → 에 의하면."], ["N(으)로 인해(서)", "N + (으)로 인해", "due to (formal)", "사고로 인해 길이 막혔습니다.", "폭설___ 비행기가 취소되었습니다.", ["로 인해", "에 비해", "처럼", "마다"], "Formal cause → (으)로 인해."], ["-(으)ㄹ 걸 그랬다", "V: -(으)ㄹ 걸 그랬다 (spoken: -(으)ㄹ걸)", "I should have ... (regret)", "우산을 가져올 걸 그랬어요.", "비가 많이 오네요. 우산을 ___ 그랬어요.", ["가져올 걸", "가져오는 김에", "가져오느라고", "가져오도록"], "Regret about the past → -(으)ㄹ 걸 그랬다."], ["N에 대해(서) / N에 관해(서)", "N + 에 대해서", "about, regarding", "한국 문화에 대해 발표했어요.", "오늘은 한국의 역사___ 배우겠습니다.", ["에 대해서", "에 비해서", "로 인해서", "에 따라서"], "About a topic → 에 대해서."]]}, {"id": "g8", "lv": "Level 4–5 · grammar", "t": "Formal and written Korean", "rows": [["-(ㄴ/는)다 (written style)", "V: -ㄴ/는다 · A: -다 · N: 이다 · past: -았/었다", "plain written style (newspapers, essays, test passages)", "나는 매일 아침 신문을 읽는다.", "가다 → written style, present:", ["간다", "가다", "가는다", "갑니다"], "Vowel stem + ㄴ다 → 간다. (Consonant stem + 는다: 먹는다.)"], ["-(으)ㄴ/는 바와 같이", "V: -(으)ㄴ/는 바와 같이", "as (stated); as you ...", "앞에서 말씀드린 바와 같이", "앞에서 설명___ 바와 같이 이 제도는 내년부터 시작됩니다.", ["한", "하고", "해서", "하러"], "As (I) explained → -(으)ㄴ 바와 같이."], ["-(으)ㄹ 뿐이다 / -(으)ㄹ 따름이다", "V/A: -(으)ㄹ 뿐이다 · -(으)ㄹ 따름이다", "only, just (nothing more)", "저는 제 일을 했을 뿐이에요.", "도와주셔서 그저 감사할 ___입니다.", ["따름", "탓", "반면", "대로"], "Nothing more than → -(으)ㄹ 따름이다."], ["N을/를 통해(서)", "N + 을/를 통해서", "through, by means of", "인터넷을 통해 신청할 수 있어요.", "이 프로그램___ 한국 사회를 이해하게 되었어요.", ["을 통해서", "에 비해서", "마다", "처럼"], "Through something → 을/를 통해서."], ["-(으)ㄹ 우려가 있다", "V/A: -(으)ㄹ 우려가 있다", "there is a risk that (formal)", "사고가 날 우려가 있습니다.", "비가 많이 와서 산사태가 ___ 우려가 있습니다.", ["일어날", "일어난", "일어나는", "일어나"], "Always -(으)ㄹ before 우려가 있다."], ["-기 나름이다", "V: -기 나름이다", "depends on (how you ...)", "모든 일은 생각하기 나름이에요.", "성공은 노력하___ 나름이에요.", ["기", "는", "고", "게"], "Verb + 기 나름이다."], ["-(으)ㄴ/는 이상", "V: -(으)ㄴ/는 이상 · N: 인 이상", "since (it's a fact that); now that", "약속한 이상 지켜야 해요.", "일을 시작___ 이상 끝까지 해야 해요.", ["한", "하는데", "하고", "해서"], "Now that it has started → -(으)ㄴ 이상."], ["더할 나위 없이", "fixed phrase", "couldn't be better; perfectly", "더할 나위 없이 좋아요.", "결과가 더할 ___ 없이 좋습니다.", ["나위", "리", "셈", "뿐"], "Fixed phrase: 더할 나위 없이."], ["-는가 하면", "V: -는가 하면 · A: -(으)ㄴ가 하면", "while some ..., others ...", "일찍 오는 사람이 있는가 하면 늦게 오는 사람도 있어요.", "아침형 인간이 ___ 저녁형 인간도 있습니다.", ["있는가 하면", "있는 탓에", "있을 텐데", "있도록"], "Showing two sides → -는가 하면."], ["-(으)ㄴ/는 셈 치다", "V: -(으)ㄴ/는 셈 치고", "treat it as if; consider it as", "운동하는 셈 치고 걸어가요.", "버린 ___ 치고 그 돈은 잊어버리세요.", ["셈", "척", "탓", "김"], "Treat it as if → -(으)ㄴ 셈 치다."], ["-고자 하다", "V: -고자 하다", "intend to (formal)", "오늘은 환경 문제에 대해 말씀드리고자 합니다.", "이 글에서는 한국의 교육 제도를 ___ 한다.", ["소개하고자", "소개하도록", "소개하느라고", "소개할수록"], "Formal intention → -고자 하다."], ["-(으)ㅁ", "V/A: -(으)ㅁ · past: -았/었음", "noun form (notices, notes, memos)", "내일 회의 있음 · 지각하지 않음", "(notice on a door) 오늘은 휴관___.", ["함", "하자", "해", "하고"], "Notices end with -(으)ㅁ: 휴관함."], ["-길래 / -기에", "V/A: -길래 (spoken) · -기에 (written)", "because (I saw/heard that)", "날씨가 좋길래 산책했어요.", "사람들이 줄을 서 있___ 저도 기다렸어요.", ["길래", "고자", "도록", "자마자"], "I saw it, so I did it → -길래."], ["-는 데(에)", "V: -는 데", "in (doing); for (doing)", "이 약은 감기를 치료하는 데 효과가 있어요.", "한국어를 배우___ 3년이 걸렸어요.", ["는 데", "기로", "고자", "도록"], "It took 3 years to learn → -는 데 (시간이) 걸리다."]]}];
+GB.forEach(g=>UNITS.push({id:g.id,lv:g.lv,t:g.t,pick:15,
+ note:`<p>${g.rows.length} patterns. <b>V</b> = verb, <b>A</b> = adjective, <b>N</b> = noun. The quiz picks 15 questions at random each time, so repeat it until you have seen them all.</p><div class="scroll"><table class="stack"><thead><tr><th>Grammar</th><th>Form</th><th>Meaning</th><th>Example</th></tr></thead><tbody>${g.rows.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</tbody></table></div>`,
+ qs:g.rows.map(r=>[r[4],r[5],r[6]])}));
+{const MERGE={lv12:'g3',lv3:'g4',lv45:'g6'};
+ Object.entries(MERGE).forEach(([o,n])=>{const oi=UNITS.findIndex(u=>u.id===o),nu=UNITS.find(u=>u.id===n);if(oi<0||!nu)return;nu.qs=nu.qs.concat(UNITS[oi].qs);UNITS.splice(oi,1)});
+ const ORDER=['rules','g1','g2','g3','irr','g4','g5','speech','g6','g7','g8','voc1','voc2','idm','soc'];
+ UNITS.sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));}
+const pickQs=u=>u.pick?shuf(u.qs).slice(0,u.pick):u.qs;
+
 const VIDS=[
-['Start here','[2027] 사전평가 단기완성 1강: 한국어','Newest lecture for your book series. Watch it in weeks 1–2.','https://www.youtube.com/watch?v=5pNAkVdL9mI'],
+['Start here','[2027] 사전평가 단기완성 1강: 한국어','Newest lecture for your book series. Watch it in step 1.','https://www.youtube.com/watch?v=5pNAkVdL9mI'],
 ['Playlist','KIIP 사전평가 단기완성: full playlist','All the lectures for the book, in order.','https://www.youtube.com/playlist?list=PLHpdLbpODnYY9yoDMdn1bCMhNCK9kE2j_'],
-['Weeks 3–4','사전평가 Speed 특강: 한국어','A fast review of the key points to get a high score.','https://www.youtube.com/watch?v=ae2Cp8GmA6I'],
-['Weeks 1–2','[2025] 사전평가 단기완성 lecture','The 2025 edition lecture, close to your 2024 book.','https://www.youtube.com/watch?v=rMhiFtrsPBE'],
-['Weeks 6–7','[2026] 사전평가 실전 모의고사 2회','Do the test yourself first, then watch the explanation.','https://www.youtube.com/watch?v=6s7kg5y2PoE'],
-['Weeks 6–7','[2025] 사전평가 실전 모의고사 4회','More mock test practice with explanations.','https://www.youtube.com/watch?v=PtIN-BTUPnU'],
-['Weeks 6–7','[2025] 사전평가 실전 모의고사 5회','Last mock test before your exam.','https://www.youtube.com/watch?v=11iwbhiFGlc']];
+['Step 2','사전평가 Speed 특강: 한국어','A fast review of the key points to get a high score.','https://www.youtube.com/watch?v=ae2Cp8GmA6I'],
+['Step 1','[2025] 사전평가 단기완성 lecture','The 2025 edition lecture, close to your 2024 book.','https://www.youtube.com/watch?v=rMhiFtrsPBE'],
+['Step 4','[2026] 사전평가 실전 모의고사 2회','Do the test yourself first, then watch the explanation.','https://www.youtube.com/watch?v=6s7kg5y2PoE'],
+['Step 4','[2025] 사전평가 실전 모의고사 4회','More mock test practice with explanations.','https://www.youtube.com/watch?v=PtIN-BTUPnU'],
+['Step 4','[2025] 사전평가 실전 모의고사 5회','Last mock test before your exam.','https://www.youtube.com/watch?v=11iwbhiFGlc']];
 
 const WEEKS=[
-['Weeks 1–2 · Basics (Dec 8–21)',['Check kiiptest.org for the sign-up date of the Jan 25–30 test session','Lesson: How endings attach (80%+)','Lesson: Level 1–2 particles and connectors (80%+)','Lesson: Irregular verbs (80%+)','Watch 단기완성 1강 (한국어) with the book','소책자 쏙쏙 암기 노트: 20 words a day, every day','Lesson: Life and work words (80%+)','Vocabulary: 20 flashcards a day']],
-['Weeks 3–4 · Intermediate (Dec 22–Jan 4)',['Lesson: Level 3 (80%+)','Lesson: Reported speech (80%+)','Book: finish 제1편 제1장 한국어 (theory and practice questions)','Watch the Speed 특강','Read 1 short Korean text a day out loud','Mixed 20-question test: 80%+','Lesson: Society, economy and law words (80%+)']],
-['Week 5 · Advanced + society (Jan 5–11)',['Lesson: Level 4–5 patterns (80%+)','Lesson: Korean society basics (80%+)','Book: 제1편 제2장 한국 문화·한국 사회 이해','Book: 제2편 제1회 실전 모의고사 in 50 minutes, then check with 제3편 해설','Speaking: 2 questions a day out loud','Mixed 20-question test: 85%+','Lesson: Idioms and proverbs (80%+)','Speaking: answer 2 questions a day and get feedback']],
-['Weeks 6–7 · Test mode (Jan 12–25)',['Book: 제2편 제2회 실전 모의고사 in 50 minutes, then check with 제3편 해설','Book: 제2편 제3회 실전 모의고사 in 50 minutes, then check with 제3편 해설','CBT online mock test from the book (on a computer)','Watch 2 모의고사 explanation videos','Redo every quiz under 90% here','Day before: rest, check the test centre address and your ID card','Speaking: score 4/5 or more on all 14 questions','Vocabulary: 80%+ on every topic quiz']]];
+['Step 1 · Basics',['Check kiiptest.org for the sign-up date of your test session','Lesson: How endings attach (80%+)','Lesson: Particles (80%+)','Lesson: Irregular verbs (80%+)','Watch 단기완성 1강 (한국어) with the book','소책자 쏙쏙 암기 노트: 20 words a day, every day','Lesson: Life and work words (80%+)','Vocabulary: 20 flashcards a day','Lesson: Sentence endings and tenses (80%+)','Lesson: Joining sentences (80%+)']],
+['Step 2 · Intermediate',['Lesson: Reasons, purpose, conditions (80%+)','Lesson: Reported speech (80%+)','Book: finish 제1편 제1장 한국어 (theory and practice questions)','Watch the Speed 특강','Read 1 short Korean text a day out loud','Mixed 20-question test: 80%+','Lesson: Society, economy and law words (80%+)','Lesson: Guessing, change and spoken endings (80%+)']],
+['Step 3 · Advanced + society',['Lesson: Advanced connectors (80%+)','Lesson: Korean society basics (80%+)','Book: 제1편 제2장 한국 문화·한국 사회 이해','Book: 제2편 제1회 실전 모의고사 in 50 minutes, then check with 제3편 해설','Speaking: 2 questions a day out loud','Mixed 20-question test: 85%+','Lesson: Idioms and proverbs (80%+)','Speaking: answer 2 questions a day and get feedback','Lesson: Guessing, degree and judgement (80%+)','Lesson: Formal and written Korean (80%+)']],
+['Step 4 · Test mode',['Book: 제2편 제2회 실전 모의고사 in 50 minutes, then check with 제3편 해설','Book: 제2편 제3회 실전 모의고사 in 50 minutes, then check with 제3편 해설','CBT online mock test from the book (on a computer)','Watch 2 모의고사 explanation videos','Redo every quiz under 90% here','Day before: rest, check the test centre address and your ID card','Speaking: score 4/5 or more on all 14 questions','Vocabulary: 80%+ on every topic quiz']]];
 
-const LMAP=[['How endings attach','u:rules'],['Level 1–2','u:lv12'],['Irregular','u:irr'],['Level 3 (','u:lv3'],['Reported speech','u:speech'],['Level 4–5','u:lv45'],['Korean society','u:soc'],['Life and work words','u:voc1'],['Society, economy and law','u:voc2'],['Idioms','u:idm'],['kiiptest.org','https://www.kiiptest.org'],['1강','v:0'],['Speed 특강','v:2'],['explanation videos','v:4'],['Mixed 20-question','mock'],['Redo every quiz','#lessons'],['Vocabulary','#vocab'],['Speaking','#oral'],['소책자','#book'],['CBT online','#book'],['Book:','#book'],['Day before','#test']];
+const LMAP=[['Sentence endings and tenses','u:g1'],['Lesson: Particles','u:g2'],['Joining sentences','u:g3'],['Reasons, purpose','u:g4'],['Guessing, change','u:g5'],['Advanced connectors','u:g6'],['Guessing, degree','u:g7'],['Formal and written','u:g8'],['How endings attach','u:rules'],['Irregular','u:irr'],['Reported speech','u:speech'],['Korean society','u:soc'],['Life and work words','u:voc1'],['Society, economy and law','u:voc2'],['Idioms','u:idm'],['kiiptest.org','https://www.kiiptest.org'],['1강','v:0'],['Speed 특강','v:2'],['explanation videos','v:4'],['Mixed 20-question','mock'],['Redo every quiz','#lessons'],['Vocabulary','#vocab'],['Speaking','#oral'],['소책자','#book'],['CBT online','#book'],['Book:','#book'],['Day before','#test']];
 const WMETA=[
-{b:'제1편 제1장 한국어 · first half',pg:'ch1',half:1,u:['rules','lv12','irr','voc1'],v:0},
-{b:'제1편 제1장 한국어 · second half',pg:'ch1',half:2,u:['lv3','speech','voc2'],v:2},
-{b:'제1편 제2장 한국 문화·한국 사회 이해 + 제2편 제1회',pg:'ch2',half:0,u:['lv45','soc','idm'],v:4},
+{b:'제1편 제1장 한국어 · first half',pg:'ch1',half:1,u:['rules','g1','g2','g3','irr','voc1'],v:0},
+{b:'제1편 제1장 한국어 · second half',pg:'ch1',half:2,u:['g4','g5','speech','voc2'],v:2},
+{b:'제1편 제2장 한국 문화·한국 사회 이해 + 제2편 제1회',pg:'ch2',half:0,u:['g6','g7','g8','soc','idm'],v:4},
 {b:'제2편 제2·3회 실전 모의고사 + 제3편 해설',pg:'m2',half:0,u:[],v:5}];
 const pgText=()=>'';
 const UNAME=id=>{const u=UNITS.find(x=>x.id===id);return u?u.t:id};
 function metaHtml(i){const m=WMETA[i];if(!m)return '';const p=pgText(m.pg,m.half);
  return `<div class="wmeta"><div><span class="mut">Book:</span> <b>${esc(m.b)}</b>${p?' <span class="mut">· '+esc(p)+'</span>':''}</div>${m.u.length?`<div class="row"><span class="mut">Lessons:</span>${m.u.map(id=>`<button type="button" class="go" data-go="u:${id}">${esc(UNAME(id))}</button>`).join('')}</div>`:''}<div><span class="mut">Video:</span> <a class="go" href="${VIDS[m.v][3]}" target="_blank" rel="noopener">▶ ${esc(VIDS[m.v][1])} ↗</a></div></div>`}
 const bookLine=id=>{const i=WMETA.findIndex(m=>m.u.includes(id));if(i<0)return '';const m=WMETA[i],soc=id==='soc';const ch=soc?'제1편 제2장 한국 문화·한국 사회 이해':'제1편 제1장 한국어 · '+(m.half===1?'first half':'second half');const p=soc?pgText('ch2',0):pgText('ch1',m.half);
- return `<div class="wmeta" style="margin-bottom:12px"><div><span class="mut">In your book:</span> <b>${esc(ch)}</b>${p?' <span class="mut">· '+esc(p)+'</span>':''}</div><div><span class="mut">In the plan:</span> <b>${esc(WEEKS[i][0])}</b></div></div>`};
+ return `<div class="wmeta" style="margin-bottom:12px"><div><span class="mut">In your book:</span> <b>${esc(ch)}</b>${p?' <span class="mut">· '+esc(p)+'</span>':''}</div><div><span class="mut">In the plan:</span> <b>${esc(wkName(i))}</b></div></div>`};
 const goFor=t=>{const m=LMAP.find(x=>t.includes(x[0]));return m?m[1]:null};
 const goHtml=g=>{if(!g)return '';if(g.startsWith('v:')||g.startsWith('http')){const h=g.startsWith('v:')?VIDS[+g.slice(2)][3]:g;return `<a class="go" href="${h}" target="_blank" rel="noopener">${g.startsWith('v:')?'▶ Watch':'Open site'} ↗</a>`}
  const lab=g.startsWith('u:')?'Open lesson':g==='mock'?'Start test':g==='#vocab'?'Vocabulary':g==='#oral'?'Speaking':g==='#book'?'Book guide':g==='#lessons'?'Lessons':'Go';return `<button type="button" class="go" data-go="${g}">${lab} →</button>`};
-let done=S.get('plan',{}),best=S.get('best',{}),exam=S.get('exam2','2027-01-25');
+let done=S.get('plan',{}),best=S.get('best',{}),exam=S.get('exam2','2027-01-25'),start=S.get('start','');
+const isoDay=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+if(!start){start=isoDay(new Date());S.set('start',start)}
+const pDay=v=>{const p=(v||'').split('-').map(Number);return p.length===3&&p[0]?new Date(p[0],p[1]-1,p[2]):null};
+const fDay=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const WOFF=[[0,13],[14,27],[28,34],[35,48]];
+function stages(){const s0=pDay(start),ex=pDay(exam);let n=49,fit=false;if(s0&&ex){const d=Math.round((ex-s0)/864e5)+1;if(d>=4){n=d;fit=true}}const W=[0,14,28,35,49],b=W.map(x=>Math.round(n*x/49));return {n,fit,list:[0,1,2,3].map(i=>{if(!s0)return null;const a=new Date(s0),e=new Date(s0);a.setDate(a.getDate()+b[i]);e.setDate(e.getDate()+b[i+1]-1);return {a,e,days:b[i+1]-b[i]}})}}
+const dur=d=>d%7===0?(d/7)+(d===7?' week':' weeks'):d+(d===1?' day':' days');
+function wkName(i){const st=stages().list[i];if(!st)return WEEKS[i][0];const {a,e,days}=st;return WEEKS[i][0]+' ('+(a.getMonth()===e.getMonth()?(days===1?fDay(a):fDay(a)+'–'+e.getDate()):fDay(a)+'–'+fDay(e))+' · '+dur(days)+')'}
 
 /* plan */
 const wkEl=document.getElementById('weeks');
-function drawPlan(){wkEl.innerHTML=WEEKS.map((w,wi)=>`<div class="card wk"><h3>${w[0]}</h3>${metaHtml(wi)}${w[1].map((t,ti)=>{const k=wi+'-'+ti;return `<label><input type="checkbox" data-k="${k}" ${done[k]?'checked':''}><span class="${done[k]?'d':''}">${t}</span>${goHtml(goFor(t))}</label>`}).join('')}</div>`).join('');stats()}
+function drawPlan(){wkEl.innerHTML=WEEKS.map((w,wi)=>`<div class="card wk"><div class="wside"><h3>${esc(wkName(wi))}</h3>${metaHtml(wi)}</div><div class="wtasks">${w[1].map((t,ti)=>{const k=wi+'-'+ti;return `<label><input type="checkbox" data-k="${k}" ${done[k]?'checked':''}><span class="${done[k]?'d':''}">${t}</span>${goHtml(goFor(t))}</label>`}).join('')}</div></div>`).join('');stats()}
 wkEl.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;e.preventDefault();const g=b.dataset.go;
  if(g.startsWith('u:')){cur=g.slice(2);S.set('unit',cur);drawList();showNote();panel.scrollIntoView({behavior:'smooth',block:'start'})}
  else if(g==='mock')mock();else{const t=document.querySelector(g);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}});
@@ -412,11 +431,16 @@ wkEl.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;done[
 
 /* stats */
 const dEl=document.getElementById('examDate');dEl.value=exam;
-dEl.addEventListener('change',()=>{exam=dEl.value;S.set('exam2',exam);stats()});
+const sEl=document.getElementById('startDate');sEl.value=start;
+const reNote=()=>{if(document.querySelector('#panel .note'))showNote()};
+sEl.addEventListener('change',()=>{if(!sEl.value)return;start=sEl.value;S.set('start',start);drawPlan();reNote()});
+dEl.addEventListener('change',()=>{exam=dEl.value;S.set('exam2',exam);drawPlan();reNote()});
 function stats(){
  const t=new Date();t.setHours(0,0,0,0);const p=(exam||'').split('-').map(Number);
  const ex=p.length===3?new Date(p[0],p[1]-1,p[2]):null;
  document.getElementById('days').textContent=ex?Math.max(0,Math.round((ex-t)/864e5)):'–';
+ const sd=pDay(start);document.getElementById('daysLbl').textContent=ex?'days until your test ('+fDay(ex)+', '+ex.getFullYear()+')':'days until your test (set the date)';
+ const pi=document.getElementById('planIntro');if(pi){const st=stages();pi.innerHTML=!(sd&&ex)?'Set your start date and test date at the top of the page.':!st.fit?'Your test date is before (or too close to) your start date, so the steps use a normal 7-week pace. Please check both dates.':'Your plan starts on <b>'+fDay(sd)+'</b> and your test is on <b>'+fDay(ex)+'</b>: <b>'+st.n+' days</b>. The 4 steps are fitted into that time.'+(st.n<49?' That is less than 7 weeks, so each step is shorter. Try to study a little more each day.':st.n>49?' That is more than 7 weeks, so each step is longer and you can go at a relaxed pace.':'')}
  const all=WEEKS.flatMap((w,wi)=>w[1].map((_,ti)=>wi+'-'+ti));const n=all.filter(k=>done[k]).length;const pct=Math.round(n/all.length*100);
  document.getElementById('planPct').textContent=pct+'%';document.getElementById('planBar').style.width=pct+'%';
  document.getElementById('dots').innerHTML=UNITS.map((u,i)=>`<span class="${(best[u.id]||0)>=80?'f':''}" title="${esc(u.t)}">${i+1}</span>`).join('');
@@ -427,7 +451,7 @@ function stats(){
 const ul=document.getElementById('ulist'),panel=document.getElementById('panel');let cur=S.get('unit','rules');
 function drawList(){ul.innerHTML=UNITS.map(u=>{const b=best[u.id];return `<button data-u="${u.id}" class="${u.id===cur?'on':''}"><span><small>${u.lv}</small>${u.t}</span><span class="sc ${b>=80?'g':''}">${b==null?'–':b+'%'}</span></button>`}).join('')}
 ul.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.u;S.set('unit',cur);drawList();showNote();panel.scrollIntoView({behavior:'smooth',block:'start'})});
-function showNote(){const u=UNITS.find(x=>x.id===cur);panel.innerHTML=`<p class="mut" style="margin:0">${u.lv}</p><h3 style="font-size:24px">${u.t}</h3>${bookLine(u.id)}<div class="note">${u.note}</div><button class="pri" id="go">Start quiz (${u.qs.length} questions)</button>`;document.getElementById('go').onclick=()=>quiz(u.id,u.qs,u.t)}
+function showNote(){const u=UNITS.find(x=>x.id===cur);panel.innerHTML=`<p class="mut" style="margin:0">${u.lv}</p><h3 style="font-size:24px">${u.t}</h3>${bookLine(u.id)}<div class="note">${u.note}</div><button class="pri" id="go">Start quiz (${u.pick?Math.min(u.pick,u.qs.length)+' random questions':u.qs.length+' questions'})</button>`;document.getElementById('go').onclick=()=>quiz(u.id,pickQs(u),u.t)}
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let Q;
 function quiz(id,qs,title){Q={id,title,qs:shuf(qs).map(q=>({p:q[0],a:q[1][0],o:shuf(q[1]),x:q[2]})),i:0,ok:0,miss:[]};ask()}
@@ -443,8 +467,8 @@ function end(){const pct=Math.round(Q.ok/Q.qs.length*100);
  panel.innerHTML=`<p class="mut" style="margin:0">${esc(Q.title)}</p><div class="big">${pct}%</div><p>${Q.ok} of ${Q.qs.length} correct. ${msg}</p>${Q.id?'':`<p class="mut">Recent mixed tests: ${S.get('mock',[]).map(x=>x+'%').join(' · ')}</p>`}
  ${Q.miss.length?`<h3>Review your mistakes</h3><div class="scroll"><table class="stack"><thead><tr><th>Question</th><th>You chose</th><th>Answer</th><th>Why</th></tr></thead><tbody>${Q.miss.map(m=>`<tr><td>${esc(m[0])}</td><td>${esc(m[1])}</td><td><b style="color:var(--ok)">${esc(m[2])}</b></td><td>${esc(m[3])}</td></tr>`).join('')}</tbody></table></div>`:''}
  <div class="row" style="margin-top:14px"><button class="pri" id="again">Try again</button>${Q.id?'<button id="back">Back to the note</button>':''}</div>`;
- const id=Q.id,qs=Q.id?UNITS.find(u=>u.id===id).qs:null;
- document.getElementById('again').onclick=()=>id?quiz(id,qs,Q.title):mock();
+ const id=Q.id,uu=Q.id?UNITS.find(u=>u.id===id):null,ttl=Q.title;
+ document.getElementById('again').onclick=()=>uu?quiz(id,pickQs(uu),ttl):mock();
  const bk=document.getElementById('back');if(bk)bk.onclick=showNote}
 function mock(){const pool=UNITS.flatMap(u=>u.qs);Q=null;quiz(null,shuf(pool).slice(0,20),'Mixed test: 20 questions from all lessons');document.getElementById('lessons').scrollIntoView({behavior:'smooth'})}
 document.getElementById('mockBtn').onclick=mock;
@@ -1148,6 +1172,185 @@ document.getElementById('book').addEventListener('click',e=>{const b=e.target.cl
 drawTopics();vShow();oList();oShow();
 drawPlan();drawList();showNote();
 }
+</script>
+<style>
+/* ===== Editorial redesign ===== */
+html{background:var(--back) fixed;background-color:#8f8db3;min-height:100%}
+:root[data-theme=dark]{background-color:#1d1c33}
+body{background:transparent;padding:clamp(0px,2vw,28px);font:16px/1.7 "DM Sans","Noto Sans KR",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.sheet{background:var(--bg);border-radius:clamp(0px,2.4vw,30px);overflow:clip;box-shadow:0 0 0 1px rgb(255 255 255/.35),0 40px 80px -40px rgb(20 18 50/.55);max-width:1480px;margin:0 auto}
+h1,h2,.big,.stars,.flash .ko{font-family:"Instrument Serif",Georgia,"Gowun Batang",serif;font-weight:400;letter-spacing:-.01em}
+h1,h2{font-style:italic}
+h1,h2,.wk h3,#panel h3,#opanel h3,.hand,.brand i{font-synthesis:none}
+h2{font-size:clamp(34px,4.4vw,52px);line-height:1.05;margin-bottom:.4em}
+h3{font-family:"DM Sans","Noto Sans KR",sans-serif;font-weight:600;font-size:17px;line-height:1.35;letter-spacing:-.005em}
+.hand{font-family:"Instrument Serif",Georgia,"Gowun Batang",serif;font-style:italic;font-weight:400;color:var(--mut);font-size:1.35em;letter-spacing:0;text-transform:none}
+::selection{background:var(--ink);color:var(--bg)}
+.band{padding:clamp(40px,5vw,72px) clamp(18px,5vw,72px)}.wrap{max-width:1120px}
+#plan,#vocab,#book,#test{background:transparent!important;border:0!important}
+.band+.band,section.band{border-top:1px solid var(--line)!important}
+.band>.wrap>h2+p.mut{font-size:16px;margin:0 0 30px}
+.card{background:var(--card);border:0;border-radius:18px;padding:22px;box-shadow:none}
+small,th,.eyebrow,.wmeta,.pg,.ulist small,.olist small{letter-spacing:.02em}
+th{text-transform:uppercase;font-size:11px;letter-spacing:.08em;font-weight:600}
+a{color:var(--ink);text-underline-offset:3px}
+button,.pri,.go{transition:transform .2s var(--ease),background-color .2s,border-color .2s,color .2s,opacity .2s}
+button{border-radius:10px;background:var(--pkbg);border:1px solid transparent;color:var(--ink);font-weight:500}
+button:hover:not(:disabled){background:color-mix(in srgb,var(--pkbg) 80%,var(--ink));transform:translateY(-1px)}
+button:active:not(:disabled),.go:active,.pri:active{transform:scale(.97)}
+.pri,button.pri{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--bg)!important;font-weight:600;border-radius:10px!important;box-shadow:none;padding-inline:26px!important}
+.pri:hover{opacity:.88;transform:translateY(-1px)}
+.go{background:var(--bg);color:var(--ink);border-radius:999px;font-weight:600;font-size:12.5px}
+.go:hover{background:var(--ink);color:var(--bg);filter:none;transform:none}
+input[type=date],select,textarea,.pg input{border-radius:10px!important;border:1px solid var(--line)!important;background:var(--bg)!important;transition:border-color .2s,box-shadow .2s}
+textarea:focus,input:focus,select:focus{outline:none;border-color:var(--ink)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 12%,transparent)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* nav */
+.nav{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);align-items:center;padding:14px clamp(18px,5vw,72px);gap:2px;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.brand{flex:none;font-family:"DM Sans",sans-serif;font-weight:700;font-size:15px;letter-spacing:-.02em;color:var(--ink);text-decoration:none;margin-inline-end:22px;padding:0!important;background:none!important}
+.brand i{font-family:"Instrument Serif",serif;font-weight:400;font-size:21px;margin-inline-start:3px;letter-spacing:0}
+.nav>a:not(.brand){color:var(--mut);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.09em;padding:8px 11px;border-radius:999px;transition:color .2s,background-color .2s}
+.nav>a:not(.brand):hover{background:transparent;color:var(--ink)}
+.nav>a.on{color:var(--ink);background:var(--pkbg)}
+.nav-end{margin-inline-start:auto;display:flex;align-items:center;gap:10px;flex:none;padding-inline-start:14px}
+.nav .by{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);text-decoration:none;padding:6px 12px 6px 0;border-right:1px solid var(--line);border-radius:0;transition:color .2s}
+.nav .by:hover,.nav .by:hover b{color:var(--ink)}.nav .by b{color:var(--mut);font-weight:600;transition:color .2s}.by svg{width:15px;height:15px;fill:currentColor}
+.theme{min-height:34px;width:34px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:15px;position:relative;overflow:hidden;background:transparent}
+.theme span{position:absolute;inset:0;display:grid;place-items:center;transition:transform .5s var(--ease),opacity .3s}
+.theme .moon{transform:translateY(120%) rotate(-40deg);opacity:0}
+:root[data-theme=dark] .theme .sun{transform:translateY(-120%) rotate(40deg);opacity:0}
+:root[data-theme=dark] .theme .moon{transform:none;opacity:1}
+@media(max-width:760px){.by span{display:none}.brand{margin-inline-end:10px}}
+
+/* hero */
+header.band{padding-top:clamp(40px,6vw,76px);padding-bottom:clamp(36px,4.5vw,64px)}
+.eyebrow{margin:0 0 16px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--mut);display:flex;flex-wrap:wrap;align-items:baseline;gap:12px}
+.eyebrow .hand{font-size:17px}
+.hero{gap:clamp(24px,4vw,56px);align-items:stretch;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+.hero>div:first-child{display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(46px,6.4vw,84px);line-height:.98;margin-bottom:.4em}
+.hero h1+p{font-size:16.5px;color:var(--mut);max-width:46ch!important}
+.hero .row{gap:10px;margin-top:22px}
+.omr{border:0;border-radius:22px;padding:clamp(22px,3vw,34px);gap:20px;background:var(--card);box-shadow:none;position:relative;overflow:hidden}
+.big{font-size:clamp(110px,15vw,190px);line-height:1;padding-bottom:.16em;margin-bottom:-.06em;color:var(--ink);font-weight:400;letter-spacing:-.04em;animation:numIn 1.2s var(--ease) both}
+.omr .mut{font-size:13px}
+.dates{display:grid;gap:10px}
+.bar{height:4px;border-radius:999px;background:var(--line)}.bar i{border-radius:999px;background:var(--ink);transition:width 1s var(--ease)}
+.dots{gap:6px}.dots span{border:0;background:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 18%,transparent);color:var(--mut);font-weight:500;font-size:12px;transition:all .3s var(--ease)}
+.dots span.f{background:var(--ink);color:var(--bg);box-shadow:none;animation:pop .5s var(--ease)}
+.omr .card{background:var(--bg)!important;border-radius:12px!important}
+@media(max-width:760px){.hero{grid-template-columns:1fr!important}}
+
+/* plan */
+.weeks{grid-template-columns:1fr!important;gap:14px;position:relative;padding-inline-start:30px}
+.weeks::before{content:"";position:absolute;left:7px;top:14px;bottom:14px;width:1px;background:var(--line)}
+.wk{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);column-gap:34px;align-items:start;padding:26px 28px}
+.wk::before{content:"";position:absolute;left:-28px;top:32px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ink)}
+.wside{position:sticky;top:90px}.wk h3{font-family:"Instrument Serif",Georgia,"Gowun Batang",serif;font-style:italic;font-weight:400;font-size:28px;line-height:1.1;margin-bottom:14px}
+.wmeta{background:var(--bg);border-radius:14px;padding:14px 16px;gap:10px;border:0}
+.wmeta .go{background:var(--pkbg)}
+.wk label{border-top:1px solid var(--line);padding:12px 4px;gap:14px;align-items:center;border-radius:8px;transition:background-color .2s}
+.wtasks>label:first-child{border-top:0}
+.wk label:hover{background:color-mix(in srgb,var(--bg) 60%,transparent)}
+.wk input{appearance:none;-webkit-appearance:none;width:20px;height:20px;margin:0;border:1.5px solid color-mix(in srgb,var(--ink) 45%,transparent);border-radius:6px;display:grid;place-items:center;cursor:pointer;transition:background-color .2s,border-color .2s;background:transparent no-repeat center/13px}
+.wk input:checked{background-color:var(--ink);border-color:var(--ink);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='%23fbfaf6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+:root[data-theme=dark] .wk input:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='%23141413' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.wk input.just{animation:pop .45s var(--ease)}
+.wk .d{color:var(--mut);text-decoration:line-through;text-decoration-thickness:1px}
+@media(max-width:820px){.wk{grid-template-columns:1fr;padding:20px}.wside{position:static;margin-bottom:6px}.weeks{padding-inline-start:22px}.weeks::before{left:4px}.wk::before{left:-23px}}
+
+/* lists + panels */
+.ulist,.olist{gap:4px}
+.ulist button,.olist button{border:0;background:transparent;border-radius:12px;padding:11px 14px;font-weight:400}
+.ulist button:hover,.olist button:hover{background:var(--card);transform:translateX(3px)}
+.ulist button.on,.olist button.on{background:var(--card);box-shadow:inset 2px 0 0 var(--ink)}
+.ulist small,.olist small{text-transform:uppercase;font-size:10.5px;letter-spacing:.08em;font-weight:600}
+.sc{background:var(--bg)}
+#panel,#opanel,#vpanel{padding:clamp(22px,3vw,34px);border-radius:22px}
+#panel>*,#opanel>*,#vpanel>*,.fbk>*{animation:rise .45s var(--ease) both}
+#panel>*:nth-child(2),#opanel>*:nth-child(2),#vpanel>*:nth-child(2){animation-delay:.04s}
+#panel>*:nth-child(n+3),#opanel>*:nth-child(n+3),#vpanel>*:nth-child(n+3){animation-delay:.08s}
+#panel h3,#opanel h3{font-family:"Instrument Serif",Georgia,"Gowun Batang",serif;font-weight:400;font-size:30px!important;line-height:1.15}
+.note b{color:var(--ink)}
+.opts button{border-radius:12px;padding:13px 16px;background:var(--bg);font-weight:400}
+.opts button.ok{animation:pop .45s var(--ease)}
+.opts button.no{animation:shake .45s ease}
+.fb{background:var(--bg);border-radius:12px}
+.pass{background:var(--bg);border-inline-start:2px solid var(--ink);border-radius:12px;font-family:"Gowun Batang",serif;font-size:17.5px}
+textarea{min-height:160px;line-height:1.8}
+.stars{font-size:46px;color:var(--ink)}
+.tabs button{border-radius:999px;min-height:38px;font-size:14px}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{gap:6px;padding:4px 2px 10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{background:var(--card)}
+.chips button.on{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--bg)!important}
+.flash .ko{font-size:clamp(46px,7vw,72px);font-family:"Gowun Batang",serif;font-weight:700;letter-spacing:-.03em}
+.kr{font-family:"Gowun Batang",serif;font-style:normal;font-weight:700;font-size:.84em;letter-spacing:-.04em}
+#test h2{font-size:clamp(30px,3vw,40px)}
+#opanel h3{font-family:"Gowun Batang",serif!important;font-weight:700!important;font-size:26px!important;letter-spacing:-.02em}
+.steps{gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))!important}.steps .card{padding-top:58px;transition:transform .3s var(--ease),background-color .3s}
+.steps .card:hover{transform:translateY(-3px)}
+.steps .card::before{top:20px;left:22px;width:auto;height:auto;background:none!important;color:var(--mut)!important;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:26px;content:"0" counter(s)}
+.vid{border:0;border-radius:18px;padding:22px;background:var(--card);transition:transform .3s var(--ease),background-color .3s}
+.vid:hover{transform:translateY(-3px);background:var(--pkbg)}
+.vid .tag{border-radius:999px;background:var(--bg);color:var(--ink);text-transform:uppercase;letter-spacing:.07em;font-size:10.5px}
+#test ul li{margin:.25em 0}
+.foot{padding:40px clamp(18px,5vw,72px) 52px;text-align:center;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+.foot .hand{font-size:30px;display:block;margin-bottom:6px;color:var(--ink)}
+.foot a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid var(--line)}
+
+
+.nav{position:sticky!important;top:0}
+.menu{display:none;min-height:34px;width:34px;padding:0;border-radius:50%;place-items:center;background:transparent}
+.menu svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round}
+.menu path{transition:transform .35s var(--ease),opacity .2s;transform-origin:12px 12px}
+.nav.open .menu .l1{transform:translateY(5px) rotate(45deg)}.nav.open .menu .l2{opacity:0}.nav.open .menu .l3{transform:translateY(-5px) rotate(-45deg)}
+@media(max-width:760px){
+ .nav{flex-wrap:wrap;overflow:visible;padding:10px 16px;row-gap:0}
+ .nav-end{order:1;gap:4px}
+ .nav>a:not(.brand){display:none;order:2;flex-basis:100%;font-size:12.5px;padding:13px 8px;border-radius:10px}
+ .nav.open>a:not(.brand){display:block;animation:rise .35s var(--ease) both}
+ .nav.open>a:nth-of-type(2){margin-top:8px}
+ .menu{display:grid}
+}
+
+@media(max-width:600px){
+ .weeks{padding-inline-start:0}.weeks::before,.wk::before{display:none}
+ .wk{padding:18px 16px}.wk h3{font-size:24px}
+ .wk label{flex-wrap:wrap;column-gap:12px;row-gap:6px}
+ .wk label>span{flex:1 1 calc(100% - 40px)}
+ .wk label>.go{margin-inline-start:34px}
+}
+/* motion */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.8)}55%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+@keyframes numIn{from{opacity:0;transform:translateY(24px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}}
+</style>
+<footer class="foot"><span class="hand">화이팅, 꼭 합격하세요.</span>Made with care by <a href="https://github.com/santoshdahit" target="_blank" rel="noopener">santoshdahit</a> · your progress stays in this browser.</footer>
+</div>
+<script>
+(()=>{const r=document.documentElement,b=document.getElementById('themeBtn');
+ const cur=()=>r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+ r.dataset.theme=cur();
+ b.onclick=()=>{const t=cur()==='dark'?'light':'dark';r.dataset.theme=t;try{localStorage.setItem('kiip-theme',t)}catch(e){}};
+ document.querySelectorAll('h1,h2').forEach(h=>{const w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{if(!/[\uac00-\ud7a3]/.test(n.nodeValue))return;const f=document.createDocumentFragment();n.nodeValue.split(/([\uac00-\ud7a3][\uac00-\ud7a3\s·,]*[\uac00-\ud7a3]|[\uac00-\ud7a3])/).forEach((t,i)=>{if(!t)return;if(i%2){const sp=document.createElement('span');sp.className='kr';sp.textContent=t;f.appendChild(sp)}else f.appendChild(document.createTextNode(t))});n.replaceWith(f)})});
+ const els=[...document.querySelectorAll('.band>.wrap>*, .hero>*')];
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  els.forEach((el,i)=>{el.classList.add('rv');el.style.transitionDelay=Math.min((el.parentNode.children?[...el.parentNode.children].indexOf(el):0)*90,360)+'ms';io.observe(el)})}
+ const nav=document.querySelector('.nav'),mb=document.getElementById('menuBtn');
+ mb.onclick=()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu')};
+ nav.addEventListener('click',e=>{if(e.target.closest('a')&&nav.classList.contains('open')){nav.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+ const links=[...document.querySelectorAll('.nav>a:not(.brand)')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+ const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+ secs.forEach(s=>s&&spy.observe(s));
+ const wk=document.getElementById('weeks');if(wk)wk.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;const n=wk.querySelector(`input[data-k="${k}"]`);if(n&&n.checked)n.classList.add('just')});
+})();
 </script>
 </body>
 </html>
