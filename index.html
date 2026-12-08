@@ -120,7 +120,7 @@ textarea{width:100%;min-height:150px;font:inherit;font-size:17px;padding:12px;bo
 </style>
 <section class="band" id="oral"><div class="wrap">
  <h2>Speaking (구술) practice</h2>
- <p class="mut" style="max-width:70ch">Choose a question. Answer by typing, or with your keyboard's microphone, in 3 to 5 sentences. In this saved file, press "Copy my answer" and paste it into a chat with Claude for feedback. (Listening, the voice button and built-in feedback work only in the online version.)</p>
+ <p class="mut" style="max-width:70ch">Choose a question. Answer by typing, or with your keyboard's microphone, in 3 to 5 sentences. Press "Check my answer" for an automatic check of length, polite style, key points and linking words, and to see a sample answer. For a full grammar check, press "Copy my answer" and paste it into a chat with Claude.</p>
  <div class="ogrid"><div class="olist" id="olist"></div><div class="card" id="opanel" aria-live="polite"></div></div>
 </div></section>
 
@@ -1047,28 +1047,78 @@ const OQ=[
 {id:'r4',g:'Reading 2 · 1인 가구',ps:P2,q:'혼자 사는 것의 좋은 점과 나쁜 점은 무엇이라고 생각합니까?'},
 {id:'r5',g:'Reading 3 · 추석',ps:P3,q:'추석에 가족들은 무엇을 합니까?'},
 {id:'r6',g:'Reading 3 · 추석',ps:P3,q:'여러분 나라의 큰 명절을 소개해 주세요.'}];
+const HOME=['우리 나라','우리나라','제 나라','저희 나라','고향','제 나라'];
+const CK={
+p1:{need:'your name, where you are from, your job or study, and one more thing (family, hobby, how long in Korea)',kw:[['저는','제 이름','이름은','라고 합니다','이라고 합니다'],['에서 왔','에서 온','출신','사람입니다','사람이에요'],['일하','회사','학생','공부','직업','근무','공장'],['가족','취미','좋아','살고 있','년이 되','년 됐']],
+ ex:'안녕하세요. 저는 네팔에서 온 라주라고 합니다. 한국에 온 지 3년이 되었고 지금은 회사에서 일하고 있습니다. 그리고 주말에는 한국어를 공부하거나 친구들과 운동을 합니다. 앞으로 한국에서 오래 살고 싶어서 한국어를 열심히 배우고 있습니다.'},
+p2:{need:'when you came (year or month) and why you came',tense:1,kw:[['년','월','전에','작년','올해','때'],['위해','때문에','려고','싶어서','하러','결혼','취업','유학','일하','공부']],
+ ex:'저는 2022년 3월에 한국에 왔어요. 한국 회사에서 일하기 위해 왔어요. 처음에는 한국어를 잘 못해서 힘들었지만 지금은 많이 익숙해졌어요. 앞으로 한국어 공부를 더 열심히 하고 싶어요.'},
+p3:{need:'your hometown, Korea, and how they are different',kw:[HOME,['한국'],['다르','다른','차이','반면','지만','보다']],
+ ex:'제 고향은 산이 많은 작은 도시예요. 고향은 날씨가 따뜻하지만 한국은 겨울이 아주 추워요. 그리고 한국은 교통이 편리한 반면에 고향은 버스가 많지 않아요. 또 한국 사람들은 일을 아주 빨리 하는 것 같아요.'},
+p4:{need:'the weekend, how often (보통, 자주, 가끔), and what you do',kw:[['주말','토요일','일요일'],['보통','자주','가끔','항상','주로','매주'],['쉬','청소','운동','공부','쇼핑','영화','요리','빨래','산책','만나','여행','교회','절']],
+ ex:'저는 주말에 보통 집에서 쉬어요. 토요일 오전에는 청소와 빨래를 하고 오후에는 한국어 수업에 가요. 일요일에는 친구들을 만나서 같이 밥을 먹거나 공원에서 산책해요. 주말에 푹 쉬어야 다음 주에 일을 잘할 수 있어요.'},
+p5:{need:'what was difficult and how you solved it',kw:[['어려','힘들','불편','문제','고생'],['해결','그래서','노력','도움','물어','배우','익숙','연습']],
+ ex:'한국 생활에서 가장 어려운 점은 한국어였어요. 처음에는 병원이나 은행에서 말이 안 통해서 힘들었어요. 그래서 사회통합프로그램에서 한국어를 배우기 시작했어요. 모르는 말은 한국 친구에게 물어보면서 연습했어요. 지금은 혼자서도 병원에 갈 수 있게 되었어요.'},
+p6:{need:'how you study (class, book, videos, friends) and how often',kw:[['공부','배우','연습','외우'],['책','학원','수업','유튜브','영상','드라마','앱','사회통합','선생님','친구','단어','동료'],['매일','자주','보통','시간','주말','저녁','아침']],
+ ex:'저는 사회통합프로그램 수업에서 한국어를 배우고 있어요. 집에서는 책으로 문법을 공부하고 매일 단어를 20개씩 외워요. 그리고 출근할 때 유튜브로 한국어 강의를 들어요. 회사에서 한국 동료들과 이야기하면서 말하기도 연습해요.'},
+p7:{need:'what is most needed, that it is your opinion (생각해요), and a reason',kw:[['필요','중요'],['생각','것 같'],['왜냐하면','때문','아서','어서','해서','기 위해','으면','하면']],
+ ex:'저는 한국에 사는 외국인에게 가장 필요한 것은 한국어라고 생각해요. 왜냐하면 한국어를 알아야 병원이나 은행에서 혼자 일을 처리할 수 있기 때문이에요. 또 한국어를 잘하면 한국 사람들과 친구가 되기도 쉬워요. 그래서 외국인들이 한국어를 무료로 배울 수 있는 기회가 더 많아졌으면 좋겠어요.'},
+p8:{need:'5 years later, what you want or plan, and how you will do it',kw:[['5년','오 년','미래','앞으로','후에'],['싶','계획','거예요','것입니다','할 거','려고','꿈','겠']],
+ ex:'5년 후에는 가족과 함께 한국에서 안정적으로 살고 싶어요. 그리고 지금보다 한국어를 더 잘해서 한국 회사에서 좋은 일을 하고 싶어요. 그러기 위해서 지금 사회통합프로그램에서 열심히 공부하고 있어요. 또 돈을 모아서 작은 집도 사고 싶어요.'},
+r1:{min:1,need:'where general trash goes (종량제 봉투)',kw:[['종량제','봉투']],
+ ex:'일반 쓰레기는 종량제 봉투에 넣어서 버립니다.'},
+r2:{need:'your country, and how trash is thrown away there',kw:[HOME,['쓰레기','버리','버려','버립']],
+ ex:'제 고향에서는 분리수거를 잘 하지 않습니다. 보통 모든 쓰레기를 한 봉투에 넣어서 버립니다. 그리고 쓰레기 차가 일주일에 한두 번 와서 쓰레기를 가져갑니다. 한국처럼 분리수거를 하면 환경에 더 좋을 것 같습니다.'},
+r3:{min:1,need:'small-size food or things (작은 크기의 음식이나 물건)',kw:[['작은','소포장','적은 양','소용량'],['음식','물건']],
+ ex:'1인 가구가 늘면서 작은 크기의 음식이나 물건이 많이 팔립니다.'},
+r4:{need:'a good point and a bad point of living alone',kw:[['좋은 점','장점','편하','편리','자유'],['나쁜 점','단점','외롭','외로','심심','힘들','비싸','불편'],['혼자']],
+ ex:'혼자 살면 자유롭게 생활할 수 있는 것이 좋은 점입니다. 내가 원하는 시간에 자고 먹을 수 있습니다. 하지만 아플 때 도와줄 사람이 없어서 외로울 수 있습니다. 그리고 생활비가 많이 들어서 돈을 모으기 어렵습니다.'},
+r5:{min:2,need:'gathering in the hometown, 차례, 성묘 and 송편',kw:[['고향','모여','모이'],['차례'],['성묘'],['송편']],
+ ex:'추석에 가족들은 고향에 모여서 차례를 지내고 성묘를 갑니다. 그리고 송편을 만들어 먹으며 이야기를 나눕니다.'},
+r6:{need:'the holiday name, when it is, who gathers, and what people eat or do',kw:[HOME.concat(['명절','설날','축제']),['월','때','동안','날'],['가족','친척','모여','모이'],['음식','먹','옷','선물','춤','노래','기도','인사','축복']],
+ ex:'제 고향의 가장 큰 명절은 다샤인입니다. 다샤인은 보통 10월에 있고 15일 동안 계속됩니다. 이때 가족과 친척들이 모두 고향에 모여서 어른들에게 축복을 받습니다. 그리고 맛있는 고기 요리를 먹고 그네를 타면서 즐겁게 보냅니다.'}};
+const LINKS=['그리고','그래서','하지만','그런데','그러나','그러면','왜냐하면','때문','지만','는데','은데','면서','려고','기 위해','것 같','다가','으면','후에','동안','아서','어서','해서','여서','와서','워서','가서','나서','봐서','돼서','줘서','거나','처음에는','또',' 때'];
+function checkAns(o,raw){const c=CK[o.id]||{kw:[]},min=c.min||3,t=raw.replace(/\s+/g,' ').trim(),rows=[];
+ const sents=t.split(/(?<=[.?!])\s*|(?<=요|니다|니까)\s+/).map(x=>x.replace(/[.?!,~\s]+$/,'')).filter(Boolean);
+ const n=sents.length;
+ rows.push({k:'Length',v:n>=min?1:n===min-1?.5:0,r:n+' sentence'+(n===1?'':'s'),tip:n>=min?(n>6?'Good. You can stop at about 5 sentences.':'Good length.'):'Say at least '+min+' sentence'+(min===1?'':'s')+'.'});
+ const pol=sents.filter(x=>/(요|니다|니까)$/.test(x)).length,plain=sents.filter(x=>/[^니]다$/.test(x)).length;
+ rows.push({k:'Polite style',v:pol===n?1:pol*2>=n?.5:0,r:pol+' of '+n+' polite',tip:pol===n?'All sentences end politely (-아요/어요 or -ㅂ니다).':plain?'Some sentences end in -다. When speaking, use -아요/어요 or -ㅂ니다.':'End every sentence with -아요/어요 or -ㅂ니다, not 반말.'});
+ const hit=c.kw.filter(g=>g.some(w=>t.includes(w))).length,need=c.kw.length,fr=need?hit/need:1;
+ rows.push({k:'Answers the question',v:fr>=.99?1:fr>=.5?.5:0,r:hit+' of '+need+' key points',tip:fr>=.99?'You covered the key points.':'Mention '+c.need+'.'});
+ if(min>=3){const L=[...new Set(LINKS.filter(w=>t.includes(w)))];rows.push({k:'Linking words',v:L.length>=3?1:L.length?.5:0,r:L.length?L.join(', '):'none',tip:L.length>=3?'Good variety for Level 5.':'Join ideas with words like 그리고, 그래서, 하지만, -아서/어서, -지만, -는데, -기 때문에.'})}
+ if(c.tense){const ok=/(았|었|였|했|왔|갔|봤|됐|났|웠)/.test(t);rows.push({k:'Past tense',v:ok?1:0,r:ok?'used':'not found',tip:ok?'Good, you used the past tense.':'This question is about the past. Use -았어요/었어요 (e.g. 왔어요).'})}
+ if(/[A-Za-z]/.test(t))rows.push({k:'Korean only',v:0,r:'English found',tip:'Say every word in Korean.'});
+ let sc=1+Math.round(4*rows.reduce((a,x)=>a+x.v,0)/rows.length);if(fr<.5)sc=Math.min(sc,2);if(n<min-1)sc=Math.min(sc,2);
+ return {sc,rows,ex:c.ex}}
+function showChk(o){const ta=document.getElementById('ans'),out=document.getElementById('fbOut'),a=ta.value.trim();if(!a){out.innerHTML='<p class="mut">Write or say your answer first.</p>';return}
+ const R=checkAns(o,a);S.set('oc_'+o.id,R.sc);oList();
+ out.innerHTML=`<div class="row"><span class="stars">${R.sc} / 5</span><span class="mut">${R.sc>=4?'Level 5 style answer':R.sc===3?'Good, needs some work':'Keep practising'}</span></div>
+ <div class="scroll"><table class="stack"><thead><tr><th>Check</th><th>Result</th><th>Tip</th></tr></thead><tbody>${R.rows.map(x=>`<tr><td><b style="color:${x.v===1?'var(--ok)':x.v?'var(--mut)':'var(--no)'}">${x.v===1?'✓':x.v?'△':'✗'}</b> ${esc(x.k)}</td><td>${esc(x.r)}</td><td>${esc(x.tip)}</td></tr>`).join('')}</tbody></table></div>
+ ${R.ex?`<div><b>Sample answer:</b><div class="pass" style="margin-top:6px">${esc(R.ex)}</div></div><div class="row">${spk(R.ex)}</div>`:''}
+ <p class="mut" style="font-size:14px">This automatic check looks at length, polite endings, key words and linking words. It cannot find every grammar mistake. For that, copy your answer into a chat with Claude.</p>`}
 const ol=document.getElementById('olist'),op=document.getElementById('opanel');let oCur=S.get('ocur','p1');if(!OQ.some(o=>o.id===oCur))oCur='p1';
-function oList(){ol.innerHTML=OQ.map(o=>{const f=S.get('of_'+o.id,null);return `<button data-o="${o.id}" class="${o.id===oCur?'on':''}"><small>${esc(o.g)}${f&&f.score?' · '+esc(f.score)+'/5':''}</small>${esc(o.q)}</button>`}).join('')}
+function oList(){ol.innerHTML=OQ.map(o=>{const f=S.get('of_'+o.id,null);return `<button data-o="${o.id}" class="${o.id===oCur?'on':''}"><small>${esc(o.g)}${f&&f.score?' · '+esc(f.score)+'/5':S.get('oc_'+o.id,0)?' · '+S.get('oc_'+o.id,0)+'/5':''}</small>${esc(o.q)}</button>`}).join('')}
 ol.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(recOn&&DICT)DICT.stop().catch(()=>{});oCur=b.dataset.o;S.set('ocur',oCur);oList();oShow()};
 function oShow(){const o=OQ.find(x=>x.id===oCur);
  op.innerHTML=`<p class="mut" style="margin:0">${esc(o.g)}</p>${o.ps?`<p style="margin:10px 0 6px"><b>First, read this out loud:</b></p><div class="pass">${esc(o.ps)}</div>`:''}<h3 style="font-size:22px;margin-top:14px">${esc(o.q)}</h3>
  <div class="row" style="margin-bottom:10px">${spk((o.ps?o.ps+' ':'')+o.q)}${DICT?'<button id="mic">● Answer by voice</button>':''}</div>
  ${DICT?'':'<p class="mut" style="font-size:14px;margin:0 0 8px">To answer by voice here, tap the microphone on your phone or computer keyboard.</p>'}
  <textarea id="ans" placeholder="여기에 답을 쓰거나 말하세요. (3–5 sentences)"></textarea><div class="live" id="live"></div>
- <div class="row"><button class="pri" id="fbBtn">${SAMPLE?'Get feedback':'Copy my answer'}</button><button id="clr">Clear</button></div>
- ${SAMPLE?'':'<p class="mut" style="font-size:14px">To get feedback, copy your answer and paste it in a chat with Claude.</p>'}
+ <div class="row"><button class="pri" id="chkBtn">Check my answer</button><button id="fbBtn">${SAMPLE?'Get AI feedback':'Copy my answer'}</button><button id="clr">Clear</button></div>
+ ${SAMPLE?'':'<p class="mut" style="font-size:14px">For a full grammar check, copy your answer and paste it in a chat with Claude.</p>'}
  <div id="fbOut" class="fbk"></div>`;
  const ta=document.getElementById('ans');ta.value=S.get('oa_'+o.id,'');ta.oninput=()=>S.set('oa_'+o.id,ta.value);
  document.getElementById('clr').onclick=()=>{ta.value='';S.set('oa_'+o.id,'');document.getElementById('fbOut').innerHTML=''};
  const old=S.get('of_'+o.id,null);if(old)showFb(old);
  const mic=document.getElementById('mic');if(mic)mic.onclick=()=>{if(recOn){DICT.stop().catch(()=>{});return}DICT.start().catch(err=>{const l=document.getElementById('live');if(l)l.textContent=String(err&&(err.code||err.message||err)).includes('not_granted')?'The microphone is not allowed. You can still type.':'Could not start the microphone. Please try again or type.'})};
- document.getElementById('fbBtn').onclick=()=>SAMPLE?getFb(o):copyAns(o)}
+ document.getElementById('fbBtn').onclick=()=>SAMPLE?getFb(o):copyAns(o);document.getElementById('chkBtn').onclick=()=>showChk(o)}
 function copyAns(o){const t='Question: '+o.q+'\nMy answer: '+document.getElementById('ans').value;const l=document.getElementById('live');try{navigator.clipboard.writeText(t).then(()=>{l.textContent='Copied. Paste it in the chat with Claude.'},()=>{l.textContent='Could not copy. Select the text and copy it yourself.'})}catch(e){l.textContent='Could not copy. Select the text and copy it yourself.'}}
 async function getFb(o){const ta=document.getElementById('ans'),out=document.getElementById('fbOut'),a=ta.value.trim();if(!a){out.innerHTML='<p class="mut">Write or say your answer first.</p>';return}if(busy)return;busy=true;const id=o.id,btn=document.getElementById('fbBtn');btn.disabled=true;btn.textContent='Checking…';out.innerHTML='<p class="mut">Claude is reading your answer…</p>';
  const prompt='You are a friendly examiner and tutor for the speaking part (구술) of the KIIP 사전평가 placement test in Korea. The learner wants a Level 5 placement. Write every explanation in simple, plain English.\n'+(o.ps?'Reading passage:\n'+o.ps+'\n':'')+'Question: '+o.q+'\nLearner answer (it may come from voice typing, so ignore spacing and punctuation): '+a+'\n\nReply with ONLY a JSON object and nothing else, with these keys:\n"score": a whole number from 1 to 5 (5 = a natural, correct and full answer at Level 5; 3 = understandable with some mistakes; 1 = very hard to understand or off topic),\n"good": one short sentence about what was good,\n"fixes": a list of up to 5 objects {"wrong": exact words from the answer, "right": corrected Korean, "why": a short simple English reason}, only for real grammar or word mistakes, empty list if none,\n"better": an improved natural answer in Korean, 3 to 5 sentences, polite -아요/어요 style, keeping the learner own ideas and facts,\n"tip": one short simple English tip for next time.';
  try{const r=await SAMPLE(prompt,{modelTier:'default'});const t=(r&&r.text)||'';const j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));S.set('of_'+id,j);oList();if(oCur===id)showFb(j)}
  catch(e){const c=e&&e.code;const o2=document.getElementById('fbOut');if(o2&&oCur===id)o2.innerHTML=`<p class="mut">${c==='rate_limited'?'Too many requests. Please wait a minute and try again.':c==='not_granted'?'Feedback was not allowed. Copy your answer into the chat instead.':'Could not get feedback this time. Please try again.'}</p>`}
- finally{busy=false;const b=document.getElementById('fbBtn');if(b){b.disabled=false;b.textContent='Get feedback'}}}
+ finally{busy=false;const b=document.getElementById('fbBtn');if(b){b.disabled=false;b.textContent='Get AI feedback'}}}
 function showFb(j){const out=document.getElementById('fbOut');if(!out||!j)return;const n=Math.max(1,Math.min(5,parseInt(j.score,10)||1));const fx=Array.isArray(j.fixes)?j.fixes:[];
  out.innerHTML=`<div class="row"><span class="stars">${n} / 5</span><span class="mut">${n>=4?'Level 5 style answer':n===3?'Good, needs some fixing':'Keep practising'}</span></div>
  <p><b>Good:</b> ${esc(j.good||'')}</p>
