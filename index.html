@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KIIP 사전평가 Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#11131b);--card:light-dark(#fff,#1a1d28);--ink:light-dark(#16213e,#e9ecf5);--mut:light-dark(#5b6378,#9aa2b8);--line:light-dark(#e3e0d8,#2c3142);--pk:light-dark(#d6006f,#ff4fa3);--pkbg:light-dark(#fde8f2,#3a1428);--ok:light-dark(#0b7a43,#4ad48a);--okbg:light-dark(#e3f6ec,#123222);--no:light-dark(#b3261e,#ff7b72);--nobg:light-dark(#fdecea,#3a1716)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Gothic A1","Noto Sans KR",sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:19px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.mut{color:var(--mut)}a{color:var(--pk)}
+button{font:inherit;cursor:pointer;border-radius:10px;min-height:44px;padding:8px 16px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--pk);outline-offset:2px}
+.pri{background:var(--pk);border-color:var(--pk);color:#fff;font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:start;vertical-align:top}th{font-weight:700;color:var(--mut);font-size:13px}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:6px max(5vw,16px);overflow-x:auto}
+.nav a{flex:none;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px}.nav a:hover{background:var(--pkbg)}
+@media(max-width:900px){.nav{position:static}}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.hero h1{font-size:clamp(32px,4.6vw,50px)}
+.omr{background:var(--card);border:2px solid var(--pk);border-radius:16px;padding:20px;display:grid;gap:14px}
+.big{font-family:"Gothic A1";font-weight:800;font-size:clamp(44px,7vw,68px);line-height:1;color:var(--pk)}
+.bar{height:12px;background:var(--pkbg);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pk);border-radius:6px;transition:width .4s}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=date]{font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.dots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dots span{aspect-ratio:1;border-radius:50%;border:2px solid var(--pk);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--pk)}
+.dots span.f{background:var(--pk);color:#fff}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+</style>
+<style>.credit{display:flex;justify-content:flex-end;align-items:center;gap:6px;padding:6px max(5vw,16px);font-size:13px;color:var(--mut);border-bottom:1px solid var(--line)}.credit a{display:inline-flex;align-items:center;gap:5px;font-weight:600;text-decoration:none}.credit svg{width:15px;height:15px;fill:currentColor}</style>
+<div class="credit">Made by: <a href="https://github.com/santoshdahit" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>santoshdahit</a></div>
+<nav class="nav" aria-label="Sections"><a href="#plan">7-week plan</a><a href="#lessons">Lessons &amp; quizzes</a><a href="#vocab">Vocabulary</a><a href="#oral">Speaking</a><a href="#book">Using your book</a><a href="#videos">Videos</a><a href="#test">About the test</a></nav>
+<header class="band"><div class="wrap hero">
+ <div>
+  <p class="mut" style="margin:0 0 6px;font-weight:600">KIIP 사전평가 · CBT</p>
+  <h1>Your KIIP study desk</h1>
+  <p style="max-width:60ch">Start with grammar, from basic to advanced. Each lesson has a short note and a quiz. Follow the 7-week plan, use your 시대에듀 단기완성 book, and watch the free 임준 선생님 videos. Your progress is saved in this browser.</p>
+  <div class="row"><a class="pri" href="#lessons" style="text-decoration:none;padding:10px 18px;border-radius:10px">Start a lesson</a><button id="mockBtn">Take a 20-question mixed test</button></div>
+ </div>
+ <aside class="omr" aria-label="Progress">
+  <div class="row" style="justify-content:space-between"><div><div class="big" id="days">–</div><div class="mut">days until your test window (Jan 25–30)</div></div>
+  <label class="mut" style="font-size:14px">Test date (set when booked)<br><input type="date" id="examDate"></label></div>
+  <div><div class="row" style="justify-content:space-between;font-size:14px"><span>Plan done</span><b id="planPct">0%</b></div><div class="bar"><i id="planBar" style="width:0"></i></div></div>
+  <div><div class="mut" style="font-size:14px;margin-bottom:6px">Lessons with a best score of 80% or more</div><div class="dots" id="dots"></div></div>
+  <div class="card" style="padding:12px 14px;background:var(--pkbg);border-color:transparent"><b>Next:</b> <span id="nextTask">–</span></div>
+ </aside>
+</div></header>
+
+<style>.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.wk label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px dashed var(--line);cursor:pointer}
+.wk input{width:20px;height:20px;margin-top:3px;accent-color:var(--pk);flex:none}.wk label>span{flex:1}
+.wmeta{display:grid;gap:8px;padding:10px 12px;margin:0 0 8px;border-radius:10px;background:var(--pkbg);font-size:14px}.wmeta .go{background:var(--card)}.wmeta .row{gap:6px}
+.go{flex:none;align-self:center;font:inherit;font-size:13px;font-weight:600;min-height:36px;padding:6px 12px;border-radius:20px;background:var(--pkbg);color:var(--pk);border:0;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap;cursor:pointer}.go:hover{filter:brightness(.95)}
+.steps .go{margin-top:6px}
+.pg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--mut);margin:2px 0 8px}.pg input{width:9em;font:inherit;font-size:16px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:40px}.wk .d{text-decoration:line-through;color:var(--mut)}</style>
+<section class="band" id="plan" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap">
+ <h2>7-week plan: grammar first, then mock tests</h2>
+ <p class="mut" style="max-width:70ch">Your test is planned for Jan 25–30, so you have about 7 weeks. About 1 hour a day. The last two weeks are for mock tests and review. Tick each task when you finish it. Book your test date early, because CBT places are first come, first served.</p>
+ <div class="weeks" id="weeks"></div>
+</div></section>
+
+<style>.lgrid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:start}
+.ulist{display:grid;gap:8px}.ulist button{text-align:start;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.ulist button.on{border-color:var(--pk);background:var(--pkbg)}.ulist small{color:var(--mut);display:block;font-size:12px}
+.sc{font-size:13px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--bg);flex:none}.sc.g{background:var(--okbg);color:var(--ok)}
+.note table{margin:8px 0 14px}.note p{margin:.4em 0}.note b{color:var(--pk)}
+.qp{font-size:20px;font-weight:500;margin:6px 0 14px}
+.opts{display:grid;gap:8px}.opts button{text-align:start;font-size:17px}
+.opts button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}.opts button.no{background:var(--nobg);border-color:var(--no);color:var(--no)}
+.fb{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--bg)}
+@media(max-width:800px){.lgrid{grid-template-columns:1fr}.ulist{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}</style>
+<section class="band" id="lessons"><div class="wrap">
+ <h2>Lessons and quizzes, from basic to advanced</h2>
+ <p class="mut" style="max-width:70ch">Go in order. Read the note, then take the quiz. The answer options are shuffled every time, so you can repeat a quiz. Aim for 80% or more before moving on.</p>
+ <div class="lgrid">
+  <div class="ulist" id="ulist"></div>
+  <div class="card" id="panel" aria-live="polite"></div>
+ </div>
+</div></section>
+
+<style>
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}.chips button{flex:none;font-size:14px;min-height:40px;padding:6px 12px;border-radius:20px}.chips button.on{background:var(--pk);border-color:var(--pk);color:#fff}
+.flash{text-align:center;padding:24px 12px;display:grid;gap:12px;justify-items:center}.flash .ko{font-family:"Gothic A1";font-weight:800;font-size:clamp(34px,6vw,52px);line-height:1.1}.flash .en{font-size:20px;font-weight:600}.flash .ex{color:var(--mut)}
+.vtable td:first-child{font-weight:700;white-space:nowrap}.vtable input{width:20px;height:20px;accent-color:var(--pk)}
+</style>
+<section class="band" id="vocab" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap">
+ <h2>Vocabulary: <span id="vcount">500</span> words for Levels 3–5</h2>
+ <p class="mut" style="max-width:70ch">Pick a topic. Learn with flashcards, then check yourself with the quiz. Mark the words you know, and the flashcards will show the others first. These are common test topics. Your book's 소책자 is still your main word list.</p>
+ <div class="chips" id="vtopics"></div>
+ <div class="tabs" id="vmodes"><button data-m="cards" class="on">Flashcards</button><button data-m="quiz">Quiz</button><button data-m="list">Word list</button><button data-m="write">Write it (English → 한글)</button><label class="mut" style="display:flex;align-items:center;gap:6px;font-size:14px;margin-inline-start:auto">Words per set <select id="vsize" style="font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)"><option value="15">15</option><option value="30">30</option><option value="50">50</option><option value="100">100</option><option value="0">All words</option></select></label></div>
+ <div class="card" id="vpanel" aria-live="polite"></div>
+</div></section>
+
+<style>
+.ogrid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:start}
+.olist{display:grid;gap:8px}.olist button{text-align:start;font-size:15px}.olist button.on{border-color:var(--pk);background:var(--pkbg)}.olist small{display:block;color:var(--mut);font-size:12px}
+.pass{background:var(--bg);border-inline-start:4px solid var(--pk);padding:12px 16px;border-radius:8px;font-size:17px;line-height:1.8}
+textarea{width:100%;min-height:150px;font:inherit;font-size:17px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.live{color:var(--mut);font-size:14px;min-height:1.5em;margin:4px 0 8px}.fbk{display:grid;gap:10px;margin-top:14px}.fbk p{margin:0}
+.stars{font-family:"Gothic A1";font-weight:800;font-size:28px;color:var(--pk)}
+@media(max-width:800px){.ogrid{grid-template-columns:1fr}.olist{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+</style>
+<section class="band" id="oral"><div class="wrap">
+ <h2>Speaking (구술) practice</h2>
+ <p class="mut" style="max-width:70ch">Choose a question. Answer by typing, or with your keyboard's microphone, in 3 to 5 sentences. In this saved file, press "Copy my answer" and paste it into a chat with Claude for feedback. (Listening, the voice button and built-in feedback work only in the online version.)</p>
+ <div class="ogrid"><div class="olist" id="olist"></div><div class="card" id="opanel" aria-live="polite"></div></div>
+</div></section>
+
+<style>.steps{counter-reset:s;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.steps .card{position:relative;padding-top:44px}.steps .card::before{counter-increment:s;content:counter(s);position:absolute;top:14px;left:20px;width:24px;height:24px;border-radius:50%;background:var(--pk);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}</style>
+<section class="band" id="book" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap">
+ <h2>How to use your 단기완성 book</h2>
+ <p class="mut" style="max-width:70ch">Your book has 3 parts and a pocket booklet: <b>제1편 핵심 이론</b> (제1장 한국어, 제2장 한국 문화·한국 사회 이해), <b>제2편 실전 모의고사</b> (1–3회), <b>제3편 정답 및 해설</b>, and the <b>소책자 쏙쏙 암기 노트</b>. Don't read it from page 1 to the end. Use each part for a different job.</p>
+ <div class="steps">
+  <div class="card"><h3>제1편 제1장 한국어 + video</h3><p><b>When:</b> weeks 1–2 for the first half, weeks 3–4 for the second half. Read one section at a time while you watch the matching 임준 선생님 lecture. Stop the video and write down every grammar point you don't know.</p><div class="row"><a class="go" href="https://www.youtube.com/watch?v=5pNAkVdL9mI" target="_blank" rel="noopener">▶ Lecture 1 ↗</a><a class="go" href="https://www.youtube.com/playlist?list=PLHpdLbpODnYY9yoDMdn1bCMhNCK9kE2j_" target="_blank" rel="noopener">▶ Full playlist ↗</a></div><div class="row" style="gap:6px;margin-top:8px"><span class="mut" style="font-size:14px">Lessons:</span><button type="button" class="go" data-go="u:rules">Endings</button><button type="button" class="go" data-go="u:lv12">Level 1–2</button><button type="button" class="go" data-go="u:irr">Irregular</button><button type="button" class="go" data-go="u:lv3">Level 3</button><button type="button" class="go" data-go="u:speech">Reported speech</button><button type="button" class="go" data-go="u:lv45">Level 4–5</button></div></div>
+  <div class="card"><h3>제1편 제2장 한국 문화·한국 사회 이해</h3><p><b>When:</b> week 5. It covers Korean culture, history, law and society. Then take the "Korean society basics" lesson and the society and history word topics here.</p><button type="button" class="go" data-go="u:soc">Open lesson →</button></div>
+  <div class="card"><h3>Practice questions, then this page</h3><p><b>When:</b> weeks 1–5, right after each section you read. Do the practice questions in each chapter. For every grammar question you get wrong, open the matching lesson here and take its quiz.</p></div>
+  <div class="card"><h3>소책자 쏙쏙 암기 노트</h3><p><b>When:</b> every day, from today until the test. This is your vocabulary and memory notebook. Learn about 20 words a day, and read it again on the bus or at lunch. Keep going right up to the test day.</p></div>
+  <div class="card"><h3>제2편 실전 모의고사 1–3회 + 제3편 해설</h3><p><b>When:</b> 1회 in week 5, 2회 and 3회 in weeks 6–7. Do each one in 50 minutes, with no breaks. Use the book's mobile OMR auto-grading (scan the QR code in the book).</p><a class="go" href="https://www.youtube.com/watch?v=6s7kg5y2PoE" target="_blank" rel="noopener">▶ Mock test explanation ↗</a></div>
+  <div class="card"><h3>CBT online mock test</h3><p><b>When:</b> weeks 6–7, after 2회. The cover says the book comes with a CBT practice test online. Your real test is on a computer, so do at least one test on a screen. You'll find the access info inside the book.</p></div>
+ </div>
+</div></section>
+
+<style>.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.vid{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.vid:hover{border-color:var(--pk)}.vid .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--pk);background:var(--pkbg);border-radius:20px;padding:2px 10px;margin-bottom:8px}
+.vid b{display:block;font-size:17px;line-height:1.35}.vid span{color:var(--mut);font-size:14px}</style>
+<section class="band" id="videos"><div class="wrap">
+ <h2>Free video lectures (임준 선생님, 시대에듀)</h2>
+ <p class="mut" style="max-width:70ch">These are the official free lectures for your book series. Your book is a 2024 edition, and the newest lectures are for the 2027 edition. That's fine: the grammar is the same.</p>
+ <div class="vids" id="vids"></div>
+</div></section>
+
+<section class="band" id="test" style="background:var(--card);border-top:1px solid var(--line)"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px">
+ <div><h2>About the test</h2>
+ <table class="stack"><thead><tr><th>Item</th><th>What to know</th></tr></thead><tbody>
+ <tr><td>What it does</td><td>It places you in a KIIP level (0 to 5). A higher score means you start at a higher level.</td></tr>
+ <tr><td>Written part</td><td>Multiple choice about Korean (vocabulary, grammar, reading) and Korean society. The official sample paper gives 50 minutes.</td></tr>
+ <tr><td>Speaking part (구술)</td><td>A short interview. Usually you read a short text aloud and answer questions about it and about your own life.</td></tr>
+ <tr><td>Where</td><td>CBT centres in Seoul (Jongno, Insa-dong), Gwangmyeong, and Daejeon.</td></tr>
+ <tr><td>Sign-up</td><td>On kiiptest.org. Sign-up opens every second Thursday, first come, first served.</td></tr>
+ <tr><td>Fee</td><td>38,000원 (in the 2025 notice). Check the current amount when you sign up.</td></tr>
+ <tr><td>Watch out</td><td>If you take the CBT 사전평가 again, your <b>newest</b> score replaces the old one, even if it's lower.</td></tr>
+ </tbody></table></div>
+ <div><h2>Speaking (구술) practice</h2>
+ <p>Practise these in the <a href="#oral">Speaking section</a>, from week 5. Answer in 3 or 4 sentences, using connectors you learned (-아서, -지만, -(으)ㄴ데).</p>
+ <ul style="padding-inline-start:20px">
+ <li>자기소개를 해 보세요. (Introduce yourself.)</li>
+ <li>한국에 언제, 왜 왔어요?</li>
+ <li>고향과 한국의 다른 점은 뭐예요?</li>
+ <li>주말에 보통 뭐 해요?</li>
+ <li>한국 생활에서 어려운 점은 뭐예요?</li>
+ <li>한국어를 어떻게 공부하고 있어요?</li></ul>
+ <h3>Official links</h3>
+ <p><a href="https://www.kiiptest.org">kiiptest.org</a>: sign-up, notices, and results<br><a href="https://www.moj.go.kr/bbs/moj/161/240656/artclView.do">Ministry of Justice sample papers</a> (사전평가 견본)<br><a href="https://www.socinet.go.kr">socinet.go.kr</a>: KIIP information network</p>
+ <p class="mut" style="font-size:14px">Test details come from kiiptest.org notices from 2025 to 2026. Check the newest notice before you book.</p></div>
+</div></section>
+
+<script>
+{
+const S={get(k,d){try{const v=localStorage.getItem('kiip_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('kiip_'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const UNITS=[
+{id:'rules',lv:'Start here',t:'How endings attach',note:`<p>Every verb = <b>stem</b> + <b>ending</b>. Remove 다: 먹다 → 먹 + 어요.</p>
+<table class="stack"><thead><tr><th>Rule</th><th>How</th><th>Example</th></tr></thead><tbody>
+<tr><td>(으) rule</td><td>Stem ends in a consonant → add 으. Ends in a vowel or ㄹ → no 으.</td><td>먹으니까 · 가니까 · 살면</td></tr>
+<tr><td>아/어 rule</td><td>Last vowel is ㅏ or ㅗ → 아. Any other vowel → 어. 하 → 해.</td><td>가요 · 먹어요 · 해요</td></tr>
+<tr><td>Verb vs adjective</td><td>Verbs add 는 in the present tense. Adjectives don't.</td><td>먹는 사람 · 추운 날</td></tr>
+<tr><td>Before a noun</td><td>-는 now · -(으)ㄴ past or adjective · -(으)ㄹ future or possible</td><td>먹는 / 먹은 / 먹을</td></tr>
+<tr><td>ㄹ drops</td><td>ㄹ disappears before ㄴ, ㅂ, ㅅ.</td><td>팔다 → 판, 파는, 파세요</td></tr></tbody></table>
+<p>Many grammar patterns are just one of these three forms plus a word: -는 김에, -(으)ㄴ 채로, -(으)ㄹ 뻔하다.</p>`,qs:[
+['찾다 + -(으)니까',['찾으니까','찾니까','찾아니까','찾는니까'],'Stem 찾 ends in a consonant → add 으.'],
+['만들다 + -(으)면',['만들면','만들으면','만드면','만들어면'],'ㄹ stem → no 으.'],
+['닫다 + -아/어요',['닫아요','닫어요','닫으요','닫해요'],'The vowel is ㅏ → 아.'],
+['마시다 + -아/어요',['마셔요','마시아요','마시요','마샤요'],'ㅣ + 어 → ㅕ.'],
+['지금 책을 ___ 사람이 제 친구예요. (읽다)',['읽는','읽은','읽을','읽다'],'Now + verb → -는.'],
+['이 옷은 저한테 너무 ___ 옷이에요. (작다)',['작은','작는','작을','작아'],'Adjective → -(으)ㄴ, never 는.'],
+['약속을 ___ 뻔했어요. (잊다)',['잊을','잊는','잊은','잊어'],'뻔하다 always takes -(으)ㄹ.'],
+['이건 어제 시장에서 ___ 물건이에요. (팔다, past)',['판','팔은','파는','팔'],'Past → -ㄴ, and ㄹ drops before ㄴ → 판.']]},
+{id:'lv12',lv:'Level 1–2',t:'Particles and basic connectors',note:`<table class="stack"><thead><tr><th>Grammar</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td>에 vs 에서</td><td>에 = going to a place or being in it · 에서 = doing an action in a place</td><td>집에 있어요 · 집에서 쉬어요</td></tr>
+<tr><td>-아서/어서</td><td>because (cannot come before -세요 or -ㅂ시다)</td><td>피곤해서 잤어요</td></tr>
+<tr><td>-(으)니까</td><td>because (OK before a request or suggestion)</td><td>비가 오니까 우산 가져가세요</td></tr>
+<tr><td>-고 싶다</td><td>want to</td><td>보고 싶어요</td></tr>
+<tr><td>-고 나서</td><td>after doing</td><td>먹고 나서</td></tr>
+<tr><td>-(으)면</td><td>if / when</td><td>비가 오면</td></tr>
+<tr><td>보다</td><td>than</td><td>커피보다 차</td></tr></tbody></table>`,qs:[
+['도서관___ 책을 읽어요.',['에서','에','을','로'],'Reading is an action → 에서.'],
+['지금 집___ 있어요.',['에','에서','를','한테'],'있다 is not an action → 에.'],
+['배가 ___ 밥을 먹읍시다.',['고프니까','고파서','고프지만','고프면서'],'Before -ㅂ시다, only -(으)니까 works.'],
+['어제 너무 ___ 일찍 잤어요.',['피곤해서','피곤하려고','피곤하자마자','피곤한 김에'],'A simple past reason → -아서/어서 is fine.'],
+['저는 커피___ 차를 더 좋아해요.',['보다','처럼','만큼','까지'],'보다 = than.'],
+['저는 주말에 영화를 ___ 싶어요.',['보고','봐서','보면','보니까'],'want to = -고 싶다.'],
+['밥을 ___ 커피를 마셔요.',['먹고 나서','먹으려고','먹는 바람에','먹을수록'],'after doing = -고 나서.'],
+['내일 비가 ___ 집에 있을 거예요.',['오면','와서','오지만','오려고'],'if = -(으)면.'],
+['시간이 ___ 택시를 탑시다.',['없으니까','없어서','없지만','없는데도'],'A suggestion follows → -(으)니까.']]},
+{id:'lv3',lv:'Level 3',t:'Purpose, time, reasons',note:`<table class="stack"><thead><tr><th>Grammar</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td>-(으)려고</td><td>in order to</td><td>돈을 모으려고 일해요</td></tr>
+<tr><td>-(으)면서</td><td>while (two things at once)</td><td>음악을 들으면서</td></tr>
+<tr><td>-(으)ㄹ 때</td><td>when</td><td>어렸을 때</td></tr>
+<tr><td>-아/어 본 적이 있다</td><td>have tried before</td><td>가 본 적이 있어요</td></tr>
+<tr><td>-게 되다</td><td>came to / ended up</td><td>이사 가게 됐어요</td></tr>
+<tr><td>-(으)ㄹ지도 모르다</td><td>might</td><td>비가 올지도 몰라요</td></tr>
+<tr><td>-는 바람에 / -(으)ㄴ 덕분에</td><td>because of: bad result / good result</td><td>늦잠을 자는 바람에 · 도와준 덕분에</td></tr></tbody></table>`,qs:[
+['돈을 ___ 아르바이트를 해요.',['모으려고','모으는 바람에','모으자마자','모으다가'],'Purpose → -(으)려고.'],
+['음악을 ___ 공부해요.',['들으면서','듣느라고','들은 김에','들을 리가'],'Two things at once → -(으)면서. (듣다 → 들으면서)'],
+['어렸을 ___ 시골에서 살았어요.',['때','동안','후에','전에'],'-(으)ㄹ 때 = when.'],
+['제주도에 가 ___ 적이 있어요?',['본','볼','보는','봐'],'-아/어 본 적이 있다 = have tried before.'],
+['내일은 길이 ___ 일찍 출발하세요.',['막힐지도 모르니까','막혔더니','막히던데','막힌 김에'],'A guess about the future → -(으)ㄹ지도 모르다.'],
+['늦잠을 ___ 회사에 지각했어요.',['자는 바람에','자는 덕분에','자도록','자는 대신에'],'Bad result → -는 바람에.'],
+['친구가 ___ 이사를 빨리 끝냈어요.',['도와준 덕분에','도와주는 바람에','돕느라고','도와줄수록'],'Good result → 덕분에.'],
+['회사 일 때문에 부산으로 이사를 ___.',['가게 됐어요','가 봤어요','갈 뻔했어요','가 놓았어요'],'It happened because of something else → -게 되다.']]},
+{id:'irr',lv:'Level 2–3',t:'Irregular verbs',note:`<table class="stack"><thead><tr><th>Type</th><th>Change before a vowel</th><th>Example</th></tr></thead><tbody>
+<tr><td>ㄷ</td><td>ㄷ → ㄹ</td><td>듣다 → 들어요, 걷다 → 걸어요, 묻다 → 물어요</td></tr>
+<tr><td>ㅂ</td><td>ㅂ → 우 (돕다, 곱다 → 오)</td><td>춥다 → 추워요, 돕다 → 도와요</td></tr>
+<tr><td>ㅅ</td><td>ㅅ disappears</td><td>낫다 → 나아요, 짓다 → 지어요</td></tr>
+<tr><td>르</td><td>르 → ㄹ라/ㄹ러</td><td>모르다 → 몰라요, 부르다 → 불러요</td></tr>
+<tr><td>ㅎ</td><td>ㅎ disappears, vowel → ㅐ</td><td>빨갛다 → 빨개요, 그렇다 → 그래요</td></tr>
+<tr><td>으</td><td>으 disappears</td><td>바쁘다 → 바빠요, 크다 → 커요</td></tr>
+<tr><td>ㄹ</td><td>ㄹ drops before ㄴ, ㅂ, ㅅ</td><td>살다 → 사세요, 만들다 → 만드는</td></tr></tbody></table>
+<p>Not irregular: 받다 → 받아요, 입다 → 입어요, 웃다 → 웃어요.</p>`,qs:[
+['날씨가 너무 ___. (춥다)',['추워요','춥어요','추와요','춥아요'],'ㅂ → 우: 추워요.'],
+['친구를 ___. (돕다)',['도와요','도워요','돕아요','돕어요'],'돕다 is special: ㅂ → 오 → 도와요.'],
+['저는 매일 라디오를 ___. (듣다)',['들어요','듣어요','들아요','듣아요'],'ㄷ → ㄹ: 들어요.'],
+['감기가 다 ___. (낫다)',['나았어요','낫았어요','났어요','나섰어요'],'ㅅ disappears: 나았어요.'],
+['그 사람 이름을 ___. (모르다)',['몰라요','모라요','몰러요','모르어요'],'르 → ㄹ라: 몰라요.'],
+['KTX는 아주 ___. (빠르다)',['빨라요','빠러요','빠라요','빨러요'],'르 → ㄹ라: 빨라요.'],
+['요즘 일이 ___ 못 만났어요. (바쁘다)',['바빠서','바쁘어서','바뻐서','바쁘서'],'으 disappears: 바빠서.'],
+['사과가 ___. (빨갛다)',['빨개요','빨갛아요','빨가요','빨거요'],'ㅎ disappears, vowel → ㅐ: 빨개요.'],
+['어디에 ___? (살다, polite question)',['사세요','살으세요','살세요','사르세요'],'ㄹ drops before ㅅ: 사세요.'],
+['김치를 ___ 방법을 배웠어요. (만들다)',['만드는','만들는','만들은','만들으는'],'ㄹ drops before ㄴ: 만드는.']]},
+{id:'speech',lv:'Level 3–4',t:'Reported speech (간접화법)',note:`<table class="stack"><thead><tr><th>Original</th><th>Verb</th><th>Adjective</th><th>Noun</th></tr></thead><tbody>
+<tr><td>Statement</td><td>간다고 / 먹는다고</td><td>춥다고</td><td>학생이라고</td></tr>
+<tr><td>Question</td><td>가냐고 / 먹냐고</td><td>춥냐고</td><td>학생이냐고</td></tr>
+<tr><td>Command</td><td>가라고 / 먹으라고</td><td></td><td></td></tr>
+<tr><td>Suggestion</td><td>가자고 / 먹자고</td><td></td><td></td></tr></tbody></table>
+<p><b>주다:</b> the thing goes to the person who said it → <b>달라고</b>. It goes to someone else → <b>주라고</b>.</p>
+<p><b>반말 -아/어:</b> 나는 … 해 = a statement. (너) … 해! = a command.</p>
+<p><b>Short forms:</b> 간대요 (statement) · 가냬요 (question) · 가래요 (command) · 가재요 (suggestion)</p>`,qs:[
+['친구가 "어디에 가?"라고 물었어요. → 어디에 ___ 물었어요.',['가냐고','간다고','가자고','가라고'],'Question → -냐고.'],
+['친구가 "나는 매일 운동해."라고 했어요. → 매일 ___ 했어요.',['운동한다고','운동하라고','운동하다고','운동하냐고'],'나는 → a statement → 운동한다고.'],
+['엄마가 "날씨가 추워."라고 했어요. → 날씨가 ___ 했어요.',['춥다고','춥는다고','추우라고','춥자고'],'Adjective statement → -다고.'],
+['동생이 "나는 학생이야."라고 했어요. → 학생___ 했어요.',['이라고','이냐고','이다고','이자고'],'Noun statement → (이)라고.'],
+['친구가 "같이 영화 보자."라고 했어요. → 영화를 ___ 했어요.',['보자고','본다고','보냐고','보라고'],'Suggestion → -자고.'],
+['손님이 "물 좀 주세요."라고 했어요. → 물을 ___ 했어요.',['달라고','주라고','준다고','주자고'],'The customer gets the water → 달라고.'],
+['사장님이 "이 서류를 김 대리에게 주세요."라고 하셨어요. → 김 대리에게 ___ 하셨어요.',['주라고','달라고','주자고','준다고'],'Someone else gets it → 주라고.'],
+['의사가 "푹 쉬세요."라고 했어요. → 푹 ___ 했어요.',['쉬라고','쉰다고','쉬자고','쉬냐고'],'Advice or command to me → -(으)라고.'],
+['민수 씨가 "내일 회사에 안 와요."라고 했어요. → 내일 안 ___.',['온대요','오래요','오재요','오냬요'],'Statement short form → -ㄴ/는대요.']]},
+{id:'lv45',lv:'Level 4–5',t:'Advanced patterns',note:`<table class="stack"><thead><tr><th>Grammar</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td>-더니</td><td>I saw something, then this happened (another person)</td><td>하늘이 흐리더니 비가 와요</td></tr>
+<tr><td>-았/었더니</td><td>I did X, then found Y (about me)</td><td>창문을 열었더니 시원했어요</td></tr>
+<tr><td>-는 김에</td><td>since I'm doing X anyway</td><td>가는 김에 우유도 사요</td></tr>
+<tr><td>-(으)ㄹ 리가 없다</td><td>there's no way</td><td>거짓말할 리가 없어요</td></tr>
+<tr><td>-기는커녕</td><td>not even X; the opposite happened (look for 만, 오히려)</td><td>모으기는커녕 빚만 늘었어요</td></tr>
+<tr><td>-느라고</td><td>busy doing X → bad result</td><td>숙제하느라고 못 잤어요</td></tr>
+<tr><td>-다가</td><td>while doing X, interrupted</td><td>운전하다가 전화를 받았어요</td></tr>
+<tr><td>-도록</td><td>so that</td><td>잘 들리도록</td></tr>
+<tr><td>-(으)ㄹ 뻔하다</td><td>almost happened</td><td>넘어질 뻔했어요</td></tr>
+<tr><td>-(으)ㄹ 걸 그랬다</td><td>should have (regret)</td><td>가져올 걸 그랬어요</td></tr>
+<tr><td>-(으)ㄴ 채로</td><td>still in that state</td><td>불을 켠 채로</td></tr>
+<tr><td>-기 마련이다</td><td>naturally happens</td><td>실수하기 마련이에요</td></tr>
+<tr><td>-(으)ㄹ수록</td><td>the more… the more</td><td>살수록 좋아요</td></tr>
+<tr><td>-(으)ㄹ 뿐만 아니라</td><td>not only… but also</td><td>맛있을 뿐만 아니라 싸요</td></tr></tbody></table>`,qs:[
+['민수 씨가 열심히 ___ 시험에 합격했어요.',['공부하더니','공부하는 김에','공부하느라고','공부하도록'],'I saw someone else do X → result: -더니.'],
+['제가 창문을 ___ 시원한 바람이 들어왔어요.',['열었더니','여는 김에','여느라고','열도록'],'I did X → found Y: -았/었더니.'],
+['마트에 ___ 우유도 좀 사 오세요.',['가는 김에','가는 바람에','가느라고','갔더니'],'Since you\'re going anyway → -는 김에.'],
+['민수 씨는 정직해요. 거짓말을 ___.',['할 리가 없어요','하기 마련이에요','할 걸 그랬어요','할 뻔했어요'],'No way → -(으)ㄹ 리가 없다.'],
+['돈을 ___ 빚만 늘었어요.',['모으기는커녕','모으느라고','모으는 김에','모으도록'],'The opposite happened (만) → -기는커녕.'],
+['감기가 ___ 오히려 더 심해졌어요.',['낫기는커녕','낫느라고','낫는 김에','낫도록'],'오히려 → -기는커녕.'],
+['어젯밤에 숙제를 ___ 잠을 못 잤어요.',['하느라고','하더니','하는 김에','하도록'],'Busy doing X → bad result: -느라고.'],
+['뒤에 있는 사람도 잘 들을 수 있___ 크게 말해 주세요.',['도록','더니','는 김에','기는커녕'],'so that → -도록.'],
+['길이 미끄러워서 넘어질 ___.',['뻔했어요','리가 없어요','걸 그랬어요','마련이에요'],'Almost → -(으)ㄹ 뻔하다.'],
+['비가 올 줄 알았으면 우산을 가져올 ___.',['걸 그랬어요','뻔했어요','리가 없어요','마련이에요'],'Regret → -(으)ㄹ 걸 그랬다.'],
+['너무 피곤해서 불을 켠 ___ 잠이 들었어요.',['채로','김에','바람에','덕분에'],'Still in that state → -(으)ㄴ 채로.'],
+['운전을 ___ 전화를 받으면 위험해요.',['하다가','하더니','하느라고','하도록'],'Interrupting an action → -다가.'],
+['열심히 노력하면 좋은 결과가 있___.',['기 마련이에요','을 리가 없어요','기는커녕','을 걸 그랬어요'],'A general truth → -기 마련이다.'],
+['그 식당은 음식이 ___ 가격도 싸요.',['맛있을 뿐만 아니라','맛있는 반면에','맛있더라도','맛있을 테니까'],'not only… also (도) → -(으)ㄹ 뿐만 아니라.']]},
+{id:'voc1',lv:'Vocabulary · Level 3–4',t:'Life and work words',note:`<table class="stack"><thead><tr><th>Topic</th><th>Words</th></tr></thead><tbody>
+<tr><td>Housing</td><td>월세 monthly rent · 전세 big-deposit lease, no monthly rent · 보증금 deposit · 관리비 building fee · 계약서 contract · 집주인 landlord</td></tr>
+<tr><td>Work</td><td>출근/퇴근 go to / leave work · 야근 night overtime · 회식 team dinner · 연봉 yearly salary · 승진 promotion · 출장 business trip · 퇴직금 severance pay · 근로계약서 work contract</td></tr>
+<tr><td>Hospital</td><td>진료 treatment · 증상 symptom · 처방전 prescription · 입원/퇴원 enter / leave hospital · 건강보험 health insurance</td></tr>
+<tr><td>Shopping</td><td>환불 refund · 교환 exchange · 할인 discount · 배송 delivery · 영수증 receipt</td></tr>
+<tr><td>Bank</td><td>계좌 account · 송금 sending money · 대출 loan · 환전 currency exchange · 저축 saving · 수수료 fee</td></tr>
+<tr><td>Daily life</td><td>분리수거 sorting recycling · 종량제 봉투 pay-per-bag · 대중교통 public transport · 환승 transfer (bus/subway) · 민원 public service request</td></tr></tbody></table>`,qs:[
+['집을 빌릴 때 매달 내는 돈은?',['월세','전세','보증금','관리비'],'월세 = rent you pay every month.'],
+['큰돈을 맡기고 매달 집세를 내지 않는 방식은?',['전세','월세','관리비','계약금'],'전세 = a big deposit and no monthly rent. You get the deposit back at the end.'],
+['일이 많아서 밤늦게까지 회사에서 일하는 것은?',['야근','출근','회식','휴가'],'야근 = working late at night.'],
+['일이 끝난 후 회사 사람들이 함께 식사하는 것은?',['회식','야근','출장','회의'],'회식 = team dinner after work.'],
+['1년 동안 받는 월급 전체를 무엇이라고 합니까?',['연봉','시급','보너스','퇴직금'],'연봉 = yearly salary. 시급 = hourly pay.'],
+['회사에서 더 높은 자리로 올라가는 것은?',['승진','퇴직','출장','연수'],'승진 = promotion.'],
+['의사가 써 주는 약 종이는?',['처방전','진단서','영수증','예약증'],'처방전 = prescription. You take it to the pharmacy.'],
+['산 물건을 돌려주고 돈을 다시 받는 것은?',['환불','교환','할인','배송'],'환불 = refund. 교환 = swap for another item.'],
+['쓰레기를 종류별로 나누어 버리는 것은?',['분리수거','재활용','청소','정리'],'분리수거 = sorting rubbish by type.'],
+['다른 사람의 계좌로 돈을 보내는 것은?',['송금','저축','대출','환전'],'송금 = sending money.'],
+['은행에서 돈을 빌리는 것은?',['대출','송금','저축','수수료'],'대출 = loan.'],
+['버스에서 내려 지하철로 갈아타는 것은?',['환승','환전','환불','환영'],'환승 = transfer between bus and subway.']]},
+{id:'voc2',lv:'Vocabulary · Level 4–5',t:'Society, economy and law words',note:`<table class="stack"><thead><tr><th>Topic</th><th>Words</th></tr></thead><tbody>
+<tr><td>Society</td><td>저출산 low birth rate · 고령화 ageing society · 다문화 multicultural · 맞벌이 both partners work · 핵가족 nuclear family · 인구 people / population</td></tr>
+<tr><td>Economy</td><td>물가 prices · 실업률 unemployment rate · 경기 economy (good/bad times) · 소비 spending · 수출/수입 export / import · 세금 tax · 연말정산 year-end tax settlement</td></tr>
+<tr><td>Law and politics</td><td>헌법 constitution · 권리 right · 의무 duty · 납세 paying tax · 선거 election · 투표 voting · 삼권분립 separation of powers</td></tr>
+<tr><td>Culture</td><td>명절 traditional holiday · 차례 ancestral memorial rite · 성묘 visiting family graves · 세배 New Year bow · 전통 tradition</td></tr>
+<tr><td>Environment</td><td>환경 오염 pollution · 재활용 recycling · 에너지 절약 saving energy · 미세먼지 fine dust</td></tr></tbody></table>
+<p>These words show up in both the reading questions and the 한국사회이해 questions. Learn the Korean definitions, because the test explains words in Korean.</p>`,qs:[
+['아이를 적게 낳는 현상은?',['저출산','고령화','다문화','맞벌이'],'저출산 = few babies being born.'],
+['노인 인구가 많아지는 현상은?',['고령화','저출산','핵가족','도시화'],'고령화 = an ageing society.'],
+['부부가 둘 다 돈을 버는 것은?',['맞벌이','맞선','맞춤','맞장구'],'맞벌이 = both partners work.'],
+['물건 값이 전체적으로 오르는 것은?',['물가 상승','경기 회복','실업률 감소','수출 증가'],'물가 = general prices. 상승 = going up.'],
+['일하고 싶지만 일자리가 없는 사람의 비율은?',['실업률','출산율','물가','세율'],'실업률 = unemployment rate.'],
+['1년 동안 낸 세금을 다시 계산해서 돌려받거나 더 내는 것은?',['연말정산','퇴직금','국민연금','자동이체'],'연말정산 = the year-end tax check at work.'],
+['나라의 가장 기본이 되는 법은?',['헌법','민법','형법','조례'],'헌법 = the constitution, the top law.'],
+['국민이 세금을 내야 하는 의무는?',['납세의 의무','국방의 의무','교육의 의무','근로의 의무'],'납세 = paying tax.'],
+['명절 아침에 조상에게 음식을 차려 놓고 인사하는 것은?',['차례','성묘','세배','돌잔치'],'차례 = the food memorial rite at home. 성묘 = visiting graves.'],
+['설날에 어른께 절하며 새해 인사를 하는 것은?',['세배','차례','성묘','집들이'],'세배 = the New Year bow.'],
+['여러 나라의 문화가 함께 있는 것은?',['다문화','전통문화','대중문화','식문화'],'다문화 = many cultures together.'],
+['다 쓴 물건을 다시 사용할 수 있게 만드는 것은?',['재활용','절약','소비','오염'],'재활용 = recycling.']]},
+{id:'idm',lv:'Vocabulary · Level 5',t:'Idioms and proverbs',note:`<table class="stack"><thead><tr><th>Expression</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>발이 넓다</td><td>knows many people</td></tr><tr><td>눈이 높다</td><td>has high standards</td></tr><tr><td>손이 크다</td><td>gives or makes a lot (generous)</td></tr><tr><td>입이 무겁다</td><td>keeps secrets</td></tr><tr><td>귀가 얇다</td><td>believes others too easily</td></tr><tr><td>미역국을 먹다</td><td>fails an exam</td></tr><tr><td>바가지를 쓰다</td><td>gets overcharged</td></tr><tr><td>눈코 뜰 새 없다</td><td>extremely busy</td></tr><tr><td>시치미를 떼다</td><td>pretends not to know</td></tr>
+<tr><td>식은 죽 먹기</td><td>very easy</td></tr><tr><td>하늘의 별 따기</td><td>very hard to get</td></tr><tr><td>그림의 떡</td><td>something you want but can't have</td></tr><tr><td>소 잃고 외양간 고친다</td><td>fixing it when it's too late</td></tr><tr><td>백지장도 맞들면 낫다</td><td>it's easier when people help each other</td></tr><tr><td>가는 말이 고와야 오는 말이 곱다</td><td>speak kindly and others will speak kindly to you</td></tr></tbody></table>
+<p>Questions about Level 5 expressions often ask you to choose the idiom that fits a short story.</p>`,qs:[
+['민수 씨는 어디를 가도 아는 사람이 있어요. 민수 씨는 ___.',['발이 넓어요','눈이 높아요','손이 커요','귀가 얇아요'],'Knows many people → 발이 넓다.'],
+['그 친구에게 비밀을 말해도 괜찮아요. 그 친구는 ___.',['입이 무거워요','입이 가벼워요','귀가 얇아요','눈이 높아요'],'Keeps secrets → 입이 무겁다.'],
+['열심히 준비했는데 시험에서 떨어졌어요. 시험에서 ___.',['미역국을 먹었어요','바가지를 썼어요','시치미를 떼었어요','손이 커요'],'Failed an exam → 미역국을 먹다.'],
+['관광지에서 물건을 원래 값보다 훨씬 비싸게 샀어요. ___.',['바가지를 썼어요','미역국을 먹었어요','발이 넓어요','그림의 떡이에요'],'Overcharged → 바가지를 쓰다.'],
+['요즘 회사 일이 너무 많아서 ___ 바빠요.',['눈코 뜰 새 없이','식은 죽 먹기처럼','발이 넓게','입이 무겁게'],'Extremely busy → 눈코 뜰 새 없다.'],
+['동생은 광고만 보면 바로 믿고 물건을 사요. 동생은 ___.',['귀가 얇아요','입이 무거워요','발이 넓어요','손이 커요'],'Believes too easily → 귀가 얇다.'],
+['이 문제는 정말 쉬워요. ___예요.',['식은 죽 먹기','하늘의 별 따기','그림의 떡','미역국'],'Very easy → 식은 죽 먹기.'],
+['서울에서 싸고 좋은 집을 찾는 것은 ___예요.',['하늘의 별 따기','식은 죽 먹기','바가지','그림의 떡'],'Very hard → 하늘의 별 따기.'],
+['도둑이 들어온 후에야 문에 자물쇠를 달았어요. 이럴 때 쓰는 속담은?',['소 잃고 외양간 고친다','백지장도 맞들면 낫다','가는 말이 고와야 오는 말이 곱다','그림의 떡'],'Fixing it too late → 소 잃고 외양간 고친다.'],
+['혼자 하면 힘든 일도 같이 하면 쉽습니다. 이럴 때 쓰는 속담은?',['백지장도 맞들면 낫다','소 잃고 외양간 고친다','하늘의 별 따기','식은 죽 먹기'],'Working together makes it easier → 백지장도 맞들면 낫다.'],
+['내가 먼저 친절하게 말해야 다른 사람도 친절하게 말해요. 이럴 때 쓰는 속담은?',['가는 말이 고와야 오는 말이 곱다','백지장도 맞들면 낫다','소 잃고 외양간 고친다','그림의 떡'],'Speak kindly, get kindness back.'],
+['정말 갖고 싶지만 너무 비싸서 살 수 없는 것은 ___이에요.',['그림의 떡','식은 죽','하늘의 별','바가지'],'Want it but cannot have it → 그림의 떡.']]},
+{id:'soc',lv:'한국사회이해',t:'Korean society basics',note:`<table class="stack"><thead><tr><th>Topic</th><th>Key facts</th></tr></thead><tbody>
+<tr><td>Symbols</td><td>국기 태극기 · 국가 애국가 · 국화 무궁화 · 수도 서울</td></tr>
+<tr><td>Holidays</td><td>3·1절 · 현충일 6/6 · 광복절 8/15 · 개천절 10/3 · 한글날 10/9 · 설날 (음력 1/1) · 추석 (음력 8/15)</td></tr>
+<tr><td>Phone numbers</td><td>112 police · 119 fire and ambulance · 1345 foreigner help centre</td></tr>
+<tr><td>Government</td><td>Three branches: 국회 (laws) · 정부 (runs the country) · 법원 (courts). President: 5 years, one term. 국회의원: 4 years.</td></tr>
+<tr><td>Life</td><td>Free compulsory school for 9 years (초 6 + 중 3) · 4대 보험 · 종량제 봉투 for rubbish · 돌잔치 = first birthday</td></tr>
+<tr><td>History</td><td>세종대왕 made 한글 · 1945 liberation (광복)</td></tr></tbody></table>
+<p>Your book's 한국사회이해 part covers much more. Use this as a quick review.</p>`,qs:[
+['대한민국의 국화는 무엇입니까?',['무궁화','진달래','장미','벚꽃'],'국화 (national flower) = 무궁화.'],
+['한글을 만든 사람은 누구입니까?',['세종대왕','이순신','광개토대왕','신사임당'],'세종대왕 made 한글.'],
+['한글날은 언제입니까?',['10월 9일','10월 3일','8월 15일','6월 6일'],'한글날 = Oct 9. Oct 3 is 개천절.'],
+['광복절은 무엇을 기념하는 날입니까?',['일본으로부터 독립한 날','나라를 처음 세운 날','헌법을 만든 날','전쟁에서 돌아가신 분을 기리는 날'],'광복절 (8/15) = liberation in 1945.'],
+['집에 불이 났을 때 전화하는 번호는?',['119','112','1345','114'],'119 = fire and ambulance. 112 = police.'],
+['외국인이 생활 도움이 필요할 때 전화하는 곳은?',['1345','119','112','120'],'1345 = 외국인종합안내센터.'],
+['한국 대통령의 임기는?',['5년 (한 번만)','4년 (두 번까지)','6년','7년'],'5 years, one term only.'],
+['법을 만드는 곳은 어디입니까?',['국회','법원','정부','헌법재판소'],'국회 (National Assembly) makes laws.'],
+['추석은 언제입니까?',['음력 8월 15일','양력 8월 15일','음력 1월 1일','양력 1월 1일'],'추석 = lunar Aug 15.'],
+['한국의 의무교육 기간은?',['초등학교와 중학교 9년','초등학교 6년','고등학교까지 12년','유치원부터 15년'],'Compulsory education = elementary + middle school (9 years).'],
+['아이의 첫 번째 생일 잔치를 무엇이라고 합니까?',['돌잔치','환갑','백일','집들이'],'돌잔치 = first birthday. 백일 = day 100.'],
+['쓰레기를 버릴 때 사용하는 봉투는?',['종량제 봉투','장바구니','택배 상자','비닐 우산'],'Rubbish goes in 종량제 봉투 (pay-per-bag).']]}
+];
+
+const VIDS=[
+['Start here','[2027] 사전평가 단기완성 1강: 한국어','Newest lecture for your book series. Watch it in weeks 1–2.','https://www.youtube.com/watch?v=5pNAkVdL9mI'],
+['Playlist','KIIP 사전평가 단기완성: full playlist','All the lectures for the book, in order.','https://www.youtube.com/playlist?list=PLHpdLbpODnYY9yoDMdn1bCMhNCK9kE2j_'],
+['Weeks 3–4','사전평가 Speed 특강: 한국어','A fast review of the key points to get a high score.','https://www.youtube.com/watch?v=ae2Cp8GmA6I'],
+['Weeks 1–2','[2025] 사전평가 단기완성 lecture','The 2025 edition lecture, close to your 2024 book.','https://www.youtube.com/watch?v=rMhiFtrsPBE'],
+['Weeks 6–7','[2026] 사전평가 실전 모의고사 2회','Do the test yourself first, then watch the explanation.','https://www.youtube.com/watch?v=6s7kg5y2PoE'],
+['Weeks 6–7','[2025] 사전평가 실전 모의고사 4회','More mock test practice with explanations.','https://www.youtube.com/watch?v=PtIN-BTUPnU'],
+['Weeks 6–7','[2025] 사전평가 실전 모의고사 5회','Last mock test before your exam.','https://www.youtube.com/watch?v=11iwbhiFGlc']];
+
+const WEEKS=[
+['Weeks 1–2 · Basics (Dec 8–21)',['Check kiiptest.org for the sign-up date of the Jan 25–30 test session','Lesson: How endings attach (80%+)','Lesson: Level 1–2 particles and connectors (80%+)','Lesson: Irregular verbs (80%+)','Watch 단기완성 1강 (한국어) with the book','소책자 쏙쏙 암기 노트: 20 words a day, every day','Lesson: Life and work words (80%+)','Vocabulary: 20 flashcards a day']],
+['Weeks 3–4 · Intermediate (Dec 22–Jan 4)',['Lesson: Level 3 (80%+)','Lesson: Reported speech (80%+)','Book: finish 제1편 제1장 한국어 (theory and practice questions)','Watch the Speed 특강','Read 1 short Korean text a day out loud','Mixed 20-question test: 80%+','Lesson: Society, economy and law words (80%+)']],
+['Week 5 · Advanced + society (Jan 5–11)',['Lesson: Level 4–5 patterns (80%+)','Lesson: Korean society basics (80%+)','Book: 제1편 제2장 한국 문화·한국 사회 이해','Book: 제2편 제1회 실전 모의고사 in 50 minutes, then check with 제3편 해설','Speaking: 2 questions a day out loud','Mixed 20-question test: 85%+','Lesson: Idioms and proverbs (80%+)','Speaking: answer 2 questions a day and get feedback']],
+['Weeks 6–7 · Test mode (Jan 12–25)',['Book: 제2편 제2회 실전 모의고사 in 50 minutes, then check with 제3편 해설','Book: 제2편 제3회 실전 모의고사 in 50 minutes, then check with 제3편 해설','CBT online mock test from the book (on a computer)','Watch 2 모의고사 explanation videos','Redo every quiz under 90% here','Day before: rest, check the test centre address and your ID card','Speaking: score 4/5 or more on all 14 questions','Vocabulary: 80%+ on every topic quiz']]];
+
+const LMAP=[['How endings attach','u:rules'],['Level 1–2','u:lv12'],['Irregular','u:irr'],['Level 3 (','u:lv3'],['Reported speech','u:speech'],['Level 4–5','u:lv45'],['Korean society','u:soc'],['Life and work words','u:voc1'],['Society, economy and law','u:voc2'],['Idioms','u:idm'],['kiiptest.org','https://www.kiiptest.org'],['1강','v:0'],['Speed 특강','v:2'],['explanation videos','v:4'],['Mixed 20-question','mock'],['Redo every quiz','#lessons'],['Vocabulary','#vocab'],['Speaking','#oral'],['소책자','#book'],['CBT online','#book'],['Book:','#book'],['Day before','#test']];
+const WMETA=[
+{b:'제1편 제1장 한국어 · first half',pg:'ch1',half:1,u:['rules','lv12','irr','voc1'],v:0},
+{b:'제1편 제1장 한국어 · second half',pg:'ch1',half:2,u:['lv3','speech','voc2'],v:2},
+{b:'제1편 제2장 한국 문화·한국 사회 이해 + 제2편 제1회',pg:'ch2',half:0,u:['lv45','soc','idm'],v:4},
+{b:'제2편 제2·3회 실전 모의고사 + 제3편 해설',pg:'m2',half:0,u:[],v:5}];
+const pgText=()=>'';
+const UNAME=id=>{const u=UNITS.find(x=>x.id===id);return u?u.t:id};
+function metaHtml(i){const m=WMETA[i];if(!m)return '';const p=pgText(m.pg,m.half);
+ return `<div class="wmeta"><div><span class="mut">Book:</span> <b>${esc(m.b)}</b>${p?' <span class="mut">· '+esc(p)+'</span>':''}</div>${m.u.length?`<div class="row"><span class="mut">Lessons:</span>${m.u.map(id=>`<button type="button" class="go" data-go="u:${id}">${esc(UNAME(id))}</button>`).join('')}</div>`:''}<div><span class="mut">Video:</span> <a class="go" href="${VIDS[m.v][3]}" target="_blank" rel="noopener">▶ ${esc(VIDS[m.v][1])} ↗</a></div></div>`}
+const bookLine=id=>{const i=WMETA.findIndex(m=>m.u.includes(id));if(i<0)return '';const m=WMETA[i],soc=id==='soc';const ch=soc?'제1편 제2장 한국 문화·한국 사회 이해':'제1편 제1장 한국어 · '+(m.half===1?'first half':'second half');const p=soc?pgText('ch2',0):pgText('ch1',m.half);
+ return `<div class="wmeta" style="margin-bottom:12px"><div><span class="mut">In your book:</span> <b>${esc(ch)}</b>${p?' <span class="mut">· '+esc(p)+'</span>':''}</div><div><span class="mut">In the plan:</span> <b>${esc(WEEKS[i][0])}</b></div></div>`};
+const goFor=t=>{const m=LMAP.find(x=>t.includes(x[0]));return m?m[1]:null};
+const goHtml=g=>{if(!g)return '';if(g.startsWith('v:')||g.startsWith('http')){const h=g.startsWith('v:')?VIDS[+g.slice(2)][3]:g;return `<a class="go" href="${h}" target="_blank" rel="noopener">${g.startsWith('v:')?'▶ Watch':'Open site'} ↗</a>`}
+ const lab=g.startsWith('u:')?'Open lesson':g==='mock'?'Start test':g==='#vocab'?'Vocabulary':g==='#oral'?'Speaking':g==='#book'?'Book guide':g==='#lessons'?'Lessons':'Go';return `<button type="button" class="go" data-go="${g}">${lab} →</button>`};
+let done=S.get('plan',{}),best=S.get('best',{}),exam=S.get('exam2','2027-01-25');
+
+/* plan */
+const wkEl=document.getElementById('weeks');
+function drawPlan(){wkEl.innerHTML=WEEKS.map((w,wi)=>`<div class="card wk"><h3>${w[0]}</h3>${metaHtml(wi)}${w[1].map((t,ti)=>{const k=wi+'-'+ti;return `<label><input type="checkbox" data-k="${k}" ${done[k]?'checked':''}><span class="${done[k]?'d':''}">${t}</span>${goHtml(goFor(t))}</label>`}).join('')}</div>`).join('');stats()}
+wkEl.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;e.preventDefault();const g=b.dataset.go;
+ if(g.startsWith('u:')){cur=g.slice(2);S.set('unit',cur);drawList();showNote();panel.scrollIntoView({behavior:'smooth',block:'start'})}
+ else if(g==='mock')mock();else{const t=document.querySelector(g);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}});
+wkEl.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;done[k]=e.target.checked;S.set('plan',done);drawPlan()});
+
+/* stats */
+const dEl=document.getElementById('examDate');dEl.value=exam;
+dEl.addEventListener('change',()=>{exam=dEl.value;S.set('exam2',exam);stats()});
+function stats(){
+ const t=new Date();t.setHours(0,0,0,0);const p=(exam||'').split('-').map(Number);
+ const ex=p.length===3?new Date(p[0],p[1]-1,p[2]):null;
+ document.getElementById('days').textContent=ex?Math.max(0,Math.round((ex-t)/864e5)):'–';
+ const all=WEEKS.flatMap((w,wi)=>w[1].map((_,ti)=>wi+'-'+ti));const n=all.filter(k=>done[k]).length;const pct=Math.round(n/all.length*100);
+ document.getElementById('planPct').textContent=pct+'%';document.getElementById('planBar').style.width=pct+'%';
+ document.getElementById('dots').innerHTML=UNITS.map((u,i)=>`<span class="${(best[u.id]||0)>=80?'f':''}" title="${esc(u.t)}">${i+1}</span>`).join('');
+ const nk=all.find(k=>!done[k]);document.getElementById('nextTask').textContent=nk?WEEKS[+nk.split('-')[0]][1][+nk.split('-')[1]]:'Everything done. Good luck on the test!';
+}
+
+/* lessons + quiz */
+const ul=document.getElementById('ulist'),panel=document.getElementById('panel');let cur=S.get('unit','rules');
+function drawList(){ul.innerHTML=UNITS.map(u=>{const b=best[u.id];return `<button data-u="${u.id}" class="${u.id===cur?'on':''}"><span><small>${u.lv}</small>${u.t}</span><span class="sc ${b>=80?'g':''}">${b==null?'–':b+'%'}</span></button>`}).join('')}
+ul.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.u;S.set('unit',cur);drawList();showNote();panel.scrollIntoView({behavior:'smooth',block:'start'})});
+function showNote(){const u=UNITS.find(x=>x.id===cur);panel.innerHTML=`<p class="mut" style="margin:0">${u.lv}</p><h3 style="font-size:24px">${u.t}</h3>${bookLine(u.id)}<div class="note">${u.note}</div><button class="pri" id="go">Start quiz (${u.qs.length} questions)</button>`;document.getElementById('go').onclick=()=>quiz(u.id,u.qs,u.t)}
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let Q;
+function quiz(id,qs,title){Q={id,title,qs:shuf(qs).map(q=>({p:q[0],a:q[1][0],o:shuf(q[1]),x:q[2]})),i:0,ok:0,miss:[]};ask()}
+function ask(){const q=Q.qs[Q.i];panel.innerHTML=`<div class="row" style="justify-content:space-between"><b>${esc(Q.title)}</b><span class="mut">${Q.i+1} / ${Q.qs.length}</span></div><div class="bar" style="margin:8px 0"><i style="width:${Q.i/Q.qs.length*100}%"></i></div><div class="qp">${esc(q.p)}</div><div class="opts">${q.o.map((o,k)=>`<button data-k="${k}">${esc(o)}</button>`).join('')}</div><div id="fb"></div>`;
+ panel.querySelector('.opts').onclick=e=>{const b=e.target.closest('button');if(!b||Q.done)return;Q.done=1;const pick=q.o[+b.dataset.k],good=pick===q.a;
+  panel.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(x.textContent===q.a)x.classList.add('ok')});if(!good){b.classList.add('no');Q.miss.push([q.p,pick,q.a,q.x])}else Q.ok++;
+  document.getElementById('fb').innerHTML=`<div class="fb"><b style="color:var(${good?'--ok':'--no'})">${good?'Correct!':'Not quite.'}</b> ${esc(q.x)}</div><div style="margin-top:12px"><button class="pri" id="nx">${Q.i+1<Q.qs.length?'Next':'See result'}</button></div>`;
+  document.getElementById('nx').onclick=()=>{Q.done=0;Q.i++;Q.i<Q.qs.length?ask():end()};document.getElementById('nx').focus()}}
+function end(){const pct=Math.round(Q.ok/Q.qs.length*100);
+ if(Q.id){if(pct>(best[Q.id]??-1)){best[Q.id]=pct;S.set('best',best)}}else{const m=S.get('mock',[]);m.push(pct);S.set('mock',m.slice(-10))}
+ drawList();stats();
+ const msg=pct>=90?'Excellent. You can move on.':pct>=80?'Good. Review the misses, then move on.':'Read the note again and retry. The options will be shuffled.';
+ panel.innerHTML=`<p class="mut" style="margin:0">${esc(Q.title)}</p><div class="big">${pct}%</div><p>${Q.ok} of ${Q.qs.length} correct. ${msg}</p>${Q.id?'':`<p class="mut">Recent mixed tests: ${S.get('mock',[]).map(x=>x+'%').join(' · ')}</p>`}
+ ${Q.miss.length?`<h3>Review your mistakes</h3><div class="scroll"><table class="stack"><thead><tr><th>Question</th><th>You chose</th><th>Answer</th><th>Why</th></tr></thead><tbody>${Q.miss.map(m=>`<tr><td>${esc(m[0])}</td><td>${esc(m[1])}</td><td><b style="color:var(--ok)">${esc(m[2])}</b></td><td>${esc(m[3])}</td></tr>`).join('')}</tbody></table></div>`:''}
+ <div class="row" style="margin-top:14px"><button class="pri" id="again">Try again</button>${Q.id?'<button id="back">Back to the note</button>':''}</div>`;
+ const id=Q.id,qs=Q.id?UNITS.find(u=>u.id===id).qs:null;
+ document.getElementById('again').onclick=()=>id?quiz(id,qs,Q.title):mock();
+ const bk=document.getElementById('back');if(bk)bk.onclick=showNote}
+function mock(){const pool=UNITS.flatMap(u=>u.qs);Q=null;quiz(null,shuf(pool).slice(0,20),'Mixed test: 20 questions from all lessons');document.getElementById('lessons').scrollIntoView({behavior:'smooth'})}
+document.getElementById('mockBtn').onclick=mock;
+
+/* videos */
+document.getElementById('vids').innerHTML=VIDS.map(v=>`<a class="vid" href="${v[3]}" target="_blank" rel="noopener"><span class="tag">${v[0]}</span><b>${v[1]}</b><span>${v[2]}</span></a>`).join('');
+
+/* ---------- vocabulary ---------- */
+const VRAW=`# 주거 · Housing
+월세|monthly rent|월세가 매달 50만 원이에요.
+전세|big-deposit lease (no monthly rent)|전세로 집을 구했어요.
+보증금|deposit|보증금은 계약이 끝나면 돌려받아요.
+관리비|building fee|관리비에 난방비가 포함돼요.
+집주인|landlord|집주인에게 연락했어요.
+세입자|tenant|세입자는 계약서를 잘 읽어야 해요.
+계약하다|to sign a contract|다음 주에 집을 계약해요.
+이사하다|to move house|주말에 이사했어요.
+부동산|real estate agency|부동산에서 집을 소개받았어요.
+전입신고|moving-in registration|이사 후에 전입신고를 했어요.
+난방|heating|겨울에는 난방비가 많이 나와요.
+고장 나다|to break down|보일러가 고장 났어요.
+# 직장 · Work
+출근하다|to go to work|9시까지 출근해요.
+퇴근하다|to leave work|6시에 퇴근해요.
+야근|night overtime|오늘도 야근을 했어요.
+회식|team dinner|금요일에 회식이 있어요.
+연봉|yearly salary|연봉이 올랐어요.
+월급|monthly pay|월급날은 25일이에요.
+승진하다|to get promoted|과장으로 승진했어요.
+출장|business trip|부산으로 출장을 가요.
+면접|job interview|내일 면접을 봐요.
+지원하다|to apply|그 회사에 지원했어요.
+경력|work experience|경력이 3년 있어요.
+퇴직하다|to retire, to quit a job|아버지가 작년에 퇴직하셨어요.
+동료|coworker|동료와 점심을 먹어요.
+업무|work tasks|업무가 많아서 바빠요.
+# 건강 · Health
+증상|symptom|어떤 증상이 있어요?
+진료|medical treatment|진료 시간은 6시까지예요.
+처방전|prescription|약국에 처방전을 냈어요.
+입원하다|to go into hospital|수술 때문에 입원했어요.
+퇴원하다|to leave hospital|내일 퇴원해요.
+건강 검진|health check-up|1년에 한 번 건강 검진을 받아요.
+열이 나다|to have a fever|아이가 열이 나요.
+기침|cough|기침이 계속 나요.
+소화가 안 되다|to have indigestion|요즘 소화가 안 돼요.
+예방 주사|vaccination|독감 예방 주사를 맞았어요.
+응급실|emergency room|밤에 응급실에 갔어요.
+회복하다|to recover|빨리 회복하세요.
+# 돈·은행 · Money
+계좌|bank account|계좌를 만들었어요.
+송금하다|to send money|고향에 송금했어요.
+이체하다|to transfer money|월세를 이체했어요.
+대출|loan|은행에서 대출을 받았어요.
+이자|interest (on money)|이자가 높아요.
+환전하다|to exchange currency|공항에서 환전했어요.
+저축하다|to save money|매달 저축해요.
+수수료|fee, commission|수수료가 1,000원이에요.
+신용카드|credit card|신용카드로 계산했어요.
+할부|instalments|3개월 할부로 샀어요.
+현금|cash|현금이 없어요.
+잔액|balance (money left)|잔액이 부족해요.
+# 쇼핑 · Shopping
+환불|refund|영수증이 있으면 환불할 수 있어요.
+교환|exchange (for another item)|사이즈가 안 맞아서 교환했어요.
+할인|discount|30% 할인해요.
+배송|delivery|배송이 늦어요.
+품절|sold out|그 상품은 품절이에요.
+반품|returning an item|반품 신청을 했어요.
+정가|full price|정가보다 싸게 샀어요.
+중고|second-hand|중고 냉장고를 샀어요.
+가성비|value for money|이 식당은 가성비가 좋아요.
+구입하다|to buy|인터넷으로 구입했어요.
+# 교통 · Transport
+환승|transfer (bus, subway)|지하철로 환승했어요.
+교통카드|transport card|교통카드를 충전했어요.
+막히다|to be jammed (traffic)|길이 많이 막혀요.
+정류장|bus stop|정류장에서 버스를 기다려요.
+갈아타다|to change lines|2호선으로 갈아타세요.
+출퇴근 시간|rush hour|출퇴근 시간에는 사람이 많아요.
+운전면허|driving licence|운전면허를 땄어요.
+주차하다|to park|여기에 주차하면 안 돼요.
+교통사고|traffic accident|교통사고가 났어요.
+벌금|fine (money penalty)|신호를 어겨서 벌금을 냈어요.
+# 사회 · Society
+저출산|low birth rate|저출산이 심각한 문제예요.
+고령화|ageing society|고령화로 노인이 많아졌어요.
+다문화 가정|multicultural family|다문화 가정이 늘고 있어요.
+맞벌이|both partners working|맞벌이 부부가 많아요.
+핵가족|nuclear family|요즘은 핵가족이 많아요.
+1인 가구|one-person household|1인 가구가 늘었어요.
+차별|discrimination|차별을 하면 안 돼요.
+편견|prejudice|편견을 버려야 해요.
+봉사 활동|volunteer work|주말에 봉사 활동을 해요.
+지역 사회|local community|지역 사회 행사에 참여했어요.
+도시화|urbanisation|도시화로 시골 인구가 줄었어요.
+인구|population|도시의 인구가 늘고 있어요.
+# 경제 · Economy
+물가|prices, cost of living|물가가 많이 올랐어요.
+경기|economic conditions|요즘 경기가 안 좋아요.
+실업률|unemployment rate|실업률이 낮아졌어요.
+소비|spending|소비가 줄었어요.
+수출|export|자동차 수출이 늘었어요.
+수입|import (also: income)|수입 과일은 비싸요.
+세금|tax|세금을 냈어요.
+연말정산|year-end tax settlement|1월에 연말정산을 해요.
+최저임금|minimum wage|최저임금이 올랐어요.
+생활비|living costs|생활비가 많이 들어요.
+절약하다|to use less, to save|전기를 절약해요.
+투자|investment|주식에 투자했어요.
+# 법·정치 · Law and politics
+헌법|constitution|헌법은 가장 기본이 되는 법이에요.
+권리|right|국민의 권리를 지켜야 해요.
+의무|duty|세금을 내는 것은 국민의 의무예요.
+선거|election|다음 달에 선거가 있어요.
+투표하다|to vote|어제 투표했어요.
+국회|National Assembly|국회에서 법을 만들어요.
+법원|court|법원에서 재판을 해요.
+재판|trial|재판 결과가 나왔어요.
+신고하다|to report (to the police or office)|분실물을 경찰에 신고했어요.
+위반하다|to break (a rule)|교통 법규를 위반했어요.
+처벌|punishment|법을 어기면 처벌을 받아요.
+체류|stay (visa)|체류 기간을 연장했어요.
+# 문화 · Culture
+명절|traditional holiday|명절에 고향에 가요.
+차례|ancestral memorial rite|추석 아침에 차례를 지내요.
+성묘|visiting family graves|추석에 성묘를 가요.
+세배|New Year bow|설날에 세배를 해요.
+세뱃돈|New Year money (for bowing)|아이들이 세뱃돈을 받아요.
+송편|half-moon rice cake (추석)|추석에 송편을 만들어요.
+떡국|rice cake soup (설날)|설날에 떡국을 먹어요.
+집들이|housewarming party|이사 후에 집들이를 했어요.
+돌잔치|first-birthday party|조카 돌잔치에 갔어요.
+경조사|weddings and funerals|경조사에는 꼭 참석해요.
+예절|manners|식사 예절을 배웠어요.
+존댓말|polite speech|어른께는 존댓말을 써요.
+# 환경 · Environment
+환경 오염|pollution|환경 오염이 심해요.
+미세먼지|fine dust|미세먼지가 많아서 마스크를 써요.
+재활용|recycling|플라스틱은 재활용해요.
+분리수거|sorting rubbish|분리수거를 잘 해야 해요.
+일회용품|disposable items|일회용품을 줄여요.
+기후 변화|climate change|기후 변화가 큰 문제예요.
+자연재해|natural disaster|자연재해에 대비해야 해요.
+보호하다|to protect|자연을 보호해요.
+줄이다|to reduce|쓰레기를 줄여요.
+아끼다|to use carefully, to save|물을 아껴 써요.
+# 성격·감정 · Character and feelings
+성실하다|hard-working, sincere|그 사람은 성실해요.
+꼼꼼하다|careful with details|일을 꼼꼼하게 해요.
+게으르다|lazy|주말에는 게을러져요.
+적극적이다|active, proactive|수업에 적극적으로 참여해요.
+소극적이다|passive, shy|저는 좀 소극적이에요.
+솔직하다|honest, frank|솔직하게 말해 주세요.
+답답하다|frustrated|말이 안 통해서 답답해요.
+섭섭하다|hurt, let down|친구가 연락이 없어서 섭섭해요.
+그립다|to miss, to long for|고향이 그리워요.
+설레다|excited (heart racing)|여행 전날에 설레요.
+당황하다|flustered|갑자기 질문을 받아서 당황했어요.
+뿌듯하다|proud, satisfied|시험에 합격해서 뿌듯해요.
+부럽다|envious|친구가 부러워요.
+창피하다|embarrassed|넘어져서 창피했어요.
+# 부사 · Adverbs (often tested)
+갑자기|suddenly|갑자기 비가 왔어요.
+드디어|finally, at last|드디어 시험이 끝났어요.
+겨우|barely|겨우 버스를 탔어요.
+일부러|on purpose|일부러 그런 게 아니에요.
+마침|just then, just in time|마침 버스가 왔어요.
+미리|in advance|미리 예약하세요.
+오히려|rather, instead|오히려 더 나빠졌어요.
+반드시|without fail|반드시 신분증을 가져오세요.
+결국|in the end|결국 포기했어요.
+점점|gradually|날씨가 점점 추워져요.
+벌써|already|벌써 12월이에요.
+아직|still, not yet|아직 안 왔어요.
+전혀|not at all (with a negative)|전혀 몰랐어요.
+별로|not really (with a negative)|별로 안 비싸요.
+훨씬|much more|이게 훨씬 좋아요.
+꽤|quite|꽤 어려워요.
+대충|roughly|대충 읽었어요.
+자꾸|again and again|자꾸 잊어버려요.
+# 일상·시간 · Daily life and time
+일어나다|to get up|매일 7시에 일어나요.
+씻다|to wash|손을 깨끗이 씻으세요.
+준비하다|to prepare|아침을 준비해요.
+청소하다|to clean|주말에 방을 청소해요.
+빨래하다|to do the laundry|일요일에 빨래해요.
+설거지|washing the dishes|밥을 먹고 설거지를 해요.
+장을 보다|to go grocery shopping|마트에서 장을 봐요.
+쓰레기|rubbish, trash|쓰레기를 버려요.
+일정|schedule|이번 주 일정이 바빠요.
+약속|appointment, promise|친구와 약속이 있어요.
+평일|weekday|평일에는 일해요.
+새벽|dawn, very early morning|새벽에 일어났어요.
+오전|morning (a.m.)|오전 10시에 만나요.
+오후|afternoon (p.m.)|오후에 회의가 있어요.
+요즘|these days|요즘 바빠요.
+최근|recently|최근에 이사했어요.
+나중에|later|나중에 전화할게요.
+늦다|to be late|약속에 늦었어요.
+일찍|early|일찍 자요.
+습관|habit|좋은 습관을 만들어요.
+생활|life, daily living|한국 생활이 재미있어요.
+# 음식·요리 · Food and cooking
+재료|ingredient|요리 재료를 샀어요.
+끓이다|to boil|물을 끓여요.
+볶다|to stir-fry|야채를 볶아요.
+굽다|to grill, to bake|고기를 구워요.
+썰다|to slice|양파를 썰어요.
+섞다|to mix|재료를 잘 섞으세요.
+맛보다|to taste (try)|국을 맛봐요.
+싱겁다|bland, not salty enough|국이 싱거워요.
+짜다|salty|너무 짜요.
+맵다|spicy|김치가 매워요.
+달다|sweet|이 빵은 달아요.
+시다|sour|레몬이 셔요.
+느끼하다|greasy, oily|음식이 좀 느끼해요.
+외식|eating out|주말에 외식해요.
+반찬|side dishes|반찬이 많아요.
+양념|seasoning sauce|양념이 맛있어요.
+조리법|recipe|조리법을 배웠어요.
+유통기한|expiry date|유통기한이 지났어요.
+# 날씨·계절 · Weather and seasons
+맑다|clear, sunny|오늘은 날씨가 맑아요.
+흐리다|cloudy|하늘이 흐려요.
+습하다|humid|여름에는 습해요.
+건조하다|dry|겨울에는 건조해요.
+쌀쌀하다|chilly|아침저녁으로 쌀쌀해요.
+선선하다|pleasantly cool|가을에는 선선해요.
+무덥다|hot and humid|여름이 무더워요.
+장마|rainy season|여름에 장마가 와요.
+태풍|typhoon|태풍이 와요.
+소나기|sudden shower|소나기가 내렸어요.
+일기예보|weather forecast|일기예보를 확인해요.
+기온|air temperature|기온이 낮아요.
+영하|below zero|오늘은 영하 10도예요.
+황사|yellow dust|봄에는 황사가 있어요.
+계절|season|어느 계절을 좋아해요?
+환절기|change of seasons|환절기에는 감기를 조심하세요.
+# 여가·취미 · Leisure and hobbies
+취미|hobby|취미가 뭐예요?
+여가|free time|여가 시간에 책을 읽어요.
+등산|hiking (mountains)|주말에 등산을 가요.
+산책|walk, stroll|공원에서 산책해요.
+낚시|fishing|아버지는 낚시를 좋아해요.
+동호회|hobby club|축구 동호회에 가입했어요.
+공연|performance, show|공연을 봤어요.
+전시회|exhibition|미술 전시회에 갔어요.
+관람하다|to watch (a show or game)|영화를 관람했어요.
+악기|musical instrument|악기를 배우고 싶어요.
+연주하다|to play (an instrument)|기타를 연주해요.
+즐기다|to enjoy|주말을 즐겨요.
+참가하다|to take part in (an event)|대회에 참가했어요.
+스트레스를 풀다|to relieve stress|노래로 스트레스를 풀어요.
+# 여행 · Travel
+여행지|travel destination|여행지를 골랐어요.
+관광지|tourist spot|경주는 유명한 관광지예요.
+숙소|accommodation|숙소를 예약했어요.
+예약하다|to book, to reserve|호텔을 예약했어요.
+취소하다|to cancel|예약을 취소했어요.
+왕복|round trip|왕복 표를 샀어요.
+편도|one way|편도 표를 샀어요.
+경치|scenery|경치가 아름다워요.
+기념품|souvenir|기념품을 샀어요.
+짐|luggage|짐이 무거워요.
+여권|passport|여권을 잃어버렸어요.
+출발하다|to depart|8시에 출발해요.
+도착하다|to arrive|부산에 도착했어요.
+당일치기|day trip|당일치기로 다녀왔어요.
+# 교육 · Education
+입학|entering school|초등학교에 입학했어요.
+졸업|graduation|대학교를 졸업했어요.
+학기|semester|새 학기가 시작됐어요.
+수업|class, lesson|수업이 9시에 시작해요.
+과제|assignment|과제를 냈어요.
+성적|grades|성적이 올랐어요.
+장학금|scholarship|장학금을 받았어요.
+학원|private academy|아이가 영어 학원에 다녀요.
+사교육|private education|사교육비가 많이 들어요.
+학부모|parents of students|학부모 모임이 있어요.
+담임 선생님|homeroom teacher|담임 선생님과 상담했어요.
+상담|counselling, consultation|상담을 받았어요.
+진로|career path|진로를 고민해요.
+전공|major (subject)|전공이 컴퓨터예요.
+자격증|qualification certificate|자격증을 땄어요.
+# 미디어·인터넷 · Media and internet
+기사|news article|신문 기사를 읽었어요.
+방송|broadcast|방송에 나왔어요.
+광고|advertisement|광고를 보고 샀어요.
+댓글|online comment|댓글을 달았어요.
+검색하다|to search|인터넷으로 검색했어요.
+가입하다|to sign up, to join|회원으로 가입했어요.
+비밀번호|password|비밀번호를 바꿨어요.
+개인 정보|personal information|개인 정보를 지켜야 해요.
+가짜 뉴스|fake news|가짜 뉴스를 조심하세요.
+정보|information|정보를 찾았어요.
+화면|screen|화면이 작아요.
+충전하다|to charge, to top up|휴대폰을 충전해요.
+# 공공기관 · Public offices
+주민센터|community service centre|주민센터에서 서류를 떼어요.
+출입국 관리 사무소|immigration office|출입국 관리 사무소에 갔어요.
+외국인 등록증|alien registration card|외국인 등록증을 만들었어요.
+서류|documents|서류를 준비했어요.
+신청하다|to apply for|비자를 신청했어요.
+발급하다|to issue (a document)|증명서를 발급받았어요.
+제출하다|to submit|서류를 제출했어요.
+연장하다|to extend|비자를 연장했어요.
+변경하다|to change (officially)|주소를 변경했어요.
+접수|filing, reception|접수는 오후 6시까지예요.
+번호표|queue number ticket|번호표를 뽑았어요.
+증명서|certificate (proof)|재직 증명서가 필요해요.
+신분증|ID card|신분증을 보여 주세요.
+우체국|post office|우체국에서 소포를 보냈어요.
+소포|parcel|고향에 소포를 보냈어요.
+# 안전·사고 · Safety and accidents
+사고|accident|사고가 났어요.
+화재|fire (disaster)|화재가 발생했어요.
+지진|earthquake|지진이 났어요.
+대피하다|to evacuate|건물 밖으로 대피했어요.
+비상구|emergency exit|비상구를 확인하세요.
+소화기|fire extinguisher|소화기를 사용했어요.
+다치다|to get hurt|넘어져서 다쳤어요.
+구조하다|to rescue|소방관이 사람을 구조했어요.
+도난|theft|도난 사고가 있었어요.
+분실하다|to lose (an item)|지갑을 분실했어요.
+조심하다|to be careful|길이 미끄러우니까 조심하세요.
+위험하다|dangerous|밤에 혼자 다니면 위험해요.
+안전하다|safe|이 동네는 안전해요.
+예방하다|to prevent|사고를 예방해야 해요.
+# 인간관계 · Relationships
+이웃|neighbour|이웃과 친하게 지내요.
+선배|senior (at school or work)|회사 선배가 도와줬어요.
+후배|junior (at school or work)|후배에게 밥을 샀어요.
+친하다|close (as friends)|그 친구와 친해요.
+어울리다|to get along with|친구들과 잘 어울려요.
+오해|misunderstanding|오해를 풀었어요.
+갈등|conflict|세대 간 갈등이 있어요.
+화해하다|to make up (after a fight)|친구와 화해했어요.
+사과하다|to apologise|먼저 사과했어요.
+배려|consideration for others|다른 사람을 배려해요.
+부탁하다|to ask a favour|친구에게 부탁했어요.
+거절하다|to refuse|부탁을 거절했어요.
+연락하다|to contact|나중에 연락할게요.
+소개하다|to introduce|친구를 소개했어요.
+# 가족·결혼 · Family and marriage
+결혼하다|to get married|작년에 결혼했어요.
+신혼|newly married life|신혼 생활이 행복해요.
+배우자|spouse|배우자와 함께 왔어요.
+부부|married couple|부부가 같이 일해요.
+시부모|husband's parents|시부모님과 같이 살아요.
+출산|giving birth|아내가 출산했어요.
+육아|childcare|육아가 힘들어요.
+어린이집|daycare centre|아이를 어린이집에 보내요.
+돌보다|to look after|부모님을 돌봐요.
+효도|devotion to parents|부모님께 효도해요.
+친척|relatives|명절에 친척들이 모여요.
+조카|niece, nephew|조카가 귀여워요.
+이혼|divorce|이혼이 늘었어요.
+# 취업 · Getting a job
+취업|getting a job|취업을 준비해요.
+구직|job seeking|구직 활동을 해요.
+채용|hiring|직원을 채용해요.
+이력서|CV, resume|이력서를 냈어요.
+자기소개서|personal statement|자기소개서를 썼어요.
+정규직|permanent job|정규직이 됐어요.
+비정규직|non-permanent job|비정규직으로 일해요.
+아르바이트|part-time job|편의점에서 아르바이트를 해요.
+근무하다|to work (at a workplace)|은행에서 근무해요.
+휴가|leave, vacation|여름 휴가를 갔어요.
+휴직|leave of absence|육아 휴직을 했어요.
+사직서|resignation letter|사직서를 냈어요.
+창업|starting a business|식당을 창업했어요.
+자영업|self-employment|자영업을 해요.
+# 사회 이슈 · Social issues
+청년|young adults|청년 실업이 문제예요.
+노인|elderly person|노인 인구가 늘었어요.
+복지|welfare|복지 제도가 좋아졌어요.
+제도|system (official rules)|새로운 제도가 생겼어요.
+정책|policy|정부의 정책이 바뀌었어요.
+혜택|benefit|외국인도 혜택을 받을 수 있어요.
+지원금|subsidy, support money|정부 지원금을 받았어요.
+평등|equality|남녀 평등이 중요해요.
+인권|human rights|인권을 존중해야 해요.
+세대|generation|세대 차이를 느껴요.
+양극화|widening gap (rich and poor)|소득 양극화가 심해요.
+노동자|worker, labourer|외국인 노동자가 많아요.
+이민자|immigrant|이민자가 늘고 있어요.
+적응하다|to adapt|한국 생활에 적응했어요.
+# 역사 · History
+역사|history|한국 역사를 공부해요.
+조선|Joseon dynasty|세종대왕은 조선의 왕이에요.
+고려|Goryeo dynasty|고려 다음에 조선이 세워졌어요.
+삼국 시대|Three Kingdoms period|삼국 시대에는 고구려, 백제, 신라가 있었어요.
+왕|king|왕이 나라를 다스렸어요.
+독립|independence|독립 운동을 했어요.
+전쟁|war|1950년에 한국 전쟁이 일어났어요.
+분단|division (of a country)|한국은 남과 북으로 분단되었어요.
+통일|unification|통일을 바라요.
+문화유산|cultural heritage|경복궁은 중요한 문화유산이에요.
+궁|royal palace|궁을 구경했어요.
+민주주의|democracy|한국은 민주주의 국가예요.
+경제 성장|economic growth|한국은 빠르게 경제 성장을 했어요.
+유물|historical artefact|박물관에서 유물을 봤어요.
+# 지리·지역 · Geography and regions
+수도권|Seoul metropolitan area|수도권에 인구가 많아요.
+지방|regions outside Seoul|지방에서 왔어요.
+농촌|farming village|농촌에서 자랐어요.
+어촌|fishing village|어촌에 가 봤어요.
+반도|peninsula|한국은 반도 국가예요.
+섬|island|제주도는 섬이에요.
+특산물|local specialty product|제주도 특산물은 귤이에요.
+지역 축제|local festival|지역 축제에 갔어요.
+인구 밀도|population density|서울은 인구 밀도가 높아요.
+# 자주 쓰는 동사 · Common verbs
+결정하다|to decide|여행 날짜를 결정했어요.
+선택하다|to choose|좋은 것을 선택하세요.
+확인하다|to check|시간을 확인해요.
+비교하다|to compare|가격을 비교했어요.
+설명하다|to explain|자세히 설명해 주세요.
+이해하다|to understand|잘 이해했어요.
+기억하다|to remember|그 날을 기억해요.
+잊어버리다|to forget|비밀번호를 잊어버렸어요.
+노력하다|to make an effort|열심히 노력해요.
+포기하다|to give up|포기하지 마세요.
+성공하다|to succeed|사업에 성공했어요.
+실패하다|to fail|처음에는 실패했어요.
+경험하다|to experience|다양한 문화를 경험했어요.
+참여하다|to participate|행사에 참여했어요.
+해결하다|to solve|문제를 해결했어요.
+발생하다|to occur, to happen|사고가 발생했어요.
+증가하다|to increase|인구가 증가했어요.
+감소하다|to decrease|출산율이 감소했어요.
+변하다|to change (become different)|생활이 많이 변했어요.
+유지하다|to maintain|건강을 유지해요.
+늘다|to grow in number|외국인이 늘었어요.
+줄다|to go down in number|손님이 줄었어요.
+모이다|to gather|가족이 모였어요.
+나누다|to share, to divide|음식을 나눠 먹어요.
+빌리다|to borrow|책을 빌렸어요.
+돌려주다|to give back|빌린 책을 돌려줬어요.
+고민하다|to think hard about (a problem)|진로를 고민해요.
+걱정하다|to worry|시험을 걱정해요.
+칭찬하다|to praise|선생님이 칭찬했어요.
+존중하다|to respect|다른 문화를 존중해요.
+# 자주 쓰는 형용사 · Common adjectives
+편리하다|convenient|지하철이 편리해요.
+불편하다|inconvenient, uncomfortable|의자가 불편해요.
+복잡하다|complicated, crowded|길이 복잡해요.
+간단하다|simple|방법이 간단해요.
+충분하다|enough|시간이 충분해요.
+부족하다|not enough, lacking|돈이 부족해요.
+중요하다|important|건강이 중요해요.
+필요하다|necessary, needed|도움이 필요해요.
+다양하다|various, diverse|다양한 음식이 있어요.
+비슷하다|similar|두 나라 문화가 비슷해요.
+다르다|different|생각이 달라요.
+익숙하다|familiar, used to|한국 음식에 익숙해요.
+낯설다|unfamiliar, strange|처음에는 모든 것이 낯설었어요.
+자연스럽다|natural|한국어가 자연스러워요.
+심각하다|serious|문제가 심각해요.
+유명하다|famous|이 식당은 유명해요.
+친절하다|kind|직원이 친절해요.
+조용하다|quiet|동네가 조용해요.
+시끄럽다|noisy|밖이 시끄러워요.
+깨끗하다|clean|방이 깨끗해요.
+더럽다|dirty|옷이 더러워요.
+가능하다|possible|오늘 배송이 가능해요.
+# 생각을 말하는 명사 · Nouns for ideas
+경험|experience|좋은 경험이었어요.
+계획|plan|주말 계획이 있어요?
+목표|goal|목표를 세웠어요.
+결과|result|시험 결과가 나왔어요.
+원인|cause|사고의 원인을 찾았어요.
+영향|influence, effect|날씨가 기분에 영향을 줘요.
+차이|difference|두 나라의 차이가 커요.
+특징|characteristic, feature|한국 음식의 특징은 뭐예요?
+장점|strength, advantage|이 일의 장점은 시간이에요.
+단점|weakness, disadvantage|단점도 있어요.
+방법|method, way|좋은 방법이 있어요.
+의견|opinion|의견을 말해 주세요.
+이유|reason|이유가 뭐예요?
+기회|chance, opportunity|좋은 기회예요.
+관심|interest|한국 문화에 관심이 있어요.
+경우|case, situation|이런 경우에는 전화하세요.
+상황|situation, circumstances|상황이 어려워요.
+태도|attitude|태도가 좋아요.
+비용|cost|비용이 많이 들어요.
+기간|period of time|신청 기간이 끝났어요.
+# 연결하는 말 · Linking words
+그래서|so (that is why)|비가 왔어요. 그래서 집에 있었어요.
+그런데|but, by the way|맛있어요. 그런데 비싸요.
+하지만|however|피곤해요. 하지만 일해야 해요.
+그러나|however (in writing)|노력했다. 그러나 실패했다.
+게다가|on top of that|싸요. 게다가 맛있어요.
+그리고|and (then)|밥을 먹었어요. 그리고 산책했어요.
+그러므로|therefore (in writing)|그러므로 우리는 노력해야 한다.
+따라서|thus, accordingly|따라서 환경을 보호해야 합니다.
+반면에|on the other hand|서울은 복잡해요. 반면에 시골은 조용해요.
+예를 들면|for example|예를 들면 김치가 있어요.
+즉|that is, in other words|즉, 우리는 함께 노력해야 해요.
+그러면|then, in that case|그러면 내일 만나요.
+왜냐하면|because (at the start of a sentence)|왜냐하면 시간이 없었기 때문이에요.
+그렇지만|but, even so|어려워요. 그렇지만 재미있어요.
+# 부사 더 · More adverbs
+곧|soon|곧 도착해요.
+가끔|sometimes|가끔 영화를 봐요.
+자주|often|자주 운동해요.
+항상|always|항상 웃어요.
+거의|almost|거의 다 했어요.
+아마|probably|아마 비가 올 거예요.
+꼭|be sure to, surely|꼭 오세요.
+특히|especially|특히 여름이 더워요.
+보통|usually|보통 7시에 일어나요.
+직접|in person, directly|직접 만들었어요.
+서로|each other|서로 도와요.
+함께|together|함께 가요.
+금방|in a moment|금방 올게요.
+천천히|slowly|천천히 말해 주세요.
+열심히|hard (with effort)|열심히 공부해요.
+충분히|fully, enough|충분히 쉬세요.
+제대로|properly|제대로 못 잤어요.
+우연히|by chance|우연히 친구를 만났어요.
+계속|continuously|계속 비가 와요.`;
+const VT=[],seen=new Set();VRAW.trim().split('\n').forEach(l=>{l=l.trim();if(!l)return;if(l[0]==='#'){VT.push({n:l.slice(1).trim(),w:[]});return}const p=l.split('|');if(p.length<2||seen.has(p[0]))return;seen.add(p[0]);VT[VT.length-1].w.push({k:p[0],e:p[1],x:p[2]||''})});
+const VALL=VT.flatMap(t=>t.w);{const vc=document.getElementById('vcount');if(vc)vc.textContent=VALL.length}
+let known=S.get('known',{}),vbest=S.get('vbest',{}),vTopic=S.get('vtopic',0),vMode='cards',deck=[],di=0,VQ=null,TTS=null,DICT=null,SAMPLE=null,recOn=false,busy=false;
+if(vTopic>=VT.length)vTopic=0;
+const vWords=()=>vTopic<0?VT.flatMap(t=>t.w):VT[vTopic].w;
+let vsz=+S.get('vsize',15);const vsEl=document.getElementById('vsize');vsEl.value=String(vsz);
+vsEl.onchange=()=>{vsz=+vsEl.value;S.set('vsize',vsz);if(vMode==='quiz'||vMode==='write')vShow()};
+const setN=n=>vsz>0?Math.min(vsz,n):n;
+const vtEl=document.getElementById('vtopics'),vp=document.getElementById('vpanel');
+const say=t=>{if(TTS)TTS.speak(t,{language:'ko'}).catch(()=>{})};
+const spk=t=>TTS&&t?`<button data-say="${esc(t)}">▶ Listen</button>`:'';
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
+function drawTopics(){const all=VT.flatMap(t=>t.w);vtEl.innerHTML=`<button data-t="-1" class="${vTopic<0?'on':''}">All · ${all.filter(w=>known[w.k]).length}/${all.length}</button>`+VT.map((t,i)=>`<button data-t="${i}" class="${i===vTopic?'on':''}">${esc(t.n)} · ${t.w.filter(w=>known[w.k]).length}/${t.w.length}${vbest[t.n]!=null?' · best '+vbest[t.n]+'%':''}</button>`).join('')}
+vtEl.onclick=e=>{const b=e.target.closest('button');if(!b)return;vTopic=+b.dataset.t;S.set('vtopic',vTopic);drawTopics();vShow()};
+document.getElementById('vmodes').onclick=e=>{const b=e.target.closest('button');if(!b)return;vMode=b.dataset.m;document.querySelectorAll('#vmodes button').forEach(x=>x.classList.toggle('on',x===b));vShow()};
+function vShow(){if(vMode==='cards')cards();else if(vMode==='quiz')vquiz();else if(vMode==='write')vwrite();else vlist()}
+function cards(){deck=shuf(vWords());deck.sort((a,b)=>(known[a.k]?1:0)-(known[b.k]?1:0));di=0;card()}
+function card(){const w=deck[di%deck.length];
+ vp.innerHTML=`<div class="flash"><div class="mut">${di%deck.length+1} / ${deck.length}${known[w.k]?' · you know this one':''}</div><div class="ko">${esc(w.k)}</div><div id="rev" style="display:none"><div class="en">${esc(w.e)}</div><div class="ex">${esc(w.x)}</div></div><div class="row" style="justify-content:center">${spk(w.k+'. '+w.x)}<button class="pri" id="showM">Show meaning</button></div><div class="row" id="judge" style="justify-content:center;display:none"><button id="still">Still learning</button><button class="pri" id="know">I know it</button></div></div>`;
+ document.getElementById('showM').onclick=e=>{document.getElementById('rev').style.display='block';document.getElementById('judge').style.display='flex';e.target.style.display='none';document.getElementById('know').focus()};
+ document.getElementById('know').onclick=()=>{known[w.k]=1;S.set('known',known);di++;drawTopics();card()};
+ document.getElementById('still').onclick=()=>{delete known[w.k];S.set('known',known);di++;drawTopics();card()}}
+function vquiz(){const ws=shuf(vWords()).slice(0,setN(vWords().length)),pool=vWords().length>=8?vWords():VT.flatMap(t=>t.w);
+ const qs=ws.map(w=>{const ko=Math.random()<.5,ot=shuf(pool.filter(o=>o.k!==w.k&&o.e!==w.e)).slice(0,3);return ko?{w,p:w.k+'  →  meaning?',a:w.e,o:shuf([w.e,...ot.map(o=>o.e)])}:{w,p:w.e+'  →  Korean?',a:w.k,o:shuf([w.k,...ot.map(o=>o.k)])}});
+ VQ={qs,i:0,ok:0,miss:[],t:vTopic<0?'All':VT[vTopic].n};vask()}
+function vask(){const q=VQ.qs[VQ.i];let done=0;
+ vp.innerHTML=`<div class="row" style="justify-content:space-between"><b>Vocabulary quiz · ${esc(VQ.t)}</b><span class="mut">${VQ.i+1} / ${VQ.qs.length}</span></div><div class="bar" style="margin:8px 0"><i style="width:${VQ.i/VQ.qs.length*100}%"></i></div><div class="qp">${esc(q.p)}</div><div class="opts">${q.o.map((o,k)=>`<button data-k="${k}">${esc(o)}</button>`).join('')}</div><div id="vfb"></div>`;
+ vp.querySelector('.opts').onclick=e=>{const b=e.target.closest('button');if(!b||done)return;done=1;const pick=q.o[+b.dataset.k],good=pick===q.a;
+  vp.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(x.textContent===q.a)x.classList.add('ok')});if(good)VQ.ok++;else{b.classList.add('no');VQ.miss.push(q.w);delete known[q.w.k]}
+  document.getElementById('vfb').innerHTML=`<div class="fb"><b style="color:var(${good?'--ok':'--no'})">${good?'Correct!':'Not quite.'}</b> ${esc(q.w.k+' = '+q.w.e+'. '+q.w.x)}</div><div class="row" style="margin-top:12px">${spk(q.w.k+'. '+q.w.x)}<button class="pri" id="vnx">${VQ.i+1<VQ.qs.length?'Next':'See result'}</button></div>`;
+  const n=document.getElementById('vnx');n.onclick=()=>{VQ.i++;VQ.i<VQ.qs.length?vask():vend()};n.focus()}}
+function vend(){const pct=Math.round(VQ.ok/VQ.qs.length*100);if(pct>(vbest[VQ.t]??-1)){vbest[VQ.t]=pct;S.set('vbest',vbest)}S.set('known',known);drawTopics();
+ vp.innerHTML=`<div class="big">${pct}%</div><p>${VQ.ok} of ${VQ.qs.length} correct.${VQ.miss.length?' The words you missed are marked as "still learning", so they will come first in your flashcards.':''}</p>${VQ.miss.length?`<h3>Words to review</h3><table class="stack vtable"><thead><tr><th>Word</th><th>Meaning</th><th>Example</th></tr></thead><tbody>${VQ.miss.map(w=>`<tr><td>${esc(w.k)}</td><td>${esc(w.e)}</td><td>${esc(w.x)}</td></tr>`).join('')}</tbody></table>`:''}<div class="row" style="margin-top:14px"><button class="pri" id="vagain">New quiz</button></div>`;
+ document.getElementById('vagain').onclick=vquiz}
+function vlist(){const ws=vWords();vp.innerHTML=`<div class="scroll"><table class="stack vtable"><thead><tr><th>Word</th><th>Meaning</th><th>Example</th><th>Known</th></tr></thead><tbody>${ws.map(w=>`<tr><td>${esc(w.k)}</td><td>${esc(w.e)}</td><td>${esc(w.x)}</td><td><input type="checkbox" data-w="${esc(w.k)}" ${known[w.k]?'checked':''} aria-label="I know this word"></td></tr>`).join('')}</tbody></table></div>`;
+ vp.querySelector('tbody').onchange=e=>{const k=e.target.dataset.w;if(!k)return;if(e.target.checked)known[k]=1;else delete known[k];S.set('known',known);drawTopics()}}
+
+/* ---------- write it (English -> Korean) ---------- */
+let VW=null,wbest=S.get('wbest',{});
+const norm=s=>String(s).normalize('NFC').replace(/[\s.,!?~]/g,'');
+function vwrite(){VW={ws:shuf(vWords()).slice(0,setN(vWords().length)),i:0,ok:0,miss:[],t:vTopic<0?'All':VT[vTopic].n};wask()}
+function wask(){const w=VW.ws[VW.i];const ex=w.x&&w.x.includes(w.k)?w.x.split(w.k).join('_____'):'';let tries=0,done=0;
+ const alts=VALL.filter(o=>o.e===w.e).map(o=>norm(o.k));
+ vp.innerHTML=`<div class="row" style="justify-content:space-between"><b>Write it in Korean · ${esc(VW.t)}</b><span class="mut">${VW.i+1} / ${VW.ws.length}</span></div><div class="bar" style="margin:8px 0"><i style="width:${VW.i/VW.ws.length*100}%"></i></div>
+ <div class="qp">${esc(w.e)}</div>${ex?`<p class="mut" style="margin-top:-6px">Example: ${esc(ex)}</p>`:''}
+ <form id="wf" class="row" autocomplete="off"><input id="win" lang="ko" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="한국어로 쓰세요" aria-label="Your answer in Korean" style="flex:1 1 220px;font:inherit;font-size:20px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px"><button class="pri" type="submit">Check</button><button type="button" id="hint">Hint</button><button type="button" id="skip">Show answer</button></form><div id="wfb"></div>`;
+ const inp=document.getElementById('win'),fb=document.getElementById('wfb');inp.focus();
+ const finish=good=>{done=1;inp.disabled=true;if(good)VW.ok++;else{VW.miss.push(w);delete known[w.k];S.set('known',known)}
+  fb.innerHTML=`<div class="fb"><b style="color:var(${good?'--ok':'--no'})">${good?'Correct!':'The answer is'}</b> <span style="font-size:20px;font-weight:700">${esc(w.k)}</span> · ${esc(w.e)}<br><span class="mut">${esc(w.x)}</span></div><div class="row" style="margin-top:12px">${spk(w.k+'. '+w.x)}${good?'':'<button id="typo">I only made a typo</button>'}<button class="pri" id="wnx">${VW.i+1<VW.ws.length?'Next':'See result'}</button></div>`;
+  const ty=document.getElementById('typo');if(ty)ty.onclick=()=>{VW.ok++;VW.miss.pop();ty.remove()};
+  const n=document.getElementById('wnx');n.onclick=()=>{VW.i++;VW.i<VW.ws.length?wask():wend()};n.focus()};
+ document.getElementById('wf').onsubmit=e=>{e.preventDefault();if(done)return;const v=norm(inp.value);if(!v)return;
+  if(alts.includes(v)){finish(tries===0);return}
+  tries++;if(tries<2){fb.innerHTML=`<div class="fb"><b style="color:var(--no)">Not quite.</b> Try once more. It starts with <b>${esc(w.k[0])}</b> and has ${w.k.replace(/\s/g,'').length} letters (syllables).</div>`;inp.select()}else finish(false)};
+ document.getElementById('hint').onclick=()=>{if(done)return;tries=Math.max(tries,1);fb.innerHTML=`<div class="fb">Hint: <b style="font-size:20px;letter-spacing:2px">${esc(w.k[0]+w.k.slice(1).replace(/[^\s]/g,'○'))}</b></div>`;inp.focus()};
+ document.getElementById('skip').onclick=()=>{if(!done)finish(false)}}
+function wend(){const pct=Math.round(VW.ok/VW.ws.length*100);if(pct>(wbest[VW.t]??-1)){wbest[VW.t]=pct;S.set('wbest',wbest)}drawTopics();
+ vp.innerHTML=`<p class="mut" style="margin:0">Write it in Korean · ${esc(VW.t)}</p><div class="big">${pct}%</div><p>${VW.ok} of ${VW.ws.length} written correctly (first try, or with a typo).${wbest[VW.t]!=null?' Best on this topic: '+wbest[VW.t]+'%.':''}</p>${VW.miss.length?`<h3>Practise these again</h3><table class="stack vtable"><thead><tr><th>Word</th><th>Meaning</th><th>Example</th></tr></thead><tbody>${VW.miss.map(w=>`<tr><td>${esc(w.k)}</td><td>${esc(w.e)}</td><td>${esc(w.x)}</td></tr>`).join('')}</tbody></table>`:''}<div class="row" style="margin-top:14px"><button class="pri" id="wagain">New set</button></div>`;
+ document.getElementById('wagain').onclick=vwrite}
+
+/* ---------- speaking ---------- */
+const P1='한국에서는 쓰레기를 버릴 때 분리수거를 해야 합니다. 일반 쓰레기는 종량제 봉투에 넣어서 버립니다. 플라스틱, 종이, 캔은 따로 모아서 정해진 날에 버립니다. 음식물 쓰레기도 따로 버려야 합니다.';
+const P2='요즘 한국에서는 1인 가구가 늘고 있습니다. 혼자 사는 사람들을 위해 작은 크기의 음식이나 물건이 많이 팔립니다. 혼자 밥을 먹는 “혼밥”도 이제 자연스러운 문화가 되었습니다.';
+const P3='추석은 한국의 큰 명절입니다. 추석에는 가족들이 고향에 모여서 차례를 지내고 성묘를 갑니다. 그리고 송편을 만들어 먹으며 이야기를 나눕니다.';
+const OQ=[
+{id:'p1',g:'About you',q:'자기소개를 해 보세요.'},
+{id:'p2',g:'About you',q:'한국에 언제, 왜 왔어요?'},
+{id:'p3',g:'About you',q:'고향과 한국의 다른 점은 뭐예요?'},
+{id:'p4',g:'About you',q:'주말에 보통 뭐 해요?'},
+{id:'p5',g:'About you',q:'한국 생활에서 어려운 점은 뭐예요? 어떻게 해결했어요?'},
+{id:'p6',g:'About you',q:'한국어를 어떻게 공부하고 있어요?'},
+{id:'p7',g:'Your opinion',q:'한국에 사는 외국인에게 가장 필요한 것은 무엇이라고 생각해요?'},
+{id:'p8',g:'Your opinion',q:'5년 후에 어떤 모습으로 살고 싶어요?'},
+{id:'r1',g:'Reading 1 · 분리수거',ps:P1,q:'일반 쓰레기는 어디에 넣어서 버립니까?'},
+{id:'r2',g:'Reading 1 · 분리수거',ps:P1,q:'여러분 나라에서는 쓰레기를 어떻게 버립니까?'},
+{id:'r3',g:'Reading 2 · 1인 가구',ps:P2,q:'1인 가구가 늘면서 무엇이 많이 팔립니까?'},
+{id:'r4',g:'Reading 2 · 1인 가구',ps:P2,q:'혼자 사는 것의 좋은 점과 나쁜 점은 무엇이라고 생각합니까?'},
+{id:'r5',g:'Reading 3 · 추석',ps:P3,q:'추석에 가족들은 무엇을 합니까?'},
+{id:'r6',g:'Reading 3 · 추석',ps:P3,q:'여러분 나라의 큰 명절을 소개해 주세요.'}];
+const ol=document.getElementById('olist'),op=document.getElementById('opanel');let oCur=S.get('ocur','p1');if(!OQ.some(o=>o.id===oCur))oCur='p1';
+function oList(){ol.innerHTML=OQ.map(o=>{const f=S.get('of_'+o.id,null);return `<button data-o="${o.id}" class="${o.id===oCur?'on':''}"><small>${esc(o.g)}${f&&f.score?' · '+esc(f.score)+'/5':''}</small>${esc(o.q)}</button>`}).join('')}
+ol.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(recOn&&DICT)DICT.stop().catch(()=>{});oCur=b.dataset.o;S.set('ocur',oCur);oList();oShow()};
+function oShow(){const o=OQ.find(x=>x.id===oCur);
+ op.innerHTML=`<p class="mut" style="margin:0">${esc(o.g)}</p>${o.ps?`<p style="margin:10px 0 6px"><b>First, read this out loud:</b></p><div class="pass">${esc(o.ps)}</div>`:''}<h3 style="font-size:22px;margin-top:14px">${esc(o.q)}</h3>
+ <div class="row" style="margin-bottom:10px">${spk((o.ps?o.ps+' ':'')+o.q)}${DICT?'<button id="mic">● Answer by voice</button>':''}</div>
+ ${DICT?'':'<p class="mut" style="font-size:14px;margin:0 0 8px">To answer by voice here, tap the microphone on your phone or computer keyboard.</p>'}
+ <textarea id="ans" placeholder="여기에 답을 쓰거나 말하세요. (3–5 sentences)"></textarea><div class="live" id="live"></div>
+ <div class="row"><button class="pri" id="fbBtn">${SAMPLE?'Get feedback':'Copy my answer'}</button><button id="clr">Clear</button></div>
+ ${SAMPLE?'':'<p class="mut" style="font-size:14px">To get feedback, copy your answer and paste it in a chat with Claude.</p>'}
+ <div id="fbOut" class="fbk"></div>`;
+ const ta=document.getElementById('ans');ta.value=S.get('oa_'+o.id,'');ta.oninput=()=>S.set('oa_'+o.id,ta.value);
+ document.getElementById('clr').onclick=()=>{ta.value='';S.set('oa_'+o.id,'');document.getElementById('fbOut').innerHTML=''};
+ const old=S.get('of_'+o.id,null);if(old)showFb(old);
+ const mic=document.getElementById('mic');if(mic)mic.onclick=()=>{if(recOn){DICT.stop().catch(()=>{});return}DICT.start().catch(err=>{const l=document.getElementById('live');if(l)l.textContent=String(err&&(err.code||err.message||err)).includes('not_granted')?'The microphone is not allowed. You can still type.':'Could not start the microphone. Please try again or type.'})};
+ document.getElementById('fbBtn').onclick=()=>SAMPLE?getFb(o):copyAns(o)}
+function copyAns(o){const t='Question: '+o.q+'\nMy answer: '+document.getElementById('ans').value;const l=document.getElementById('live');try{navigator.clipboard.writeText(t).then(()=>{l.textContent='Copied. Paste it in the chat with Claude.'},()=>{l.textContent='Could not copy. Select the text and copy it yourself.'})}catch(e){l.textContent='Could not copy. Select the text and copy it yourself.'}}
+async function getFb(o){const ta=document.getElementById('ans'),out=document.getElementById('fbOut'),a=ta.value.trim();if(!a){out.innerHTML='<p class="mut">Write or say your answer first.</p>';return}if(busy)return;busy=true;const id=o.id,btn=document.getElementById('fbBtn');btn.disabled=true;btn.textContent='Checking…';out.innerHTML='<p class="mut">Claude is reading your answer…</p>';
+ const prompt='You are a friendly examiner and tutor for the speaking part (구술) of the KIIP 사전평가 placement test in Korea. The learner wants a Level 5 placement. Write every explanation in simple, plain English.\n'+(o.ps?'Reading passage:\n'+o.ps+'\n':'')+'Question: '+o.q+'\nLearner answer (it may come from voice typing, so ignore spacing and punctuation): '+a+'\n\nReply with ONLY a JSON object and nothing else, with these keys:\n"score": a whole number from 1 to 5 (5 = a natural, correct and full answer at Level 5; 3 = understandable with some mistakes; 1 = very hard to understand or off topic),\n"good": one short sentence about what was good,\n"fixes": a list of up to 5 objects {"wrong": exact words from the answer, "right": corrected Korean, "why": a short simple English reason}, only for real grammar or word mistakes, empty list if none,\n"better": an improved natural answer in Korean, 3 to 5 sentences, polite -아요/어요 style, keeping the learner own ideas and facts,\n"tip": one short simple English tip for next time.';
+ try{const r=await SAMPLE(prompt,{modelTier:'default'});const t=(r&&r.text)||'';const j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));S.set('of_'+id,j);oList();if(oCur===id)showFb(j)}
+ catch(e){const c=e&&e.code;const o2=document.getElementById('fbOut');if(o2&&oCur===id)o2.innerHTML=`<p class="mut">${c==='rate_limited'?'Too many requests. Please wait a minute and try again.':c==='not_granted'?'Feedback was not allowed. Copy your answer into the chat instead.':'Could not get feedback this time. Please try again.'}</p>`}
+ finally{busy=false;const b=document.getElementById('fbBtn');if(b){b.disabled=false;b.textContent='Get feedback'}}}
+function showFb(j){const out=document.getElementById('fbOut');if(!out||!j)return;const n=Math.max(1,Math.min(5,parseInt(j.score,10)||1));const fx=Array.isArray(j.fixes)?j.fixes:[];
+ out.innerHTML=`<div class="row"><span class="stars">${n} / 5</span><span class="mut">${n>=4?'Level 5 style answer':n===3?'Good, needs some fixing':'Keep practising'}</span></div>
+ <p><b>Good:</b> ${esc(j.good||'')}</p>
+ ${fx.length?`<div class="scroll"><table class="stack"><thead><tr><th>You said</th><th>Better</th><th>Why</th></tr></thead><tbody>${fx.map(f=>`<tr><td style="color:var(--no)">${esc(f.wrong||'')}</td><td style="color:var(--ok);font-weight:700">${esc(f.right||'')}</td><td>${esc(f.why||'')}</td></tr>`).join('')}</tbody></table></div>`:'<p>No grammar mistakes found.</p>'}
+ <div><b>A better answer:</b><div class="pass" style="margin-top:6px">${esc(j.better||'')}</div></div>
+ <div class="row">${spk(j.better||'')}</div>
+ <p><b>Tip:</b> ${esc(j.tip||'')}</p>`}
+if(window.claude&&typeof claude.use==='function'){
+ claude.use('tts').then(t=>{if(!t)return;TTS=t;if(vMode==='cards'||vMode==='list')vShow();oShow()}).catch(()=>{});
+ claude.use('dictation').then(d=>{if(!d)return;DICT=d;
+  d.onFinal(({text})=>{const ta=document.getElementById('ans');if(!ta||!text)return;ta.value=(ta.value?ta.value.trimEnd()+' ':'')+text;S.set('oa_'+oCur,ta.value);const l=document.getElementById('live');if(l)l.textContent=''});
+  d.onPartial(({text})=>{const l=document.getElementById('live');if(l)l.textContent=text||''});
+  d.onState(({state})=>{recOn=state==='listening';const m=document.getElementById('mic');if(m)m.textContent=recOn?'■ Stop':'● Answer by voice'});
+  oShow()}).catch(()=>{});
+ claude.use('sample').then(s=>{if(!s)return;SAMPLE=s;oShow()}).catch(()=>{});
+}
+document.getElementById('book').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;cur=b.dataset.go.slice(2);S.set('unit',cur);drawList();showNote();panel.scrollIntoView({behavior:'smooth',block:'start'})});
+drawTopics();vShow();oList();oShow();
+drawPlan();drawList();showNote();
+}
+</script>
+</body>
+</html>
