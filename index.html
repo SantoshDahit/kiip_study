@@ -1049,7 +1049,7 @@ const OQ=[
 {id:'r6',g:'Reading 3 · 추석',ps:P3,q:'여러분 나라의 큰 명절을 소개해 주세요.'}];
 const HOME=['우리 나라','우리나라','제 나라','저희 나라','고향','제 나라'];
 const CK={
-p1:{need:'your name, where you are from, your job or study, and one more thing (family, hobby, how long in Korea)',kw:[['저는','제 이름','이름은','라고 합니다','이라고 합니다'],['에서 왔','에서 온','출신','사람입니다','사람이에요'],['일하','회사','학생','공부','직업','근무','공장'],['가족','취미','좋아','살고 있','년이 되','년 됐']],
+p1:{need:'your name, where you are from, your job or study, and one more thing (family, hobby, how long in Korea)',kw:[['저는','제 이름','이름은','라고 합니다','이라고 합니다'],['에서 왔','에서 온','출신','사람입니다','사람이에요'],['일하','회사','학생','공부','직업','근무','공장'],['가족','취미','좋아','살고 있','년이 되','년 됐','살입니다','살이에요','나이','전공','졸업','왔습니다','왔어요','결혼','유학']],
  ex:'안녕하세요. 저는 네팔에서 온 라주라고 합니다. 한국에 온 지 3년이 되었고 지금은 회사에서 일하고 있습니다. 그리고 주말에는 한국어를 공부하거나 친구들과 운동을 합니다. 앞으로 한국에서 오래 살고 싶어서 한국어를 열심히 배우고 있습니다.'},
 p2:{need:'when you came (year or month) and why you came',tense:1,kw:[['년','월','전에','작년','올해','때'],['위해','때문에','려고','싶어서','하러','결혼','취업','유학','일하','공부']],
  ex:'저는 2022년 3월에 한국에 왔어요. 한국 회사에서 일하기 위해 왔어요. 처음에는 한국어를 잘 못해서 힘들었지만 지금은 많이 익숙해졌어요. 앞으로 한국어 공부를 더 열심히 하고 싶어요.'},
@@ -1086,9 +1086,9 @@ function checkAns(o,raw){const c=CK[o.id]||{kw:[]},min=c.min||3,t=raw.replace(/\
  rows.push({k:'Polite style',v:pol===n?1:pol*2>=n?.5:0,r:pol+' of '+n+' polite',tip:pol===n?'All sentences end politely (-아요/어요 or -ㅂ니다).':plain?'Some sentences end in -다. When speaking, use -아요/어요 or -ㅂ니다.':'End every sentence with -아요/어요 or -ㅂ니다, not 반말.'});
  const hit=c.kw.filter(g=>g.some(w=>t.includes(w))).length,need=c.kw.length,fr=need?hit/need:1;
  rows.push({k:'Answers the question',v:fr>=.99?1:fr>=.5?.5:0,r:hit+' of '+need+' key points',tip:fr>=.99?'You covered the key points.':'Mention '+c.need+'.'});
- if(min>=3){const L=[...new Set(LINKS.filter(w=>t.includes(w)))];rows.push({k:'Linking words',v:L.length>=3?1:L.length?.5:0,r:L.length?L.join(', '):'none',tip:L.length>=3?'Good variety for Level 5.':'Join ideas with words like 그리고, 그래서, 하지만, -아서/어서, -지만, -는데, -기 때문에.'})}
+ if(min>=3){const L=[...new Set(LINKS.filter(w=>t.includes(w)))];if(/[가-힣]고,?\s(?!있|싶|합니다|해요|하는)/.test(t))L.push('-고');rows.push({k:'Linking words',v:L.length>=3?1:L.length?.5:0,r:L.length?L.join(', '):'none',tip:L.length>=3?'Good variety for Level 5.':'Join ideas with words like 그리고, 그래서, 하지만, -아서/어서, -지만, -는데, -기 때문에.'})}
  if(c.tense){const ok=/(았|었|였|했|왔|갔|봤|됐|났|웠)/.test(t);rows.push({k:'Past tense',v:ok?1:0,r:ok?'used':'not found',tip:ok?'Good, you used the past tense.':'This question is about the past. Use -았어요/었어요 (e.g. 왔어요).'})}
- if(/[A-Za-z]/.test(t))rows.push({k:'Korean only',v:0,r:'English found',tip:'Say every word in Korean.'});
+ if((t.match(/[A-Za-z]+/g)||[]).some(w=>!/^[A-Z]{2,5}$/.test(w)))rows.push({k:'Korean only',v:0,r:'English found',tip:'Say every word in Korean.'});
  let sc=1+Math.round(4*rows.reduce((a,x)=>a+x.v,0)/rows.length);if(fr<.5)sc=Math.min(sc,2);if(n<min-1)sc=Math.min(sc,2);
  return {sc,rows,ex:c.ex}}
 function showChk(o){const ta=document.getElementById('ans'),out=document.getElementById('fbOut'),a=ta.value.trim();if(!a){out.innerHTML='<p class="mut">Write or say your answer first.</p>';return}
