@@ -64,27 +64,4 @@ const buildStrip = () => {
 };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', buildStrip); else buildStrip();
 
-const box = document.querySelector('.floaty');
-if (!box) return;
-const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-let queue = [], qi = 0;
-const next = () => { if (qi >= queue.length) { queue = shuffle(ITEMS.slice()); qi = 0; } return queue[qi++]; };
-const fill = (el, it) => {
-  const art = typeof it[3] === 'string' ? it[3] : `<b class="gl" style="font-size:calc(var(--s)*${[1,1,.62,.46][Math.min(it[3].g.length,3)]})">${it[3].g}</b>`;
-  el.innerHTML = `<i>${art}</i><small class="fn"><b>${it[0]}</b>${it[1]}<em>${it[2]}</em></small>`;
-};
-const D = 52, PER = 5;            // seconds per trip, items per lane
-const lanes = [['l', .3], ['l', .68], ['r', .68], ['r', .38]];
-lanes.forEach(([side, f], li) => {
-  for (let k = 0; k < PER; k++) {
-    const el = document.createElement('span');
-    el.className = 'fl';
-    const x = side === 'l' ? `calc((100vw - 1480px)/2*${f})` : `calc(100vw - (100vw - 1480px)/2*${f})`;
-    const delay = -(k * D / PER + (li % 2) * D / PER / 2 + (side === 'r' ? D / PER / 4 : 0));
-    el.style.cssText = `--x:${x};--sz:${54 + (k % 3) * 6}px;--d:${D}s;--dl:${delay.toFixed(1)}s`;
-    fill(el, next());
-    el.addEventListener('animationiteration', e => { if (e.target === el && e.animationName === 'flRise') fill(el, next()); });
-    box.appendChild(el);
-  }
-});
 })();
