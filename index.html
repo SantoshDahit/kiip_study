@@ -29,6 +29,28 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{border-bottom:1px
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style id="osheet">
+.o-bar{display:flex;align-items:center;gap:6px;margin:-4px 0 12px}
+.o-bar .o-cnt{flex:1;font-size:13px;color:var(--mut);font-weight:600;font-variant-numeric:tabular-nums}
+.o-bar button,.lsh-bar button{width:38px;height:38px;min-height:0;padding:0;border-radius:50%;font-size:20px;line-height:1;display:grid;place-items:center;background:var(--bg)!important;border:0!important;color:var(--ink)}
+.o-bar .o-x{display:none}
+.o-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.o-foot .pri{margin-inline-start:auto}.o-foot .o-xb{display:none}
+.lsh{position:fixed;inset:0;z-index:90;background:var(--card);overflow-y:auto;overscroll-behavior:contain;animation:lshIn .38s cubic-bezier(.22,.9,.24,1) both}
+.lsh.out{animation:lshOut .24s ease-in both}
+.lsh-bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:6px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.lsh-bar .lsh-x{font-size:16px}
+.lsh-t{flex:1;min-width:0;font-size:13.5px;font-weight:600;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.lsh-body{padding:0 0 calc(28px + env(safe-area-inset-bottom))}
+.lsh #panel,.lsh #opanel{margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:16px 18px!important;background:transparent!important}
+.lsh .o-bar{display:none}.lsh .o-foot .o-xb{display:inline-flex}
+html.o-on,html.o-on body{overflow:hidden}
+html.o-on .tabbar{visibility:hidden}
+@keyframes lshIn{from{transform:translateY(56px);opacity:0}to{transform:none;opacity:1}}
+@keyframes lshOut{to{transform:translateY(48px);opacity:0}}
+@media(max-width:800px){#panel:not(.lsh #panel),#opanel:not(.lsh #opanel){display:none}}
+@media(prefers-reduced-motion:reduce){.lsh,.lsh.out{animation:none}}
+</style>
 </head>
 <body>
 <style>
@@ -679,7 +701,7 @@ function taskLabel(t){const g=goFor(t);if(/^Lesson:/.test(t)&&g&&g.startsWith('u
 function drawPlan(){let all=0,dn=0;wkEl.innerHTML=WEEKS.map((w,wi)=>{const n=w[1].length,d=w[1].filter((_,ti)=>done[wi+'-'+ti]).length;all+=n;dn+=d;return `<div class="card wk ${d===n?'wdone':''}"><div class="wside"><h3>${esc(wkName(wi))}</h3><div class="wprog"><span><b>${d}</b> / ${n} done</span><div class="bar"><i style="width:${d/n*100}%"></i></div></div>${metaHtml(wi)}</div><div class="wtasks">${w[1].map((t,ti)=>{const k=wi+'-'+ti;return `<label><input type="checkbox" data-k="${k}" ${done[k]?'checked':''}><span class="${done[k]?'d':''}">${taskLabel(t)}</span>${goHtml(goFor(t))}</label>`}).join('')}</div></div>`}).join('');
  const pc=Math.round(dn/all*100),pe=document.getElementById('psPct');if(pe){pe.textContent=pc+'%';document.getElementById('psBar').style.width=pc+'%';const sd=pDay(start),ex=pDay(exam);document.getElementById('psDates').textContent=sd&&ex?fDay(sd)+' → '+fDay(ex):'Set your dates on Home'}stats()}
 wkEl.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;e.preventDefault();const g=b.dataset.go;
- if(g.startsWith('u:')){cur=g.slice(2);S.set('unit',cur);drawList();showNote();panel.scrollIntoView({behavior:'smooth',block:'start'})}
+ if(g.startsWith('u:')){cur=g.slice(2);S.set('unit',cur);drawList();showNote();lOpen()}
  else if(g==='mock')mock();else{const t=document.querySelector(g);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}});
 wkEl.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;done[k]=e.target.checked;S.set('plan',done);drawPlan()});
 
@@ -705,7 +727,9 @@ function stats(){
 const ul=document.getElementById('ulist'),panel=document.getElementById('panel');let cur=S.get('unit','rules');
 function lvTag(l){const t=/Level 4|Level 5|3–5/.test(l)?['a','Advanced']:/Level 2|Level 3/.test(l)?['i','Intermediate']:/Level 1|Start/.test(l)?['b','Beginner']:null;return t?`<em class="lvt ${t[0]}">${t[1]}</em>`:''}
 function drawList(){ul.innerHTML=UNITS.map(u=>{const b=best[u.id];return `<button data-u="${u.id}" class="${u.id===cur?'on':''}"><span><small>${u.lv.replace(/ · grammar$/,'')}</small>${u.t}</span><span class="sc ${b>=80?'g':''}">${b==null?'–':b+'%'}</span></button>`}).join('')}
-ul.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.u;S.set('unit',cur);drawList();showNote();panel.scrollIntoView({behavior:'smooth',block:'start'})});
+ul.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.u;S.set('unit',cur);drawList();showNote();lOpen(b)});
+function lStep(d){const bs=[...ul.querySelectorAll('button[data-u]')],i=bs.findIndex(b=>b.dataset.u===cur),n=bs[i+d];if(n){cur=n.dataset.u;S.set('unit',cur);drawList();showNote();lOpen()}}
+let LSH=null;function lOpen(opener){if(!LSH)LSH=mkSheet(panel,{label:'Lesson',title:()=>{const bs=[...ul.querySelectorAll('button[data-u]')],i=bs.findIndex(b=>b.dataset.u===cur),u=UNITS.find(x=>x.id===cur);return (i>=0?'Lesson '+(i+1)+' of '+bs.length+' · ':'')+(u?u.t.replace(/<[^>]*>/g,''):'')},nav:lStep,stop:()=>{if(window.speechSynthesis)speechSynthesis.cancel()}});if(!LSH.later(opener))panel.scrollIntoView({behavior:'smooth',block:'start'})}
 function showNote(){const u=UNITS.find(x=>x.id===cur);panel.innerHTML=`<p class="mut" style="margin:0">${u.lv}</p><h3 style="font-size:24px">${u.t}</h3>${u.tech?`<p class="tech">Grammar topic: ${u.tech}</p>`:''}${bookLine(u.id)}${u.rows?`<p class="pk-intro">${u.rows.length} patterns. Tap a pattern to study it. Read the rule, say both examples out loud, then tap <b>✓</b> when you know it. The quiz picks 15 at random.</p>`:''}<div class="note">${u.rows?patHTML(u):u.note}</div><button class="pri" id="go">Start quiz (${u.pick?Math.min(u.pick,u.qs.length)+' random questions':u.qs.length+' questions'})</button>`;if(u.rows)bindPat(u);else noteCards(panel.querySelector('.note'),u.lv);document.getElementById('go').onclick=()=>quiz(u.id,pickQs(u),u.t);if(window.__kh&&__kh.orderBtn&&__kh.orderBtn(u.id)){const o=document.createElement('button');o.type='button';o.textContent='Build sentences';o.style.marginInlineStart='8px';o.onclick=()=>__kh.order(u.id,u.t);document.getElementById('go').after(o)}lessonNav()}
 function lessonNav(){const bs=[...ul.querySelectorAll('button[data-u]')],i=bs.findIndex(b=>b.dataset.u===cur);if(i<0)return;const t=b=>{const u=UNITS.find(x=>x.id===b.dataset.u);return u?esc(u.t):''};const pv=bs[i-1],nx=bs[i+1],n=document.createElement('nav');n.className='lnav';n.setAttribute('aria-label','Other lessons');n.innerHTML=(pv?`<button type="button" class="lnav-p" data-to="${pv.dataset.u}"><small>← Previous lesson</small><b>${t(pv)}</b></button>`:'<span></span>')+(nx?`<button type="button" class="lnav-n" data-to="${nx.dataset.u}"><small>Next lesson →</small><b>${t(nx)}</b></button>`:'');n.addEventListener('click',e=>{const b=e.target.closest('[data-to]');if(!b)return;const lb=ul.querySelector(`button[data-u="${b.dataset.to}"]`);if(lb)lb.click()});panel.appendChild(n)}
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -726,7 +750,7 @@ function end(){const pct=Math.round(Q.ok/Q.qs.length*100);hook('end',{u:Q.id,pct
  const id=Q.id,uu=Q.id?UNITS.find(u=>u.id===id):null,ttl=Q.title;
  document.getElementById('again').onclick=()=>uu?quiz(id,pickQs(uu),ttl):mock();
  const bk=document.getElementById('back');if(bk)bk.onclick=showNote}
-function mock(){const pool=UNITS.flatMap(u=>u.qs);Q=null;quiz(null,shuf(pool).slice(0,20),'Mixed test: 20 questions from all lessons');document.getElementById('lessons').scrollIntoView({behavior:'smooth'})}
+function mock(){const pool=UNITS.flatMap(u=>u.qs);Q=null;quiz(null,shuf(pool).slice(0,20),'Mixed test: 20 questions from all lessons');document.getElementById('lessons').scrollIntoView({behavior:'smooth'});lOpen()}
 document.getElementById('mockBtn').onclick=mock;
 
 /* videos */
@@ -1677,9 +1701,35 @@ function showChk(o){const ta=document.getElementById('ans'),out=document.getElem
  <p class="mut" style="font-size:14px">This automatic check looks at length, polite endings, key words and linking words. It cannot find every grammar mistake. For that, copy your answer into a chat with Claude.</p>`}
 const ol=document.getElementById('olist'),op=document.getElementById('opanel');let oCur=S.get('ocur','p1');if(!OQ.some(o=>o.id===oCur))oCur='p1';
 function oList(){ol.innerHTML=OQ.map(o=>{const f=S.get('of_'+o.id,null);return `<button data-o="${o.id}" class="${o.id===oCur?'on':''}"><small>${esc(o.g)}${f&&f.score?' · '+esc(f.score)+'/5':S.get('oc_'+o.id,0)?' · '+S.get('oc_'+o.id,0)+'/5':''}</small>${esc(o.q)}${o.en?`<span class="o-en">${esc(o.en)}</span>`:''}</button>`}).join('')}
-ol.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(recOn&&DICT)DICT.stop().catch(()=>{});oCur=b.dataset.o;S.set('ocur',oCur);oList();oShow()};
-function oShow(){const o=OQ.find(x=>x.id===oCur);
- op.innerHTML=`<p class="mut" style="margin:0">${esc(o.g)}</p>${o.ps?`<p style="margin:10px 0 6px"><b>First, read this out loud:</b></p><div class="pass">${esc(o.ps)}</div>`:''}<h3 style="font-size:22px;margin-top:14px;margin-bottom:2px">${esc(o.q)}</h3>${o.en?`<p class="o-en o-enb">${esc(o.en)}</p>`:''}${o.st?`<details class="o-help" open><summary>How to answer</summary>${CK[o.id]?`<p class="o-need"><b>Mention:</b> ${esc(CK[o.id].need)}</p>`:''}<div class="o-st">${o.st.map(x=>`<button type="button" class="o-sb" data-st="${esc(x)}">${esc(x)}</button>`).join('')}</div><p class="mut o-tip">Tap a sentence starter to add it to your answer, then fill in the ___.</p><p class="o-style"><b>Keep one style:</b> answer with -아요/어요 (or -습니다) the whole time. Don't switch to 반말.</p></details>`:''}
+ol.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(recOn&&DICT)DICT.stop().catch(()=>{});oGo(b.dataset.o,b)};
+/* phone popup ("sheet") shared by Lessons and Speaking */
+const SHMQ=matchMedia('(max-width:800px)'),SH={cur:null,skip:0},SHDELAY=170;
+function mkSheet(el,o){const s={open:false};const w=document.createElement('div');w.className='lsh';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
+ w.innerHTML=`<div class="lsh-bar"><button type="button" class="lsh-x" aria-label="Close">✕</button><span class="lsh-t"></span>${o.nav?'<button type="button" data-sn="-1" aria-label="Previous">‹</button><button type="button" data-sn="1" aria-label="Next">›</button>':''}</div><div class="lsh-body"></div>`;
+ const body=w.querySelector('.lsh-body');w.setAttribute('aria-label',o.label);
+ w.addEventListener('click',e=>{if(e.target.closest('.lsh-x')){s.close();return}const b=e.target.closest('[data-sn]');if(b&&o.nav)o.nav(+b.dataset.sn)});
+ s.title=()=>{if(s.open)w.querySelector('.lsh-t').textContent=o.title()};
+ s.top=()=>{w.scrollTop=0};
+ s.show=opener=>{if(!SHMQ.matches)return false;clearTimeout(s.t);if(s.open){s.title();s.top();return true}
+  if(!w.isConnected){s.home=el.parentNode;s.next=el.nextSibling;body.appendChild(el);document.body.appendChild(w)}
+  w.classList.remove('out');s.open=true;SH.cur=s;s.opener=opener||null;s.title();s.top();document.documentElement.classList.add('o-on');history.pushState({lsh:1},'',location.href);
+  requestAnimationFrame(()=>w.querySelector('.lsh-x').focus({preventScroll:true,focusVisible:false}));return true};
+ s.close=fromPop=>{if(!s.open)return;s.open=false;SH.cur=null;if(o.stop)o.stop();document.documentElement.classList.remove('o-on');
+  if(!fromPop&&history.state&&history.state.lsh){SH.skip=1;history.back()}
+  const done=()=>{w.remove();w.classList.remove('out');s.home.insertBefore(el,s.next&&s.next.parentNode===s.home?s.next:null);if(s.opener&&document.contains(s.opener))s.opener.focus({preventScroll:true})};
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)done();else{w.classList.add('out');s.t=setTimeout(done,230)}};
+ s.later=opener=>{if(!SHMQ.matches)return false;clearTimeout(s.t);if(s.open){s.title();s.top();return true}s.t=setTimeout(()=>s.show(opener),SHDELAY);return true};
+ SHMQ.addEventListener('change',()=>{if(!SHMQ.matches&&s.open)s.close()});
+ return s}
+document.addEventListener('keydown',e=>{if(SH.cur&&e.key==='Escape'&&!document.documentElement.classList.contains('fx-on'))SH.cur.close()});
+function oStop(){if(oMR&&oMR.state==='recording')oMR.stop();if(oT){clearInterval(oT);oT=null}if(recOn&&DICT)DICT.stop().catch(()=>{});if(window.speechSynthesis)speechSynthesis.cancel()}
+const OSH=mkSheet(op,{label:'Speaking question',title:()=>'Question '+(OQ.findIndex(x=>x.id===oCur)+1)+' of '+OQ.length,nav:d=>oStep(d),stop:oStop});
+function oStep(d){const i=OQ.findIndex(x=>x.id===oCur);oGo(OQ[(i+d+OQ.length)%OQ.length].id)}
+function oGo(id,opener){oStop();oCur=id;S.set('ocur',oCur);oList();oShow();if(!OSH.later(opener))op.scrollTop=0}
+function oClose(){OSH.close()}
+op.addEventListener('click',e=>{const b=e.target.closest('[data-on]');if(b){oStep(+b.dataset.on);return}if(e.target.closest('.o-x'))oClose()});
+function oShow(){const o=OQ.find(x=>x.id===oCur),oi=OQ.indexOf(o);
+ op.innerHTML=`<div class="o-bar"><button type="button" class="o-x" aria-label="Close">✕</button><span class="o-cnt">Question ${oi+1} of ${OQ.length}</span><button type="button" data-on="-1" aria-label="Previous question">‹</button><button type="button" data-on="1" aria-label="Next question">›</button></div><p class="mut" style="margin:0">${esc(o.g)}</p>${o.ps?`<p style="margin:10px 0 6px"><b>First, read this out loud:</b></p><div class="pass">${esc(o.ps)}</div>`:''}<h3 style="font-size:22px;margin-top:14px;margin-bottom:2px">${esc(o.q)}</h3>${o.en?`<p class="o-en o-enb">${esc(o.en)}</p>`:''}${o.st?`<details class="o-help" open><summary>How to answer</summary>${CK[o.id]?`<p class="o-need"><b>Mention:</b> ${esc(CK[o.id].need)}</p>`:''}<div class="o-st">${o.st.map(x=>`<button type="button" class="o-sb" data-st="${esc(x)}">${esc(x)}</button>`).join('')}</div><p class="mut o-tip">Tap a sentence starter to add it to your answer, then fill in the ___.</p><p class="o-style"><b>Keep one style:</b> answer with -아요/어요 (or -습니다) the whole time. Don't switch to 반말.</p></details>`:''}
  <div class="o-prac"><div class="o-prac-h"><b>Practise out loud</b><span class="mut">Answer for about 1 minute, then listen to yourself.</span></div><div class="row"><button type="button" id="oTimer">Start 1-minute timer</button><button type="button" id="oRec">● Record my answer</button><span class="o-clock" id="oClock" aria-live="polite"></span></div><audio id="oPlay" controls hidden></audio></div>
  <details class="o-help o-ex"><summary>If you don't understand the examiner</summary><ul class="o-phr">${exPhr.map(([k,e])=>`<li><button type="button" data-say="${esc(k)}" lang="ko">${esc(k)}</button><span>${esc(e)}</span></li>`).join('')}</ul></details>
  <div class="row" style="margin-bottom:10px">${spk((o.ps?o.ps+' ':'')+o.q)}${DICT?'<button id="mic">● Answer by voice</button>':''}</div>
@@ -1687,7 +1737,8 @@ function oShow(){const o=OQ.find(x=>x.id===oCur);
  <textarea id="ans" placeholder="여기에 답을 쓰거나 말하세요. (3–5 sentences)"></textarea><div class="live" id="live"></div>
  <div class="row"><button class="pri" id="chkBtn">Check my answer</button><button id="fbBtn">${SAMPLE?'Get AI feedback':'Copy my answer'}</button><button id="clr">Clear</button></div>
  ${SAMPLE?'':'<p class="mut" style="font-size:14px">For a full grammar check, copy your answer and paste it in a chat with Claude.</p>'}
- <div id="fbOut" class="fbk"></div>`;
+ <div id="fbOut" class="fbk"></div>
+ <div class="o-foot"><button type="button" data-on="-1">← Previous</button><button type="button" class="o-x o-xb">Close</button><button type="button" class="pri" data-on="1">Next question →</button></div>`;
  const ta=document.getElementById('ans');ta.value=S.get('oa_'+o.id,'');ta.oninput=()=>S.set('oa_'+o.id,ta.value);
  document.getElementById('clr').onclick=()=>{ta.value='';S.set('oa_'+o.id,'');document.getElementById('fbOut').innerHTML=''};
  const old=S.get('of_'+o.id,null);if(old)showFb(old);
@@ -1740,7 +1791,7 @@ if(window.claude&&typeof claude.use==='function'){
   rec.onend=()=>{setOn(false);rec=null;const l=document.getElementById('live');if(l&&l.textContent.startsWith('Listening'))l.textContent=''};
   try{rec.start()}catch(err){no(err)}})},
   stop(){if(rec)rec.stop();return Promise.resolve()}}}}
-document.getElementById('book').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;cur=b.dataset.go.slice(2);S.set('unit',cur);drawList();showNote();panel.scrollIntoView({behavior:'smooth',block:'start'})});
+document.getElementById('book').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;cur=b.dataset.go.slice(2);S.set('unit',cur);drawList();showNote();lOpen(b)});
 /* ---------- full mock test ---------- */
 const READ=window.KIIP_READ||[],SOCX=window.KIIP_SOCX||[],XMIN=50;
 const XSEC={vocab:'어휘 · Vocabulary',gram:'문법 · Grammar',read:'읽기 · Reading',soc:'한국사회 · Society'};
@@ -1818,7 +1869,7 @@ function go(id,push){const el=id&&$(id);const v=el?(viewOf(el)||'home'):'home';s
  if(push)history.pushState(null,'','#'+(id||'top'));
  if(!el||VIEWS[v][0]===id)scrollTo(0,0);else siv.call(el,{block:'start'})}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey)return;const id=a.getAttribute('href').slice(1);if(!id||!$(id))return;e.preventDefault();if(FX.open)FX.close(true);go(id,true)});
-addEventListener('popstate',()=>{if(FX.skipPop){FX.skipPop=0;return}if(FX.open){FX.close(true);return}go(location.hash.slice(1))});
+addEventListener('popstate',()=>{if(FX.skipPop){FX.skipPop=0;return}if(FX.open){FX.close(true);return}if(SH.skip){SH.skip=0;return}if(SH.cur){SH.cur.close(true);return}go(location.hash.slice(1))});
 
 /* ---------- small helpers ---------- */
 const dn=(t=Date.now())=>{const d=new Date(t);return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
