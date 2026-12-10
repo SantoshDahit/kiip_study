@@ -1551,7 +1551,7 @@ function wask(){const w=VW.ws[VW.i];const ex=w.x&&w.x.includes(w.k)?w.x.split(w.
  vp.innerHTML=`<div class="row" style="justify-content:space-between"><b>Write it in Korean · ${esc(VW.t)}</b><span class="mut">${VW.i+1} / ${VW.ws.length}</span></div><div class="bar" style="margin:8px 0"><i style="width:${VW.i/VW.ws.length*100}%"></i></div>
  <div class="qp">${esc(w.e)}</div>${ex?`<p class="mut" style="margin-top:-6px">Example: ${esc(ex)}</p>`:''}
  <form id="wf" class="row" autocomplete="off"><input id="win" lang="ko" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="한국어로 쓰세요" aria-label="Your answer in Korean" style="flex:1 1 220px;font:inherit;font-size:20px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px"><button class="pri" type="submit">Check</button><button type="button" id="hint">Hint</button><button type="button" id="skip">Show answer</button></form><div id="wfb"></div>`;
- const inp=document.getElementById('win'),fb=document.getElementById('wfb');inp.focus();
+ const inp=document.getElementById('win'),fb=document.getElementById('wfb');if(window.HW)HW.attach(inp);inp.focus();
  const finish=good=>{done=1;inp.disabled=true;hook('ans',{t:'w',k:w.k,good});if(good)VW.ok++;else{VW.miss.push(w);delete known[w.k];S.set('known',known)}
   fb.innerHTML=`<div class="fb"><b style="color:var(${good?'--ok':'--no'})">${good?'Correct!':'The answer is'}</b> <span style="font-size:20px;font-weight:700">${esc(w.k)}</span> · ${esc(w.e)}<br><span class="mut">${esc(w.x)}</span></div><div class="row" style="margin-top:12px">${spk(w.k+'. '+w.x)}${good?'':'<button id="typo">I only made a typo</button>'}<button class="pri" id="wnx">${VW.i+1<VW.ws.length?'Next':'See result'}</button></div>`;
   const ty=document.getElementById('typo');if(ty)ty.onclick=()=>{VW.ok++;VW.miss.pop();hook('typo',{k:w.k});ty.remove()};
@@ -1820,7 +1820,7 @@ FX.show=function(){const it=FX.items[FX.i];$('fxBar').style.width=Math.min(100,F
   if(it.type==='listen'){const play=()=>say(it.say);$('fxPlay').onclick=play;setTimeout(play,250)}
   B.querySelector('.fx-o').onclick=e=>{const b=e.target.closest('button');if(!b||FX.answered)return;const pick=o[+b.dataset.k];FX.grade(pick===it.a,b,it)};return}
  if(it.type==='type'){B.innerHTML=`${head}<form id="fxForm" class="fx-type" autocomplete="off"><input id="fxIn" lang="ko" autocapitalize="off" spellcheck="false" placeholder="한국어로 쓰세요" aria-label="Your answer in Korean"><button class="pri" type="submit">Check</button></form><p class="fx-sub">Tip: switch your keyboard to 한국어. Can't type Korean yet? Press Check with an empty box to see the answer.</p><div id="fxF"></div>`;
-  const inp=$('fxIn');setTimeout(()=>inp.focus(),60);$('fxForm').onsubmit=e=>{e.preventDefault();if(FX.answered)return;const ok=[].concat(it.a).some(a=>norm(a)===norm(inp.value));inp.disabled=true;FX.grade(ok,null,it)};return}
+  const inp=$('fxIn');if(window.HW)HW.attach(inp);setTimeout(()=>inp.focus(),60);$('fxForm').onsubmit=e=>{e.preventDefault();if(FX.answered)return;const ok=[].concat(it.a).some(a=>norm(a)===norm(inp.value));inp.disabled=true;FX.grade(ok,null,it)};return}
  if(it.type==='order'){const toks=it.tok.map((t,k)=>({t,k}));let pool=toks.slice();do{pool=shuf(pool)}while(pool.length>1&&pool.every((p,k)=>p.k===k));const pick=[];
   B.innerHTML=`${head}<div class="fx-slot" id="fxSlot" aria-label="Your sentence"></div><div class="fx-pool" id="fxPool"></div><div class="fx-foot"><button type="button" id="fxClr">Clear</button><button class="pri" id="fxChk" disabled>Check</button></div><div id="fxF"></div>`;
   const draw=()=>{$('fxSlot').innerHTML=pick.map((p,i)=>`<button type="button" class="chip" data-i="${i}">${esc(p.t)}</button>`).join('')||'<span class="fx-ph">Tap the words below in the right order</span>';$('fxPool').innerHTML=pool.map((p,i)=>`<button type="button" class="chip" data-i="${i}" ${p.used?'disabled':''}>${esc(p.t)}</button>`).join('');$('fxChk').disabled=pick.length!==toks.length};
@@ -2961,5 +2961,65 @@ header.band{padding-top:clamp(24px,4vw,48px)!important}
 }
 </style>
 <script>document.querySelectorAll('section.band>.wrap>h2').forEach(h=>{const d=document.createElement('div');d.className='shead';h.before(d);d.append(h);const n=d.nextElementSibling;if(n&&n.matches('p.mut'))d.append(n)});</script>
+<style id="hwcss">
+.hw-t{margin-top:10px;display:inline-flex!important;align-items:center;gap:8px;min-height:40px!important;padding:8px 14px!important;font-size:14px!important}
+.hw-t svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hw-t[aria-pressed=true]{background:var(--navy,#0f1b3d)!important;color:#fff!important}
+.hw{margin-top:10px;width:100%}
+.hw[hidden]{display:none!important}
+.hw-c{position:relative;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--seal,#e5483c) 40%,transparent);overflow:hidden;
+ background-image:linear-gradient(color-mix(in srgb,var(--seal,#e5483c) 14%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--seal,#e5483c) 14%,transparent) 1px,transparent 1px);background-size:100% 50%,25% 100%;background-position:0 -1px,-1px 0}
+.hw canvas{display:block;width:100%;height:180px;touch-action:none;cursor:crosshair}
+.hw-ph{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:var(--mut);font-size:15px;text-align:center;padding:0 16px}
+.hw-c.inked .hw-ph{display:none}
+.hw-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.hw-bar .hw-sp{flex:1}
+.hw-bar button{min-height:40px!important;padding:6px 14px!important;font-size:14px!important}
+.hw-cs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;min-height:40px;align-items:center}
+.hw-cs button{min-height:40px!important;padding:6px 14px!important;font-size:18px!important;font-weight:700!important;background:var(--card)!important;box-shadow:0 1px 2px rgb(0 0 0/.08)!important}
+.hw-cs button.on{background:var(--acc)!important;color:#fff!important}
+.hw-cs .mut{font-size:13.5px}
+.hw-n{font-size:12px;color:var(--mut);margin:6px 0 12px}
+@media (max-width:560px){.hw canvas{height:160px}}
+</style>
+<script>
+/* Handwriting pad: draw Korean with a finger or mouse; Google's handwriting service turns it into text. */
+window.HW=(()=>{const K='kiip_hwOn',esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),on=()=>{try{return localStorage.getItem(K)==='1'}catch(_){return false}},save=v=>{try{localStorage.setItem(K,v?'1':'0')}catch(_){}},touch=matchMedia('(pointer:coarse)').matches;
+ const ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21c3-1 5-3 6-6l8-8a2.1 2.1 0 013 3l-8 8c-3 1-5 3-6 6"/><path d="M15 6l3 3"/></svg>';
+ function attach(inp){if(!inp||inp.dataset.hw)return;inp.dataset.hw=1;const host=inp.closest('form')||inp.parentNode;
+  const t=document.createElement('button');t.type='button';t.className='hw-t';t.innerHTML=ico+'<span>Write by hand</span>';
+  const w=document.createElement('div');w.className='hw';w.innerHTML=`<div class="hw-c"><canvas aria-label="Handwriting area: write the Korean word here"></canvas><div class="hw-ph">Write the word here with your finger or mouse</div></div><div class="hw-cs" aria-live="polite"></div><div class="hw-bar"><button type="button" data-hw="undo">Undo</button><button type="button" data-hw="clear">Clear</button><span class="hw-sp"></span><button type="button" data-hw="kb">Use keyboard</button>${inp.form?'<button type="button" class="pri" data-hw="go">Check</button>':''}</div><p class="hw-n">Your strokes are read by Google's handwriting service, so this needs internet.</p>`;
+  host.after(t,w);const cv=w.querySelector('canvas'),box=w.querySelector('.hw-c'),cs=w.querySelector('.hw-cs'),ctx=cv.getContext('2d');
+  let ink=[],cur=null,t0=0,timer=0,ctl=null;
+  const size=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;if(!r.width)return;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);redraw()};
+  const pen=()=>{ctx.lineWidth=5;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=getComputedStyle(document.body).color};
+  const redraw=()=>{ctx.clearRect(0,0,cv.width,cv.height);pen();for(const s of ink){ctx.beginPath();s[0].forEach((x,i)=>i?ctx.lineTo(x,s[1][i]):ctx.moveTo(x,s[1][i]));if(s[0].length===1)ctx.lineTo(s[0][0]+.1,s[1][0]);ctx.stroke()}box.classList.toggle('inked',ink.length>0)};
+  const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  cv.addEventListener('pointerdown',e=>{if(inp.disabled)return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}clearTimeout(timer);if(!ink.length)t0=Date.now();const[x,y]=pt(e);cur=[[x],[y],[Date.now()-t0]];ink.push(cur);box.classList.add('inked');pen();ctx.beginPath();ctx.moveTo(x,y)});
+  cv.addEventListener('pointermove',e=>{if(!cur)return;const[x,y]=pt(e);cur[0].push(x);cur[1].push(y);cur[2].push(Date.now()-t0);ctx.lineTo(x,y);ctx.stroke();ctx.beginPath();ctx.moveTo(x,y)});
+  const up=()=>{if(!cur)return;cur=null;redraw();clearTimeout(timer);timer=setTimeout(read,550)};
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  async function read(){if(!ink.length){cs.innerHTML='';return}const r=cv.getBoundingClientRect();if(ctl)ctl.abort();ctl=new AbortController();cs.innerHTML='<span class="mut">Reading…</span>';
+   try{const res=await fetch('https://inputtools.google.com/request?ime=handwriting&app=kiipstudy&cs=1&oe=UTF-8',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({options:'enable_pre_space',requests:[{writing_guide:{writing_area_width:Math.round(r.width),writing_area_height:Math.round(r.height)},ink:ink.map(s=>s.map(a=>a.map(v=>Math.round(v)))),language:'ko'}]})});
+    const j=await res.json();const c=j[0]==='SUCCESS'&&j[1][0]?[...new Set(j[1][0][1].map(x=>x.trim()))].filter(x=>/[가-힣ㄱ-ㅣ]/.test(x)).slice(0,6):[];
+    if(!c.length){cs.innerHTML='<span class="mut">Could not read that. Try writing a bit bigger.</span>';return}
+    inp.value=c[0];inp.dispatchEvent(new Event('input',{bubbles:true}));
+    cs.innerHTML='<span class="mut">Did you write:</span>'+c.map((x,i)=>`<button type="button" class="${i?'':'on'}" lang="ko">${esc(x)}</button>`).join('');
+   }catch(e){if(e.name!=='AbortError')cs.innerHTML='<span class="mut">Handwriting needs internet. Use the keyboard for now.</span>'}}
+  cs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;inp.value=b.textContent;cs.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+  w.querySelector('.hw-bar').addEventListener('click',e=>{const b=e.target.closest('[data-hw]');if(!b)return;const k=b.dataset.hw;
+   if(k==='undo'){ink.pop();redraw();clearTimeout(timer);if(ink.length)timer=setTimeout(read,300);else{cs.innerHTML='';inp.value=''}}
+   else if(k==='clear'){ink=[];redraw();cs.innerHTML='';inp.value=''}
+   else if(k==='go'){clearTimeout(timer);const f=inp.form;if(f&&!inp.disabled){f.requestSubmit?f.requestSubmit():f.querySelector('[type=submit]').click()}}
+   else set(false,true)});
+  const set=(v,focus)=>{save(v);w.hidden=!v;t.setAttribute('aria-pressed',v);t.querySelector('span').textContent=v?'Writing pad on':'Write by hand';
+   if(touch){if(v)inp.setAttribute('inputmode','none');else inp.removeAttribute('inputmode')}
+   if(v){requestAnimationFrame(size);if(touch)inp.blur()}else if(focus)inp.focus()};
+  t.onclick=()=>set(!on(),true);
+  const form=inp.closest('form');if(form)form.addEventListener('submit',()=>{clearTimeout(timer);if(ctl)ctl.abort()});
+  addEventListener('resize',()=>{if(!w.hidden)size()});
+  set(on(),false)}
+ return{attach}})();
+</script>
 </body>
 </html>
