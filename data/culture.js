@@ -58,9 +58,30 @@ const buildStrip = () => {
   if (!host) return;
   const cards = ITEMS.filter(it => typeof it[3] === 'string').map(it => `<figure class="cs-i"><div class="cs-a">${artOf(it)}</div><figcaption><b>${it[0]}</b><span>${it[1]}</span><em>${it[2]}</em></figcaption></figure>`).join('');
   host.innerHTML = `<div class="cs-track">${cards}${cards.replace(/<figure class="cs-i">/g, '<figure class="cs-i" aria-hidden="true">')}</div>`;
-  const tr = host.firstChild;
-  const pause = on => tr.classList.toggle('paused', on);
-  host.addEventListener('pointerdown', () => pause(!tr.classList.contains('paused')));
+  /* Drifts slowly on its own; drag (mouse), swipe (touch) or scroll it by hand. Tap to pause. */
+  const RM = matchMedia('(prefers-reduced-motion: reduce)');
+  let pos = 0, last = 0, hold = 0, hover = false, touch = false, paused = false;
+  const half = () => host.firstChild.scrollWidth / 2;
+  const wait = ms => { hold = Math.max(hold, performance.now() + ms); };
+  host.addEventListener('mouseenter', () => { hover = true; });
+  host.addEventListener('mouseleave', () => { hover = false; wait(800); });
+  host.addEventListener('touchstart', () => { touch = true; }, { passive: true });
+  host.addEventListener('touchend', () => { touch = false; wait(2500); }, { passive: true });
+  host.addEventListener('wheel', () => wait(2500), { passive: true });
+  host.addEventListener('click', () => { paused = !paused; host.classList.toggle('paused', paused); });
+  const tick = t => {
+    const dt = last ? Math.min(t - last, 100) : 0; last = t;
+    const h = half();
+    if (Math.abs(host.scrollLeft - pos) > 1.5) { pos = host.scrollLeft; wait(2500); }
+    const busy = touch || host.classList.contains('dragging');
+    if (!busy && h > 0) {
+      if (pos >= h) pos -= h; else if (pos < 1) pos += h;
+      if (!paused && !hover && !RM.matches && t > hold && !document.hidden) pos += dt * h / (innerWidth <= 600 ? 190000 : 220000);
+      host.scrollLeft = pos;
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(t => { pos = host.scrollLeft = half() ? 1 : 0; last = t; requestAnimationFrame(tick); });
 };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', buildStrip); else buildStrip();
 

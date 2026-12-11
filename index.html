@@ -51,13 +51,30 @@ html.o-on .tabbar{visibility:hidden}
 @media(max-width:800px){#panel:not(.lsh #panel),#opanel:not(.lsh #opanel){display:none}}
 @media(prefers-reduced-motion:reduce){.lsh,.lsh.out{animation:none}}
 </style>
+<style id="vszcss">
+.vsz[hidden]{display:none!important}.vsz{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-inline-start:auto;font-size:14px}
+.vsz-seg{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+#vmodes .vsz-seg button{min-height:40px;min-width:46px;padding:6px 14px;border:0!important;border-radius:999px!important;background:transparent!important;box-shadow:none!important;font-size:15px;font-weight:600;color:var(--mut);font-variant-numeric:tabular-nums}
+#vmodes .vsz-seg button.on{background:var(--ink)!important;color:var(--bg)!important}
+@media(max-width:600px){.vsz{width:100%;justify-content:space-between}.vsz-seg{flex:1;max-width:300px}#vmodes .vsz-seg button{flex:1;min-width:0;padding:6px 4px}}
+</style>
+<style id="chxcss">
+.chx{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.chx>.chips{flex:1;min-width:0;scroll-behavior:smooth;scrollbar-width:none;padding-bottom:0!important;margin:0!important}
+.chx>.chips::-webkit-scrollbar{display:none}
+.chx-b{flex:none;width:40px;height:40px;min-height:0;padding:0;border-radius:50%!important;display:grid;place-items:center;font-size:22px;line-height:1;font-weight:600;background:var(--card)!important;border:0!important;box-shadow:0 1px 3px rgb(0 0 0/.12)!important;color:var(--ink);transition:opacity .15s}
+.chx-b:disabled{opacity:.3;cursor:default;box-shadow:none!important}
+.chx.fit .chx-b{display:none}
+.chx>.chips{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent 100%)}
+@media(max-width:600px){.chx-b{width:34px;height:34px;font-size:19px}.chx{gap:4px}}
+</style>
 </head>
 <body>
 <style>
 /* ===== Culture strip in the Vocabulary section (all screen sizes) ===== */
-.cstrip{position:relative;overflow:hidden;margin:4px 0 22px;padding:10px 0 4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);cursor:pointer;touch-action:pan-y}
-.cs-track{display:flex;gap:10px;width:max-content;animation:csMove 220s linear infinite}
-.cstrip:hover .cs-track,.cs-track.paused{animation-play-state:paused}
+.cstrip{position:relative;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;margin:4px 0 22px;padding:10px 0 4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);cursor:grab;touch-action:pan-x pan-y;user-select:none;-webkit-user-select:none}
+.cstrip::-webkit-scrollbar{display:none}.cstrip.dragging,.chips.dragging{cursor:grabbing}.chips.dragging button{pointer-events:none}
+.cs-track{display:flex;gap:10px;width:max-content}
 .cs-i{flex:none;width:128px;margin:0;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink)}
 .cs-a{width:52px;height:52px;display:grid;place-items:center;animation:csBob 4.5s ease-in-out infinite alternate}
 .cs-i:nth-child(3n+1) .cs-a{animation-delay:-1.5s}.cs-i:nth-child(3n+2) .cs-a{animation-delay:-3s}
@@ -69,8 +86,8 @@ html.o-on .tabbar{visibility:hidden}
 .cs-i figcaption em{display:block;margin-top:2px;font-size:11px;opacity:.85;text-wrap:balance}
 @keyframes csMove{to{transform:translateX(-50%)}}
 @keyframes csBob{from{transform:translateY(-4px) rotate(-5deg)}to{transform:translateY(4px) rotate(5deg)}}
-@media(max-width:600px){.cs-i{width:112px}.cs-track{animation-duration:190s}}
-@media(prefers-reduced-motion:reduce){.cstrip{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.cs-track,.cs-a{animation:none}}
+@media(max-width:600px){.cs-i{width:112px}}
+@media(prefers-reduced-motion:reduce){.cstrip{-webkit-mask-image:none;mask-image:none}.cs-a{animation:none}}
 </style>
 <style>
 /* ===== Flashcard picture in the empty space of the card ===== */
@@ -82,7 +99,7 @@ html.o-on .tabbar{visibility:hidden}
 @media(max-width:600px){.fart{width:84px;opacity:.15}.fart2{width:48px}}
 @media(prefers-reduced-motion:reduce){.fart{animation:none}}
 </style>
-<script src="data/culture.js?v=20261210"></script>
+<script src="data/culture.js?v=20261211"></script>
 <script src="data/wordart.js?v=20261210"></script>
 <div class="sheet">
 
@@ -220,9 +237,9 @@ input[type=date]{font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;
  <p class="sx"><b aria-hidden="true">🔤</b>Vocabulary</p>
  <h2>Vocabulary: <span id="vcount">500</span> words, from beginner to Level 5</h2>
  <p class="mut" style="max-width:70ch">Start with the <b>기초</b> (beginner) topics. <b>Flashcards</b> to learn → <b>Quiz</b> to check → mark what you know. Your book's 소책자 is still your main word list.</p>
- <div class="cstrip" id="cstrip" role="region" aria-label="Korean culture words. Tap to pause."></div>
- <div class="chips" id="vtopics"></div>
- <div class="tabs" id="vmodes"><button data-m="cards" class="on">Flashcards</button><button data-m="quiz">Quiz</button><button data-m="list">Word list</button><button data-m="write">Write it (English → 한글)</button><label class="mut" style="display:flex;align-items:center;gap:6px;font-size:14px;margin-inline-start:auto">Words per set <select id="vsize" style="font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)"><option value="15">15</option><option value="30">30</option><option value="50">50</option><option value="100">100</option><option value="0">All words</option></select></label></div>
+ <div class="cstrip" id="cstrip" role="region" aria-label="Korean culture words. Drag or swipe to look around; tap to pause."></div>
+ <div class="chx"><button type="button" class="chx-b" data-d="-1" aria-label="Previous topics" aria-controls="vtopics">‹</button><div class="chips" id="vtopics"></div><button type="button" class="chx-b" data-d="1" aria-label="More topics" aria-controls="vtopics">›</button></div>
+ <div class="tabs" id="vmodes"><button data-m="cards" class="on">Flashcards</button><button data-m="quiz">Quiz</button><button data-m="list">Word list</button><button data-m="write">Write it (English → 한글)</button><div class="vsz" role="group" aria-labelledby="vszL"><span class="mut" id="vszL">Questions per round</span><div class="vsz-seg" id="vsize"><button type="button" data-n="15" aria-pressed="false">15</button><button type="button" data-n="30" aria-pressed="false">30</button><button type="button" data-n="50" aria-pressed="false">50</button><button type="button" data-n="100" aria-pressed="false">100</button><button type="button" data-n="0" aria-pressed="false">All</button></div></div></div>
  <div class="card" id="vpanel" aria-live="polite"></div>
 </div></section>
 
@@ -1571,8 +1588,8 @@ const VALL=VT.flatMap(t=>t.w);const BEGW=new Set(VT.filter(t=>/^기초/.test(t.n
 let known=S.get('known',{}),vbest=S.get('vbest',{}),vTopic=S.get('vtopic',0),vMode='cards',deck=[],di=0,VQ=null,TTS=null,DICT=null,SAMPLE=null,recOn=false,busy=false;
 if(vTopic>=VT.length)vTopic=0;
 const vWords=()=>vTopic<0?VT.flatMap(t=>t.w):VT[vTopic].w;
-let vsz=+S.get('vsize',15);const vsEl=document.getElementById('vsize');vsEl.value=String(vsz);
-vsEl.onchange=()=>{vsz=+vsEl.value;S.set('vsize',vsz);if(vMode==='quiz'||vMode==='write')vShow()};
+let vsz=+S.get('vsize',15);const vsEl=document.getElementById('vsize');const vszUp=()=>{vsEl.querySelectorAll('button').forEach(b=>{const on=+b.dataset.n===vsz;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});vsEl.closest('.vsz').hidden=!(vMode==='quiz'||vMode==='write')};vszUp();
+vsEl.onclick=e=>{const b=e.target.closest('button[data-n]');if(!b)return;vsz=+b.dataset.n;S.set('vsize',vsz);vszUp();if(vMode==='quiz'||vMode==='write')vShow()};
 const setN=n=>vsz>0?Math.min(vsz,n):n;
 const vtEl=document.getElementById('vtopics'),vp=document.getElementById('vpanel');
 if(!TTS&&'speechSynthesis' in window&&window.SpeechSynthesisUtterance){TTS={speak(t){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=S.get('slow',false)?.6:.9;const v=speechSynthesis.getVoices().find(v=>/^ko/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u);return Promise.resolve()}}}
@@ -1581,7 +1598,7 @@ const spk=t=>TTS&&t?`<button data-say="${esc(t)}">▶ Listen</button>`:'';
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)});
 function drawTopics(){const all=VT.flatMap(t=>t.w);vtEl.innerHTML=`<button data-t="-1" class="${vTopic<0?'on':''}">All · ${all.filter(w=>known[w.k]).length}/${all.length}</button>`+VT.map((t,i)=>`<button data-t="${i}" class="${i===vTopic?'on':''}">${esc(t.n)} · ${t.w.filter(w=>known[w.k]).length}/${t.w.length}${vbest[t.n]!=null?' · best '+vbest[t.n]+'%':''}</button>`).join('')}
 vtEl.onclick=e=>{const b=e.target.closest('button');if(!b)return;vTopic=+b.dataset.t;S.set('vtopic',vTopic);drawTopics();vShow()};
-document.getElementById('vmodes').onclick=e=>{const b=e.target.closest('button');if(!b)return;vMode=b.dataset.m;document.querySelectorAll('#vmodes button').forEach(x=>x.classList.toggle('on',x===b));vShow()};
+document.getElementById('vmodes').onclick=e=>{const b=e.target.closest('button[data-m]');if(!b)return;vMode=b.dataset.m;document.querySelectorAll('#vmodes button[data-m]').forEach(x=>x.classList.toggle('on',x===b));vszUp();vShow()};
 function vShow(){if(vMode==='cards')cards();else if(vMode==='quiz')vquiz();else if(vMode==='write')vwrite();else vlist()}
 function cards(){deck=shuf(vWords());deck.sort((a,b)=>(known[a.k]?1:0)-(known[b.k]?1:0));di=0;card()}
 function card(){const w=deck[di%deck.length];
@@ -3241,6 +3258,24 @@ window.HW=(()=>{const K='kiip_hwOn',esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+
     if(answered===r.qs.length){const sc=Math.round(right/r.qs.length*100);done[it.i]=Math.max(done[it.i]||0,sc);put('rdDone',done);chips()}}});
   box.querySelector('.rd-nav').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;pos+=+b.dataset.n;draw();box.scrollIntoView({behavior:'smooth',block:'start'})}}
  if(lv>=LV.length)lv=0;chips();pos=Math.max(0,list().findIndex(x=>done[x.i]==null));draw()})();
+</script>
+<script>/* mouse: drag sideways to scroll the picture strip and chip rows */
+{let d=null;
+document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;const el=e.target.closest('.cstrip,.chips');if(!el||el.scrollWidth<=el.clientWidth+2)return;d={el,x:e.clientX,s:el.scrollLeft,moved:false,id:e.pointerId}});
+document.addEventListener('pointermove',e=>{if(!d)return;const dx=e.clientX-d.x;if(!d.moved&&Math.abs(dx)>5){d.moved=true;d.el.classList.add('dragging');try{d.el.setPointerCapture(d.id)}catch(_){}}if(d.moved){d.el.scrollLeft=d.s-dx;e.preventDefault()}});
+const end=()=>{if(!d)return;const {moved,el}=d;d=null;el.classList.remove('dragging');if(moved){const k=ev=>{ev.stopPropagation();ev.preventDefault()};addEventListener('click',k,{capture:true,once:true});setTimeout(()=>removeEventListener('click',k,true),0)}};
+document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
+document.addEventListener('dragstart',e=>{if(e.target.closest&&e.target.closest('.cstrip,.chips'))e.preventDefault()});}
+</script>
+<script>/* ‹ › buttons beside the word-topic row */
+{const box=document.querySelector('.chx'),row=box&&box.querySelector('.chips');if(row){
+ const [pb,nb]=box.querySelectorAll('.chx-b');
+ const up=()=>{const max=row.scrollWidth-row.clientWidth;box.classList.toggle('fit',max<=2);pb.disabled=row.scrollLeft<=2;nb.disabled=row.scrollLeft>=max-2;row.style.setProperty('--fl',pb.disabled?'0px':'28px');row.style.setProperty('--fr',nb.disabled?'0px':'28px')};
+ box.addEventListener('click',e=>{const b=e.target.closest('.chx-b');if(!b)return;const w=row.clientWidth,L=row.scrollLeft,r0=row.getBoundingClientRect().left,ks=[...row.children].map(k=>{const r=k.getBoundingClientRect();return {x:r.left-r0+L,w:r.width}});let t;
+  if(+b.dataset.d>0){const c=ks.find(k=>k.x+k.w>L+w-4);t=c?c.x:L+w*.8}
+  else{const c=ks.slice().reverse().find(k=>k.x<L-4);t=c?c.x+c.w-w:L-w*.8}
+  row.scrollTo({left:Math.max(0,t),behavior:'smooth'})});
+ row.addEventListener('scroll',up,{passive:true});addEventListener('resize',up);new MutationObserver(()=>requestAnimationFrame(up)).observe(row,{childList:true,subtree:true});up();setTimeout(up,300)}}
 </script>
 </body>
 </html>
