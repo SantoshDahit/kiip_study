@@ -166,7 +166,7 @@ input[type=date]{font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;
  <p class="mut">Short answers to the questions most people have on day one.</p>
  <ol class="how" hidden>
   <li class="card"><span class="hn">1</span><h3>Find your level</h3><p>New to Korean? Learn to read 한글 first (below). Know some Korean? Take the 5-minute placement check, and the course map shows where to start.</p><button type="button" class="go" data-act="place">Placement check →</button></li>
-  <li class="card"><span class="hn">2</span><h3>Do one lesson a day</h3><p>Read the short grammar note, take the quiz, then practise with <b>Build sentences</b>. When you get 80% or more, go on to the next lesson. Lessons marked <em class="lvt b">Beginner</em> come first.</p><a class="go" href="#lessons">Open lessons →</a></li>
+  <li class="card"><span class="hn">2</span><h3>Do one lesson a day</h3><p>Read each pattern, then do its 10-question quiz inside the pattern card (10 of 10 marks it done). Then practise with <b>Build sentences</b>. When you get 80% or more, go on to the next lesson. Lessons marked <em class="lvt b">Beginner</em> come first.</p><a class="go" href="#lessons">Open lessons →</a></li>
   <li class="card"><span class="hn">3</span><h3>Words + review</h3><p>Learn 20 words a day with flashcards (start with the <b>기초</b> beginner topics). Everything you miss goes to <b>Review</b> and comes back at the right time, so you don't forget it.</p><a class="go" href="#review">Open review →</a></li>
   <li class="card"><span class="hn">4</span><h3>Test yourself</h3><p>When most lessons are done, take the 50-minute mock test. It works like the real written test. Take it again until you reach your target level.</p><a class="go" href="#exam">Open mock test →</a></li>
  </ol>
@@ -220,7 +220,7 @@ input[type=date]{font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;
 <section class="band" id="lessons"><div class="wrap">
  <p class="sx"><b aria-hidden="true">📘</b>Lessons</p>
  <h2>Lessons and quizzes, from basic to advanced</h2>
- <p class="mut" style="max-width:70ch">Go in order. Read the note, then take the quiz. The answer options are shuffled every time, so you can repeat a quiz. Aim for 80% or more before moving on.</p>
+ <p class="mut" style="max-width:70ch">Go in order. Read each pattern, then do its quiz inside the pattern card. The answer options are shuffled every time, so you can repeat a quiz. Aim for 80% or more before moving on.</p>
  <div class="lgrid">
   <div class="ulist" id="ulist"></div>
   <div class="card" id="panel" aria-live="polite"></div>
@@ -370,6 +370,7 @@ textarea{width:100%;min-height:150px;font:inherit;font-size:17px;padding:12px;bo
 </div></section>
 
 <script src="data/rq.js?v=20261214"></script>
+<script src="data/vocabx.js?v=20261214"></script>
 <script src="data/reading.js?v=20261210"></script>
 <script src="data/society.js?v=20261210"></script>
 <script>
@@ -645,7 +646,7 @@ function ex2(r){if(!r[4]||!r[5])return '';const ans=r[5][0];let q=r[4],from='';c
 function patHTML(u){const kn=S.get('pk',{})[u.id]||[];const n=u.rows.length;
  return `<div class="pk-wrap c-${lvC(u.lv)}"><div class="pk-bar"><span class="pk-cnt"><b id="pkN">${kn.length}</b> / ${n} known</span><label class="pk-cover"><input type="checkbox" id="pkCover"> Hide meanings (test yourself)</label></div>
  <div class="pk-prog"><i id="pkBar" style="width:${kn.length/n*100}%"></i></div>
- <nav class="pk-idx" role="tablist" aria-label="Patterns in this lesson">${u.rows.map((r,i)=>`<button type="button" role="tab" data-pk="${i}" class="${kn.includes(i)?'ok':''}">${esc(r[0])}</button>`).join('')}</nav>
+ <div class="pk-strip"><button type="button" class="pk-sa" data-sa="-1" aria-label="Show earlier patterns">‹</button><nav class="pk-idx" role="tablist" aria-label="Patterns in this lesson">${u.rows.map((r,i)=>`<button type="button" role="tab" data-pk="${i}" class="${kn.includes(i)?'ok':''}">${esc(r[0])}</button>`).join('')}</nav><button type="button" class="pk-sa" data-sa="1" aria-label="Show more patterns">›</button></div>
  <div id="pkStage" aria-live="polite"></div></div>`}
 function pkCard(u,i){const r=u.rows[i],kn=(S.get('pk',{})[u.id]||[]).includes(i),n=u.rows.length,cf=/^cf/.test(u.id),rules=cf?[]:attachRules(r[0],r[1]),e2=ex2(r);
  return `<article class="pkf ${kn?'ok':''}" data-i="${i}">
@@ -658,9 +659,10 @@ function pkCard(u,i){const r=u.rows[i],kn=(S.get('pk',{})[u.id]||[]).includes(i)
   ${e2?`<div class="pk-x"><button type="button" class="pk-say" data-say="${esc(e2.say)}" aria-label="Listen">▶</button><p lang="ko">${e2.html}${e2.from?`<small class="pkf-from">from ${esc(e2.from)}</small>`:''}</p></div>`:''}</section>
  ${u.rq&&u.rq[i]?rqBox(u,i):''}
  <footer class="pkf-nav"><button type="button" class="btnl" data-nav="-1" ${i===0?'disabled':''}>← Previous</button><button type="button" class="pri" data-nav="1">${i===n-1?'Done: next lesson →':'Next pattern →'}</button></footer></article>`}
-function bindPat(u){const P=panel,st=$$('#pkStage');let cur=Math.min((S.get('pkCur',{})[u.id])||0,u.rows.length-1),dir=0;
+function pkArrows(P){const x=P.querySelector('.pk-idx');if(!x)return;const m=x.scrollWidth-x.clientWidth;P.querySelectorAll('.pk-sa').forEach(a=>{a.hidden=m<=2;a.disabled=+a.dataset.sa<0?x.scrollLeft<=2:x.scrollLeft>=m-2})}
+function bindPat(u){const P=panel,st=$$('#pkStage');{const x=P.querySelector('.pk-idx');x.addEventListener('scroll',()=>pkArrows(P),{passive:true});P.querySelector('.pk-strip').addEventListener('click',e=>{const a=e.target.closest('.pk-sa');if(a)x.scrollBy({left:+a.dataset.sa*x.clientWidth*.7,behavior:'smooth'})});if(window.ResizeObserver)new ResizeObserver(()=>{const on=x.querySelector('.on');if(on&&x.clientWidth)x.scrollLeft=on.offsetLeft-x.offsetLeft-(x.clientWidth-on.offsetWidth)/2;pkArrows(P)}).observe(x)}let cur=Math.min((S.get('pkCur',{})[u.id])||0,u.rows.length-1),dir=0;
  const show=i=>{cur=i;const all=S.get('pkCur',{});all[u.id]=i;S.set('pkCur',all);st.innerHTML=pkCard(u,i);const c=st.firstElementChild;if(dir&&c.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)c.animate([{opacity:0,transform:`translateX(${dir*24}px)`},{opacity:1,transform:'none'}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'});
-  P.querySelectorAll('.pk-idx button').forEach(b=>{const on=+b.dataset.pk===i;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);if(on)b.scrollIntoView({block:'nearest',inline:'center'})});
+  P.querySelectorAll('.pk-idx button').forEach(b=>{const on=+b.dataset.pk===i;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);if(on){const x=b.parentElement;x.scrollTo({left:b.offsetLeft-x.offsetLeft-(x.clientWidth-b.offsetWidth)/2,behavior:dir?'smooth':'auto'})}});pkArrows(P);
   if($$('#pkCover').checked)c.classList.add('cover')};
  const save=()=>{const all=S.get('pk',{});const kn=new Set(all[u.id]||[]);const c=st.firstElementChild,i=+c.dataset.i;if(c.classList.contains('ok'))kn.add(i);else kn.delete(i);all[u.id]=[...kn];S.set('pk',all);$$('#pkN').textContent=kn.size;$$('#pkBar').style.width=kn.size/u.rows.length*100+'%';P.querySelectorAll('.pk-idx button').forEach(b=>b.classList.toggle('ok',kn.has(+b.dataset.pk)))};
  P.querySelector('.pk-idx').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(!b)return;dir=+b.dataset.pk>cur?1:-1;show(+b.dataset.pk)});
@@ -670,7 +672,7 @@ function bindPat(u){const P=panel,st=$$('#pkStage');let cur=Math.min((S.get('pkC
   const m=e.target.closest('.cover .pk-m');if(m)m.classList.toggle('show')});
  $$('#pkCover').onchange=e=>{const c=st.firstElementChild;if(c)c.classList.toggle('cover',e.target.checked)};
  show(cur)}
-document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||'')))return;const st=document.getElementById('pkStage');if(!st||st.closest('[hidden]')||document.documentElement.classList.contains('fx-on'))return;
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||'')))return;const st=document.getElementById('pkStage');if(!st||st.closest('[hidden]')||document.documentElement.classList.contains('fx-on')||st.querySelector('.rqb .rqq-o'))return;
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const b=st.querySelector(`[data-nav="${e.key==='ArrowRight'?1:-1}"]`);if(b&&!b.disabled){e.preventDefault();b.click()}}});
 const $$=q=>panel.querySelector(q);
 /* hand-written notes: tables become cards */
@@ -1844,12 +1846,14 @@ const XBANDS=[[0,2,0],[3,20,1],[21,40,2],[41,60,3],[61,80,4],[81,100,5]];
 const xLevel=sc=>(XBANDS.find(b=>sc>=b[0]&&sc<=b[1])||[0,0,0])[2];
 const exEl=document.getElementById('ex');let X=S.get('exam',null),xTick=null,xAsk=0;
 const xSave=()=>S.set('exam',X);
+const gana=t=>String(t).replace(/(^|\n|\.\s|\?\s|!\s)A:\s*/g,'$1가: ').replace(/(^|\n|\.\s|\?\s|!\s)B:\s*/g,'$1나: ').replace(/\s+나: /g,'\n나: ');
 function xBuild(){const qs=[],add=(s,q,c)=>qs.push({s,p:q[0],c:c||'',o:shuf(q[1]),a:q[1][0],x:q[2],u:null});
- shuf(VALL).slice(0,10).forEach((w,i)=>{const pool=shuf(VALL.filter(v=>v.e!==w.e&&v.k!==w.k)),ks=i%2===0;const wr=[];for(const v of pool){const t=ks?v.e:v.k;if(!wr.includes(t))wr.push(t);if(wr.length===3)break}
-  add('vocab',ks?[`'${w.k}'의 뜻은 무엇입니까?`,[w.e,...wr],w.k+' = '+w.e+(w.x?'. 예: '+w.x:'')]:[`Which word means "${w.e}"?`,[w.k,...wr],w.k+' = '+w.e+(w.x?'. 예: '+w.x:'')])});
- shuf(UNITS.filter(u=>/^(g\d+|rules|irr|speech)$/.test(u.id)).flatMap(u=>u.qs)).slice(0,12).forEach(q=>add('gram',q));
- let n=0;for(const r of shuf(READ)){if(n>=10)break;r.qs.forEach(q=>add('read',q,r.p));n+=r.qs.length}
- const soc=UNITS.find(u=>u.id==='soc');shuf([...new Set(soc?soc.qs:SOCX)]).slice(0,8).forEach(q=>add('soc',q));
+ const VX=window.KIIP_VOCX||[];if(VX.length>=10){const lv=[1,1,1,2,2,3,3,3,4,5],used=new Set();lv.forEach(l=>{const c=shuf(VX.filter(v=>!used.has(v.q)&&Math.abs((v.lv||3)-l)<=(l>=4?1:0)));const v=c[0]||shuf(VX.filter(v=>!used.has(v.q)))[0];if(!v)return;used.add(v.q);qs.push({s:'vocab',n:v.inst,p:gana(v.q),c:'',o:shuf(v.o),a:v.o[0],x:v.why,u:null})})}
+ else shuf(VALL).slice(0,10).forEach(w=>{const pool=shuf(VALL.filter(v=>v.e!==w.e&&v.k!==w.k));const wr=[];for(const v of pool){if(!wr.includes(v.e))wr.push(v.e);if(wr.length===3)break}add('vocab',[`'${w.k}'의 뜻은 무엇입니까?`,[w.e,...wr],w.k+' = '+w.e])});
+ {const LAT=/[A-Za-z]/,kp=p=>gana(p).replace(/\s*\([가-힣]+다\)\s*$/,'').replace(/_{2,}/g,'(        )');
+  shuf(UNITS.filter(u=>/^(g\d+|rules|irr|speech)$/.test(u.id)).flatMap(u=>u.qs)).filter(q=>!LAT.test(gana(q[0]))&&!q[1].some(o=>LAT.test(o))&&/_{2,}/.test(q[0])).slice(0,12).forEach(q=>{add('gram',[kp(q[0]),q[1],q[2]]);qs[qs.length-1].n='다음 (        )에 들어갈 가장 알맞은 것을 고르십시오.'})}
+ let n=0;for(const r of shuf(READ)){if(n>=10)break;r.qs.forEach(q=>{add('read',q,r.p);qs[qs.length-1].n='다음 글을 읽고 물음에 답하십시오.'});n+=r.qs.length}
+ const soc=UNITS.find(u=>u.id==='soc');shuf([...new Set(soc?soc.qs:SOCX)]).slice(0,8).forEach(q=>{add('soc',q);qs[qs.length-1].n='다음 물음에 알맞은 답을 고르십시오.'});
  return qs}
 function xStart(){X={qs:xBuild(),i:0,t0:Date.now(),end:Date.now()+XMIN*60e3};xAsk=0;xSave();xDraw();exEl.scrollIntoView({behavior:'smooth',block:'start'})}
 function xTime(){const left=Math.max(0,X.end-Date.now()),el=document.getElementById('xt');if(el){el.textContent=Math.floor(left/6e4)+':'+String(Math.floor(left/1e3)%60).padStart(2,'0');el.classList.toggle('low',left<5*6e4)}if(left<=0)xSubmit(true)}
@@ -1859,7 +1863,7 @@ function xDraw(){clearInterval(xTick);
  exEl.innerHTML=`<div class="row xhead"><b>Question ${X.i+1} / ${X.qs.length}</b><span class="mut">${nA} answered</span><span class="xt" id="xt" aria-live="off">–</span></div>
  <div class="bar" style="margin:8px 0 14px"><i style="width:${nA/X.qs.length*100}%"></i></div>
  <p class="mut" style="margin:0 0 6px;font-size:14px">${XSEC[q.s]}</p>
- ${q.c?`<div class="ctx">${esc(q.c)}</div>`:''}<div class="qp">${esc(q.p)}</div>
+ ${q.n?`<p class="xinst" lang="ko">${esc(q.n)}</p>`:''}${q.c?`<div class="ctx">${esc(q.c)}</div>`:''}<div class="qp" lang="ko">${esc(q.p).replace(/\[([^\]]+)\]/g,'<u>$1</u>')}</div>
  <div class="opts" id="xo">${q.o.map((o,k)=>`<button data-k="${k}" class="${q.u===o?'sel':''}" aria-pressed="${q.u===o}"><span class="xn">${k+1}</span>${esc(o)}</button>`).join('')}</div>
  <div class="row" style="margin-top:14px;justify-content:space-between"><div class="row"><button id="xp" ${X.i?'':'disabled'}>← Previous</button><button id="xn" class="pri">${X.i+1<X.qs.length?'Next →':'Finish'}</button></div><button id="xs">Submit test</button></div>
  <div id="xc"></div>
@@ -2069,7 +2073,7 @@ function drawHome(){
  countUp($('tLes'),passed);$('tLesN').textContent='of '+UNITS.length+', with 80% or more';
  countUp($('tWords'),VALL.filter(w=>known[w.k]).length);$('tWordsN').textContent='of '+VALL.length+' marked "I know it"';
  $('helloH').textContent=stage===1?(hgDone?'Next step: your first lesson':'Let\'s start with the Korean letters'):started?'Welcome back. Ready for today?':'Learn Korean for the KIIP test, from 한글 to Level 5';
- $('helloP').innerHTML=stage===1?(hgDone?'Read the short note, then take the quiz. After your first quiz, Home shows your daily goals, course map and review.':'You don\'t need anything else yet. Learn to read 한글 (about a day), and lesson 1 opens. The site shows one step at a time.'):started?'Pick up where you stopped, review what you missed, and finish today\'s three small goals.':'Free lessons, quizzes, flashcards and mock tests for the KIIP 사전평가 (placement test). Start from zero or find your level. No account needed: your progress stays in this browser.';
+ $('helloP').innerHTML=stage===1?(hgDone?'Read each pattern, then do its short quiz. After your first quiz, Home shows your daily goals, course map and review.':'You don\'t need anything else yet. Learn to read 한글 (about a day), and lesson 1 opens. The site shows one step at a time.'):started?'Pick up where you stopped, review what you missed, and finish today\'s three small goals.':'Free lessons, quizzes, flashcards and mock tests for the KIIP 사전평가 (placement test). Start from zero or find your level. No account needed: your progress stays in this browser.';
  /* review banner */
  const due=dueList().length;$('revBan').hidden=!due;if(due)$('revBanN').textContent=due+' item'+(due>1?'s':'');
  /* continue card */
@@ -2083,7 +2087,7 @@ function drawHome(){
   $('hgOpen').onclick=()=>{const h=$('hangul');go('hangul',true);if(h)h.open=true};$('hgSkipB').onclick=()=>{S.set('hgSkip',1);drawHome()}}
  else if(u){const i=UNITS.indexOf(u)+1,b=best[u.id];
   cont.innerHTML=`<p class="ck">${Object.keys(best).length?'Continue where you left off':'Your first lesson'}</p><div class="ct">${lvTag(u.lv)}<span class="mut">Lesson ${i} of ${UNITS.length}</span></div><h2>${esc(u.t)}</h2>${u.tech?`<p class="tech">Grammar topic: ${esc(u.tech)}</p>`:''}
-  <p class="mut">${b==null?'Read the short note, then take the quiz. Get 80% or more to pass.':`Your best score is <b>${b}%</b>. Take the quiz again and reach 80% to pass.`}</p>
+  <p class="mut">${b==null?'Read each pattern and do its quiz. Reach an 80% lesson score to pass.':`Your lesson score is <b>${b}%</b>. Do more pattern quizzes to reach 80% and pass.`}</p>
   <div class="bar"><i style="width:${b||0}%"></i></div>
   <div class="row"><button class="pri" id="contGo">${b==null?'Start lesson':'Continue lesson'} →</button>${p&&p.sc?'':'<button type="button" class="btnl" id="contPl">Find my level</button>'}</div>`;
   $('contGo').onclick=()=>openUnit(u.id);const cp=$('contPl');if(cp)cp.onclick=startPlacement}
@@ -3309,7 +3313,7 @@ document.addEventListener('dragstart',e=>{if(e.target.closest&&e.target.closest(
 .pk-rq{display:block;width:100%;margin-top:18px;min-height:46px;border:1.5px dashed var(--acc,#2f6bff);border-radius:12px;background:transparent;color:var(--acc,#2f6bff);font:inherit;font-weight:650;cursor:pointer}
 .pk-rq:hover{background:color-mix(in srgb,var(--acc,#2f6bff) 8%,transparent)}
 .q-tag{display:inline-block;margin:2px 0 8px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:650;background:color-mix(in srgb,var(--acc,#2f6bff) 14%,transparent);color:var(--acc,#2f6bff)}
-.rqb .rqq{margin:10px 0 16px}.rqq-p{margin:0 0 8px;font-size:18px}.rqq-o{grid-template-columns:1fr 1fr}.rqq-o button{font-size:16px;padding:10px 14px;min-height:0}@media(max-width:480px){.rqq-o{grid-template-columns:1fr}}.rqq-x{margin:8px 0 0;font-size:15px}.rqb-end{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--line)}.rqb-end[hidden]{display:none}.rq-chips .chip.done::after{content:' ✓';color:var(--ok)}.rq-chips .chip.on{outline:2px solid var(--acc,#2f6bff)}.rq-slot .rqb{margin-top:14px}
+.rqb .rqq{margin:10px 0 16px}.rqq-p{margin:0 0 8px;font-size:18px}.rqq-o{grid-template-columns:1fr 1fr}.rqq-o button{font-size:16px;padding:10px 14px;min-height:0}@media(max-width:480px){.rqq-o{grid-template-columns:1fr}}.rqq-x{margin:8px 0 0;font-size:15px}.rqb-end{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--line)}.rqb-end[hidden]{display:none}.xinst{margin:0 0 10px;font-weight:600;font-size:16px}#ex .qp{white-space:pre-line}.pk-strip{display:flex;align-items:center;gap:6px;margin-bottom:16px}.pk-strip .pk-idx{flex:1;min-width:0;margin-bottom:0;-webkit-mask:none;mask:none}.pk-sa{flex:none;width:36px;height:36px;min-height:0!important;padding:0!important;border-radius:50%!important;border:1px solid var(--line)!important;background:var(--card)!important;color:inherit!important;font-size:22px;line-height:1;cursor:pointer}.pk-sa:disabled{opacity:.3;cursor:default}.pk-sa[hidden]{display:none}.rq-chips .chip.done::after{content:' ✓';color:var(--ok)}.rq-chips .chip.on{outline:2px solid var(--acc,#2f6bff)}.rq-slot .rqb{margin-top:14px}
 .rq-pick{margin:18px 0 14px}.rq-pick h5{margin:0 0 8px;font-size:15px}
 .rq-chips{display:flex;flex-wrap:wrap;gap:8px}.rq-chips .chip{font-size:15px!important;min-height:40px!important}.rq-chips small{opacity:.55;margin-left:4px}
 </style>
