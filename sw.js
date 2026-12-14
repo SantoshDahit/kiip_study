@@ -1,6 +1,6 @@
 /* Offline support: pages and data are fetched fresh when online, and served from the cache when offline. */
-const C = 'kiip-v5';
-const CORE = ['./', './index.html', './data/reading.js', './data/society.js', './data/culture.js', './data/wordart.js', './manifest.webmanifest', './icon.svg', './icon-192.png'];
+const C = 'kiip-v6';
+const CORE = ['./', './index.html', './data/rq.js', './data/reading.js', './data/society.js', './data/culture.js', './data/wordart.js', './manifest.webmanifest', './icon.svg', './icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
