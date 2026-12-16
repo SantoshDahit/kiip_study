@@ -158,10 +158,18 @@ input[type=date]{font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;
   <div id="dots" hidden></div>
  </div>
  <div class="card bkc" id="copyProg">
-  <h3>Copy your progress</h3>
-  <p class="mut">Your progress is saved only in this browser. To use it on another phone or computer: copy it here, send the code to yourself, then open this site there and paste it.</p>
+  <h3>Save your progress</h3>
+  <div id="syOut"><p class="mut">Sign in with Google and your progress is saved to your account. You can continue on any phone or computer.</p>
+   <div class="row"><button type="button" class="pri" id="syIn">Sign in with Google</button></div>
+   <p class="sy-err" id="syErr" role="alert" hidden></p>
+   <p class="mut sy-s">No account? You can still study. Your progress then stays only in this browser.</p></div>
+  <div id="syOn" hidden><p style="margin:0"><b id="syState" role="status"></b> <span class="mut" id="syMail"></span></p><p class="mut sy-s" id="syMsg"></p>
+   <div class="row"><button type="button" class="pri" id="syLoad" hidden>Load it now</button><button type="button" id="syRetry" hidden>Try again</button><button type="button" id="syOff">Sign out</button></div></div>
+  <details class="sy-d"><summary>Move it with a code instead</summary>
+  <p class="mut">Copy your progress here, send the code to yourself, then open this site on the other device and paste it.</p>
   <div class="row"><button type="button" class="pri" id="bkCopy">Copy my progress</button><button type="button" id="bkLoad" aria-expanded="false" aria-controls="bkBox">Paste progress</button></div>
   <div id="bkBox" hidden><label for="bkTxt" id="bkLbl"></label><textarea id="bkTxt" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="KIIP1.…"></textarea><div class="row"><button type="button" class="pri" id="bkGo">Load this progress</button><button type="button" id="bkX">Close</button></div></div>
+  </details>
  </div>
 </div></header>
 
@@ -2605,7 +2613,7 @@ body{font-size:16px!important;line-height:1.65!important}
 .cm-u.nx .cm-s{animation:pulse 1.8s ease-in-out infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 45%,transparent)}50%{box-shadow:0 0 0 6px transparent}}
 .you{color:var(--acc)!important;font-weight:700}
-.bkc{margin-top:16px}.bkc h3{margin-top:0}#bkBox{margin-top:14px}#bkBox[hidden],#bkGo[hidden]{display:none}#bkBox label{display:block;margin-bottom:6px}#bkTxt{width:100%;box-sizing:border-box;font:13px/1.5 ui-monospace,monospace;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:10px;word-break:break-all}
+.bkc{margin-top:16px}.sy-s{font-size:14px;margin:10px 0}.sy-err{color:var(--no);margin:10px 0}.sy-d{margin-top:14px;padding-top:12px;border-top:1px solid var(--grid)}.sy-d summary{cursor:pointer;font-size:14px;color:var(--mut)}#copyProg [hidden]{display:none!important}.bkc h3{margin-top:0}#bkBox{margin-top:14px}#bkBox[hidden],#bkGo[hidden]{display:none}#bkBox label{display:block;margin-bottom:6px}#bkTxt{width:100%;box-sizing:border-box;font:13px/1.5 ui-monospace,monospace;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:10px;word-break:break-all}
 /* review screen */
 .rvtop{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;margin-bottom:14px}
 .rvgo{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:20px 22px!important;border-left:3px solid var(--orn)!important}
@@ -3328,5 +3336,6 @@ document.addEventListener('dragstart',e=>{if(e.target.closest&&e.target.closest(
 .rq-pick{margin:18px 0 14px}.rq-pick h5{margin:0 0 8px;font-size:15px}
 .rq-chips{display:flex;flex-wrap:wrap;gap:8px}.rq-chips .chip{font-size:15px!important;min-height:40px!important}.rq-chips small{opacity:.55;margin-left:4px}
 </style>
+<script type="module" src="sync.js?v=20261216"></script>
 </body>
 </html>
