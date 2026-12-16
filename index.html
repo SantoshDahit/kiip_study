@@ -1664,7 +1664,7 @@ function wask(){const w=VW.ws[VW.i];const ex=w.x&&w.x.includes(w.k)?w.x.split(w.
  <div class="qp">${esc(w.e)}</div>${ex?`<p class="mut" style="margin-top:-6px">Example: ${esc(ex)}</p>`:''}
  <form id="wf" class="row" autocomplete="off"><input id="win" lang="ko" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="한국어로 쓰세요" aria-label="Your answer in Korean" style="flex:1 1 220px;font:inherit;font-size:20px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px"><button class="pri" type="submit">Check</button><button type="button" id="hint">Hint</button><button type="button" id="skip">Show answer</button></form><div id="wfb"></div>`;
  const inp=document.getElementById('win'),fb=document.getElementById('wfb');if(window.HW)HW.attach(inp);inp.focus();
- const finish=good=>{done=1;inp.disabled=true;hook('ans',{t:'w',k:w.k,good});if(good)VW.ok++;else{VW.miss.push(w);delete known[w.k];S.set('known',known)}
+ const finish=good=>{done=1;inp.disabled=true;hook('ans',{t:'w',k:w.k,good,wr:1});if(good)VW.ok++;else{VW.miss.push(w);delete known[w.k];S.set('known',known)}
   fb.innerHTML=`<div class="fb"><b style="color:var(${good?'--ok':'--no'})">${good?'Correct!':'The answer is'}</b> <span style="font-size:20px;font-weight:700">${esc(w.k)}</span> · ${esc(w.e)}<br><span class="mut">${esc(w.x)}</span></div><div class="row" style="margin-top:12px">${spk(w.k+'. '+w.x)}${good?'':'<button id="typo">I only made a typo</button>'}<button class="pri" id="wnx">${VW.i+1<VW.ws.length?'Next':'See result'}</button></div>`;
   const ty=document.getElementById('typo');if(ty)ty.onclick=()=>{VW.ok++;VW.miss.pop();hook('typo',{k:w.k});ty.remove()};
   const n=document.getElementById('wnx');n.onclick=()=>{VW.i++;VW.i<VW.ws.length?wask():wend()};n.focus()};
@@ -1948,16 +1948,17 @@ const INT=[0,1,3,7,14,30];
 const srs=()=>S.get('srs',{});
 const saveSrs=d=>S.set('srs',d);
 function srsMiss(key,data){const d=srs(),it=d[key]||{...data,b:0,m:0,n:0,add:today()};Object.assign(it,data);it.b=0;it.due=today();it.m=(it.m||0)+1;it.n=(it.n||0)+1;d[key]=it;saveSrs(d);updBadge()}
-function srsHit(key){const d=srs(),it=d[key];if(!it)return;it.n=(it.n||0)+1;if(it.due<=today()){it.b=Math.min(5,it.b+1);it.due=today()+INT[it.b]}d[key]=it;saveSrs(d);updBadge()}
+function srsHit(key,wr){const d=srs(),it=d[key];if(!it||(it.wr&&!wr))return;it.n=(it.n||0)+1;if(it.due<=today()){it.b=Math.min(5,it.b+1);it.due=today()+INT[it.b]}d[key]=it;saveSrs(d);updBadge()}
 const dueList=()=>{const d=srs(),t=today();return Object.entries(d).filter(([,v])=>v.due<=t).sort((a,b)=>a[1].due-b[1].due||b[1].m-a[1].m)};
 function updBadge(){const n=dueList().length;document.querySelectorAll('.rbadge').forEach(b=>{b.textContent=n>99?'99+':n;b.hidden=!n})}
 
 /* hooks called from the lessons, words and mock test */
+let wrHad=0; /* wr:1 = missed while writing, so Review asks for writing again */
 window.__kh={
  ans(d){if(d.t==='g'){const key='g:'+d.p;if(d.good)srsHit(key);else srsMiss(key,{t:'g',u:d.u,p:d.p,a:d.a,o:d.o,x:d.x})}
-  else{const key='w:'+d.k;if(d.good)srsHit(key);else srsMiss(key,{t:'w',k:d.k});bump('w')}},
+  else{const key='w:'+d.k;if(d.good)srsHit(key,d.wr);else{if(d.wr)wrHad=(srs()[key]||{}).wr;srsMiss(key,{t:'w',k:d.k,...(d.wr?{wr:1}:{})})}bump('w')}},
  card(d){bump('w');const key='w:'+d.k;if(d.good)srsHit(key);else srsMiss(key,{t:'w',k:d.k})},
- typo(d){const key='w:'+d.k,s2=srs(),it=s2[key];if(!it)return;it.m=Math.max(0,(it.m||1)-1);if(!it.m&&(it.n||0)<=1)delete s2[key];else{it.b=Math.max(it.b,1);it.due=today()+1}saveSrs(s2);updBadge()},
+ typo(d){const key='w:'+d.k,s2=srs(),it=s2[key];if(!it)return;if(!wrHad)delete it.wr;it.m=Math.max(0,(it.m||1)-1);if(!it.m&&(it.n||0)<=1)delete s2[key];else{it.b=Math.max(it.b,1);it.due=today()+1}saveSrs(s2);updBadge()},
  end(d){bump('l');if(d.u&&d.pct>=80){const prev=S.get('passedSeen',{});if(!prev[d.u]){prev[d.u]=1;S.set('passedSeen',prev);confetti();toast('Lesson passed! 잘했어요 🎉');levelCheck()}}}
 };
 function levelCheck(){const best=S.get('best',{}),done=S.get('lvDone',{});BANDS.forEach(([k,name])=>{const us=UNITS.filter(u=>band(u.lv)===k);if(us.length&&!done[k]&&us.every(u=>(best[u.id]||0)>=80)){done[k]=1;S.set('lvDone',done);setTimeout(()=>{confetti();toast(name+' level complete! 🏆')},900)}})}
@@ -2019,7 +2020,7 @@ window.__kh.order=(u,t)=>{const its=orderItems(u,8);if(its.length)FX.start('Buil
 /* ---------- Review screen ---------- */
 function startReview(){{const d=srs();let ch=0;Object.keys(d).forEach(k=>{if(d[k].t==='w'&&!W(d[k].k)){delete d[k];ch=1}});if(ch){saveSrs(d);updBadge()}}const due=dueList().slice(0,20);if(!due.length){toast('Nothing to review right now.');return}
  const kinds=['mean','en','listen','type'];
- const items=due.map(([key,v],i)=>{if(v.t==='g')return{...grammarItem(v),key};const w=W(v.k);if(!w)return null;return{...wordItem(w,kinds[(i+v.n)%4]),key}}).filter(Boolean);
+ const items=due.map(([key,v],i)=>{if(v.t==='g')return{...grammarItem(v),key};const w=W(v.k);if(!w)return null;return{...wordItem(w,v.wr?'type':kinds[(i+v.n)%4]),key}}).filter(Boolean);
  FX.start('Review · '+items.length+' items',items,{onItem:(it,good)=>{const d=srs(),v=d[it.key];if(!v)return;if(good){v.b=Math.min(5,v.b+1);v.due=today()+INT[v.b]}else{v.b=0;v.due=today()+1;v.m++}v.n++;d[it.key]=v;saveSrs(d);updBadge()},
   onDone:()=>bump('r'),result:pct=>({h:pct>=80?'Review done!':'Review done. Keep at it.',p:`You reviewed ${items.length} items. Items you knew will come back in a few days. Items you missed come back tomorrow.`})})}
 let rvF='all';
