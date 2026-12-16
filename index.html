@@ -156,7 +156,12 @@ input[type=date]{font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;
    <p class="nextp"><b>Next in your plan:</b> <span id="nextTask">–</span></p>
    <div class="row"><a class="go" href="#plan">Open study plan →</a><button type="button" class="go" id="mockBtn">Quick 20-question test</button></div></div>
   <div id="dots" hidden></div>
-  <div class="bk"><span>Your progress is saved only in this browser. To move it to another phone or computer, copy a backup code and paste it there.</span><button type="button" class="go" id="bkCopy">Copy backup code</button><button type="button" class="go" id="bkLoad">Restore from code</button></div>
+ </div>
+ <div class="card bkc" id="copyProg">
+  <h3>Copy your progress</h3>
+  <p class="mut">Your progress is saved only in this browser. To use it on another phone or computer: copy it here, send the code to yourself, then open this site there and paste it.</p>
+  <div class="row"><button type="button" class="pri" id="bkCopy">Copy my progress</button><button type="button" id="bkLoad" aria-expanded="false" aria-controls="bkBox">Paste progress</button></div>
+  <div id="bkBox" hidden><label for="bkTxt" id="bkLbl"></label><textarea id="bkTxt" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="KIIP1.…"></textarea><div class="row"><button type="button" class="pri" id="bkGo">Load this progress</button><button type="button" id="bkX">Close</button></div></div>
  </div>
 </div></header>
 
@@ -2140,10 +2145,16 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
 document.getElementById('opanel').addEventListener('click',e=>{const b=e.target.closest('.o-sb');if(!b)return;const ta=document.getElementById('ans');if(!ta)return;const v=ta.value.trim();ta.value=(v?v+' ':'')+b.dataset.st;ta.dispatchEvent(new Event('input',{bubbles:true}));ta.focus();const i=ta.value.lastIndexOf('___');if(i>=0)ta.setSelectionRange(i,i+3);b.classList.add('used')});
 /* ---------- backup ---------- */
 $('bkCopy').onclick=async()=>{const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^kiip/.test(k))o[k]=localStorage.getItem(k)}const code='KIIP1.'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
- try{await navigator.clipboard.writeText(code);toast('Backup code copied. Paste it somewhere safe.')}catch(e){prompt('Copy this backup code:',code)}};
-$('bkLoad').onclick=()=>{const c=(prompt('Paste your backup code (it starts with KIIP1.)')||'').trim();if(!c)return;try{if(!c.startsWith('KIIP1.'))throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(c.slice(6)))));if(typeof o!=='object')throw 0;
- if(!confirm('Replace the progress in this browser with the backup?'))return;const clean=v=>typeof v==='string'?v.replace(/[<>"'`]/g,''):Array.isArray(v)?v.map(clean):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([a,b])=>[clean(a),clean(b)])):typeof v==='number'?(isFinite(v)?v:0):v;
- Object.keys(localStorage).filter(k=>/^kiip/.test(k)).forEach(k=>localStorage.removeItem(k));Object.keys(o).forEach(k=>{if(!/^kiip/.test(k)||typeof o[k]!=='string')return;let v=o[k];try{v=JSON.stringify(clean(JSON.parse(v)))}catch(e){v=clean(v)}localStorage.setItem(k,v)});location.reload()}catch(e){toast('That code does not look right. Please copy it again.')}};
+ try{await navigator.clipboard.writeText(code);bkShow(0);toast('Progress copied. Paste it on your other device.')}catch(e){bkShow(1,code)}};
+/* review items keep their text as written (it is escaped when shown); quotes must survive or questions stop matching */
+const bkSrs=(d,clean)=>Object.fromEntries(Object.entries(d||{}).filter(([,v])=>v&&typeof v==='object').map(([key,v])=>{const c=clean(v);['k','p','a','x'].forEach(f=>{if(typeof v[f]==='string')c[f]=v[f]});if(Array.isArray(v.o))c.o=v.o.map(String);return[key,c]}));
+/* box: copy=1 shows the code to copy by hand, otherwise it waits for a pasted code */
+function bkShow(open,code){const b=$('bkBox'),x=$('bkTxt');b.hidden=!open;$('bkLoad').setAttribute('aria-expanded',String(!!open&&!code));if(!open){x.value='';return}
+ x.value=code||'';x.readOnly=!!code;$('bkGo').hidden=!!code;$('bkLbl').textContent=code?'Select all of this code and copy it:':'Paste the code you copied (it starts with KIIP1.):';x.focus();if(code)x.select()}
+$('bkLoad').onclick=()=>bkShow($('bkBox').hidden||$('bkTxt').readOnly);$('bkX').onclick=()=>bkShow(0);
+$('bkGo').onclick=()=>{const c=$('bkTxt').value.replace(/\s+/g,'');if(!c){$('bkTxt').focus();return}try{if(!c.startsWith('KIIP1.'))throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(c.slice(6)))));if(typeof o!=='object')throw 0;
+ if(!confirm('Replace the progress in this browser with the copied progress?'))return;const clean=v=>typeof v==='string'?v.replace(/[<>"'`]/g,''):Array.isArray(v)?v.map(clean):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([a,b])=>[clean(a),clean(b)])):typeof v==='number'?(isFinite(v)?v:0):v;
+ Object.keys(localStorage).filter(k=>/^kiip/.test(k)).forEach(k=>localStorage.removeItem(k));Object.keys(o).forEach(k=>{if(!/^kiip/.test(k)||typeof o[k]!=='string')return;let v=o[k];try{const raw=JSON.parse(v);v=JSON.stringify(/^kiip_oa_/.test(k)&&typeof raw==='string'?raw:k==='kiip_srs'?bkSrs(raw,clean):clean(raw))}catch(e){v=clean(v)}localStorage.setItem(k,v)});location.reload()}catch(e){toast('That code does not look right. Please copy it again.')}};
 
 /* ---------- lessons list grouped by level ---------- */
 const dl0=drawList;drawList=function(){dl0();let last='';ul.querySelectorAll('button[data-u]').forEach(b=>{const u=UNITS.find(x=>x.id===b.dataset.u);const k=u?band(u.lv):'';if(k!==last){last=k;const h=document.createElement('p');h.className='ugrp';const B=BANDS.find(x=>x[0]===k);h.innerHTML=B?`<em class="lvt ${k}">${B[1]}</em><small>${B[2]}</small>`:'';b.before(h)}})};
@@ -2594,8 +2605,7 @@ body{font-size:16px!important;line-height:1.65!important}
 .cm-u.nx .cm-s{animation:pulse 1.8s ease-in-out infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 45%,transparent)}50%{box-shadow:0 0 0 6px transparent}}
 .you{color:var(--acc)!important;font-weight:700}
-.bk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px;padding-top:12px;border-top:1px solid var(--grid);font-size:13px;color:var(--mut);grid-column:1/-1}
-.bk span{flex:1 1 220px}
+.bkc{margin-top:16px}.bkc h3{margin-top:0}#bkBox{margin-top:14px}#bkBox[hidden],#bkGo[hidden]{display:none}#bkBox label{display:block;margin-bottom:6px}#bkTxt{width:100%;box-sizing:border-box;font:13px/1.5 ui-monospace,monospace;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:10px;word-break:break-all}
 /* review screen */
 .rvtop{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;margin-bottom:14px}
 .rvgo{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:20px 22px!important;border-left:3px solid var(--orn)!important}
